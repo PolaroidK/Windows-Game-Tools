@@ -52,7 +52,7 @@ Nach einer gesondert beauftragten Veröffentlichung kann der berechtigte Eigent�
 pwsh -File project/anno117-mod-tool/tools/Publish-LocalRelease.ps1 -Tag anno117-mod-tool/v1.0
 ```
 
-Das Skript prüft den sauberen Quellstand, Tag und GitHub-Commit sowie die Bytes beider Dateien. Mit `-Repository` und `-DestinationDirectory` können eigene Ziele angegeben werden. Der normale lokale Build braucht keinen GitHub-Zugang und verändert die persönliche Releases-Ablage nicht.
+Das Skript prüft den sauberen Quellstand, den unveränderten Produktbereich, Tag und GitHub-Commit. Die heruntergeladenen Dateien werden gegen ihre GitHub-SHA-256-Digests geprüft; die Prüfsumme muss auch zum Setup passen. Ein separater lokaler Neubau ist dafür nicht erforderlich. Mit `-Repository` und `-DestinationDirectory` können eigene Ziele angegeben werden. Der normale lokale Build braucht keinen GitHub-Zugang und verändert die persönliche Releases-Ablage nicht.
 
 Das Prüfprogramm verwendet selbst erzeugte temporäre Mods. Es deckt Metadaten/JSONC, XML-Maskierung, ungültige GUIDs und Pfade, Kommentare, ZIP-Struktur, Sicherung bei Aktualisierung, Selbstinstallation sowie alte und neue Modprofile ab. Es verändert keine installierten Benutzermods und prüft kein Spielverhalten.
 

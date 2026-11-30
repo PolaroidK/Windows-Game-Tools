@@ -19,3 +19,11 @@ Der Installer-Lebenszyklustest `project/aoe-iv/Test-Installer.ps1` ist ausschlie
 Ein Commit, Push oder GitHub-Release erfolgt nur im entsprechenden Auftrag. Ein Release verwendet denselben überprüften Versionscommit und das bereichsbezogene Tag. Das Release für dieses Monorepository ist noch nicht veröffentlicht; ein früheres Einzel-Repository begründet keine Freigabe für eine erneute Veröffentlichung.
 
 Bei einer beauftragten fertigen Auslieferung liegt die bytegeprüfte Setup-Datei unter `<Dokumente>/Releases/Windows/AoE4-Cheats/`. Vorhandene persönliche Einstellungen unter `%LOCALAPPDATA%/AoE4-Cheats` und fremde Dateien bleiben erhalten. Der lokale Build benötigt keine Signierschlüssel oder GitHub-Secrets.
+
+Nach Veröffentlichung kann das geprüfte Release aus dem Repository-Stamm abgelegt werden:
+
+```powershell
+pwsh -File project/aoe-iv/tools/Publish-LocalRelease.ps1
+```
+
+Der saubere Arbeitsstand, der lokale und der GitHub-Bereichstag sowie der unveränderte Produktbereich werden geprüft. Das Setup wird heruntergeladen und mit dem GitHub-SHA-256-Digest verglichen; ein separater lokaler Neubau ist dafür nicht erforderlich. GitHub CLI mit Leserechten ist Voraussetzung.

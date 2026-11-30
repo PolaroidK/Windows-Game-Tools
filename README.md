@@ -58,6 +58,12 @@ pwsh -File project/sims4-translate/Build.ps1
 
 Ein normaler lokaler Build veröffentlicht nichts und verändert nicht die persönliche Releaseablage. Die vorgesehenen Bereichstags folgen `<bereich>/v<Produktversion>`; eine Veröffentlichung muss eigens beauftragt werden und der zugehörige GitHub-Workflow ist noch nicht geprüft.
 
+## GitHub und lokale Releaseablage
+
+Die drei Release-Workflows prüfen jeweils den zugehörigen Bereichstag. Ein Tag-Push führt Prüfungen aus; die eigentliche Veröffentlichung erfordert einen manuellen Workflow-Start mit `publish=true` und dem passenden Tag. Die Workflows verwenden das von GitHub bereitgestellte Token; zusätzliche Repository-Secrets sind für diese drei Windows-Produkte nicht vorgesehen. Ein echter GitHub-Lauf steht noch aus.
+
+Nach einer beauftragten Veröffentlichung übertragen die drei `Publish-LocalRelease.ps1`-Werkzeuge den veröffentlichten Installer in den jeweiligen Ordner unter `Dokumente/Releases/Windows/`. Sie prüfen Bereichstag, sauberen Arbeitsstand und GitHub-Asset-Digest; Anno prüft zusätzlich seine veröffentlichte Prüfsummendatei. Änderungen an anderen Produktbereichen blockieren die Ablage nicht. GitHub CLI und Leserechte auf das Repository sind erforderlich.
+
 ## Hilfe und Mitwirken
 
 Bedienung, Speicherorte und Fehlerhilfe stehen in den verlinkten Produktübersichten und Anleitungen. Fehler und Vorschläge bitte mit Produktversion, reproduzierbaren Schritten und synthetischen Beispieldaten an die Projektverantwortlichen richten; keine privaten Moddaten oder Zugangsschlüssel weitergeben. Beiträge richten sich nach den [Projektregeln](agent-rules.json). Ein Issue-Tracker für dieses neue Monorepository ist noch nicht eingerichtet.

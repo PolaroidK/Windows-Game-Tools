@@ -138,6 +138,33 @@ internal static class Program
             finally { Environment.SetEnvironmentVariable("ANNO117_MOD_STUDIO_TEST_ROOT", root); }
             Require(rejected, "Ein ungültiger Prüfpfad darf nicht auf das echte Benutzerprofil zurückfallen.");
             Check("Ungültige Prüfpfade werden sicher abgelehnt");
+            string stage = Path.Combine(root, "sperrtest-staging");
+            string promoted = Path.Combine(root, "sperrtest-ziel");
+            Directory.CreateDirectory(stage);
+            string locked = Path.Combine(stage, "beispiel.exe");
+            File.WriteAllText(locked, "Synthetische Datei");
+            using (var handle = new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                var release = Task.Run(() => { Thread.Sleep(1000); handle.Dispose(); });
+                var move = typeof(InstallationService).GetMethod("MoveDirectory", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)
+                    ?? throw new InvalidOperationException("Installationsverschiebung fehlt.");
+                move.Invoke(null, [stage, promoted]);
+                release.GetAwaiter().GetResult();
+            }
+            Require(File.Exists(Path.Combine(promoted, "beispiel.exe")) && !Directory.Exists(stage), "Vorübergehende Dateisperre wurde nicht überbrückt.");
+            Check("Installation überbrückt eine vorübergehende Dateisperre");
+            string occupiedStage = Path.Combine(root, "belegtes-ziel-staging");
+            Directory.CreateDirectory(occupiedStage);
+            string sentinel = Path.Combine(promoted, "vorhandene-datei.txt");
+            File.WriteAllText(sentinel, "Vorhandener Inhalt");
+            bool occupiedRejected = false;
+            try
+            {
+                typeof(InstallationService).GetMethod("MoveDirectory", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.Invoke(null, [occupiedStage, promoted]);
+            }
+            catch (System.Reflection.TargetInvocationException error) when (error.InnerException is IOException) { occupiedRejected = true; }
+            Require(occupiedRejected && Directory.Exists(occupiedStage) && File.ReadAllText(sentinel) == "Vorhandener Inhalt", "Ein belegtes Ziel muss unverändert bleiben.");
+            Check("Belegte Installationsziele bleiben unverändert");
             if (args is ["--capture", var capture]) CapturePreview(root, capture);
             Console.WriteLine($"{passed} Oberflächenprüfungen bestanden.");
             return 0;

@@ -45,8 +45,8 @@ public static class InstallationService
             File.Copy(source, Path.Combine(stage, "Anno117ModStudio.exe"));
             File.WriteAllText(Path.Combine(stage, "THIRD_PARTY_NOTICES.txt"), Notices(), new UTF8Encoding(false));
             FailForTest("after-copy");
-            if (Directory.Exists(target)) { Directory.Move(target, previous); movedPrevious = true; }
-            Directory.Move(stage, target); promoted = true;
+            if (Directory.Exists(target)) { MoveDirectory(target, previous); movedPrevious = true; }
+            MoveDirectory(stage, target); promoted = true;
             FailForTest("after-promotion");
             string executable = Path.Combine(target, "Anno117ModStudio.exe");
             registrationsStarted = true;
@@ -67,7 +67,7 @@ public static class InstallationService
             try
             {
                 if (promoted && Directory.Exists(target)) Directory.Delete(target, true);
-                if (movedPrevious && Directory.Exists(previous)) Directory.Move(previous, target);
+                if (movedPrevious && Directory.Exists(previous)) MoveDirectory(previous, target);
                 if (registrationsStarted)
                 {
                     if (oldShortcut == null) { if (File.Exists(AppPaths.ShortcutPath)) File.Delete(AppPaths.ShortcutPath); }
@@ -96,6 +96,24 @@ public static class InstallationService
             { return "Installation abgeschlossen. Der vorherige Programmstand konnte noch nicht aufgeräumt werden: " + previous; }
         }
         return null;
+    }
+
+    // Sicherheitssoftware kann eine frisch kopierte EXE kurzzeitig geöffnet
+    // halten und dadurch das atomare Umbenennen des Ordners verhindern.
+    private static void MoveDirectory(string source, string destination)
+    {
+        const int attempts = 40;
+        for (int attempt = 0; ; attempt++)
+        {
+            try { Directory.Move(source, destination); return; }
+            catch (Exception error) when (attempt < attempts - 1 &&
+                (error is IOException || error is UnauthorizedAccessException) &&
+                (error.HResult & 0xFFFF) is 5 or 32 or 33 &&
+                Directory.Exists(source) && !Path.Exists(destination))
+            {
+                Thread.Sleep(250);
+            }
+        }
     }
 
     private static void FailForTest(string phase)

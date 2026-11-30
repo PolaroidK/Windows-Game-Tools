@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><AssemblyName>Sims4-Translate</AssemblyName><RootNamespace>Sims4Translate</RootNamespace><ApplicationIcon>../../assets/sims4-translate.ico</ApplicationIcon></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../Sims4Translate.Core/Sims4Translate.Core.csproj"/><Resource Include="../../assets/sims4-translate.png" Link="Assets/sims4-translate.png"/><Resource Include="../../assets/sims4-translate.ico" Link="Assets/sims4-translate.ico"/></ItemGroup>
+ <PropertyGroup><RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion></PropertyGroup>
+</Project>

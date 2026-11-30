@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>embedded</DebugType>
+    <RootNamespace>AoE4CheatTasten.Core</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Die Verträge bleiben bei ihrem Fachbereich, benötigen aber kein WinForms. -->
+    <Compile Include="../Input/IInputSender.cs" Link="Contracts/IInputSender.cs" />
+    <Compile Include="../Input/IModifierWatcher.cs" Link="Contracts/IModifierWatcher.cs" />
+    <Compile Include="../Game/IGameDetector.cs" Link="Contracts/IGameDetector.cs" />
+    <Compile Include="../Hotkeys/IHotkeyService.cs" Link="Contracts/IHotkeyService.cs" />
+  </ItemGroup>
+</Project>

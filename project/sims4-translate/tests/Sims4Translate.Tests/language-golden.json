@@ -1,0 +1,4448 @@
+[
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hello world",
+    "target": "",
+    "expected": "hello world"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hello world",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Hello world",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hello world",
+    "target": "",
+    "expected": "Hello world"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hello world",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hello {0.SimFirstName}",
+    "target": "",
+    "expected": "hello {0.simfirstname}"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hello {0.SimFirstName}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Hello {0.SimFirstName}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hello {0.SimFirstName}",
+    "target": "",
+    "expected": "Hello {0.SimFirstName}"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hello {0.SimFirstName}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Straße /n  “Hello”",
+    "target": "",
+    "expected": "strasse \"hello\""
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Straße /n  “Hello”",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Straße /n  “Hello”",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Straße /n  “Hello”",
+    "target": "",
+    "expected": "Straße /n  “Hello”"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Straße /n  “Hello”",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "",
+    "target": "",
+    "expected": ""
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "",
+    "target": "",
+    "expected": ""
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "123 !",
+    "target": "",
+    "expected": "123 !"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "123 !",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "123 !",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "123 !",
+    "target": "",
+    "expected": "123 !"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "123 !",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hidden_Buff",
+    "target": "",
+    "expected": "hidden_buff"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hidden_Buff",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hidden_Buff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hidden_Buff",
+    "target": "",
+    "expected": "Hidden_Buff"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hidden_Buff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "UpperBody",
+    "target": "",
+    "expected": "upperbody"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "UpperBody",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "UpperBody",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "UpperBody",
+    "target": "",
+    "expected": "UpperBody"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "UpperBody",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "LowerBody",
+    "target": "",
+    "expected": "lowerbody"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "LowerBody",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "LowerBody",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "LowerBody",
+    "target": "",
+    "expected": "LowerBody"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "LowerBody",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "WickedWhims",
+    "target": "",
+    "expected": "wickedwhims"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "WickedWhims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "WickedWhims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "WickedWhims",
+    "target": "",
+    "expected": "WickedWhims"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "WickedWhims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Wicked Whims",
+    "target": "",
+    "expected": "wicked whims"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Wicked Whims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Wicked Whims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Wicked Whims",
+    "target": "",
+    "expected": "Wicked Whims"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Wicked Whims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin.",
+    "target": "",
+    "expected": "{m0.he}{f0.she} liebt {m1.his}{f1.her} freundin."
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin.",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin.",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin.",
+    "target": "",
+    "expected": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin."
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "{M0.he}{F0.she} liebt {M1.his}{F1.her} Freundin.",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "mit {0.SimPronounObjective}",
+    "target": "",
+    "expected": "mit {0.simpronounobjective}"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "mit {0.SimPronounObjective}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "mit {0.SimPronounObjective}",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "mit {0.SimPronounObjective}",
+    "target": "",
+    "expected": "mit {0.SimPronounObjective}"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "mit {0.SimPronounObjective}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "{1.SimPronounPossessiveDependent} die Mutter",
+    "target": "",
+    "expected": "{1.simpronounpossessivedependent} die mutter"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "{1.SimPronounPossessiveDependent} die Mutter",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "{1.SimPronounPossessiveDependent} die Mutter",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "{1.SimPronounPossessiveDependent} die Mutter",
+    "target": "",
+    "expected": "{1.SimPronounPossessiveDependent} die Mutter"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "{1.SimPronounPossessiveDependent} die Mutter",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "{M0.him}{F0.her}",
+    "target": "",
+    "expected": "{m0.him}{f0.her}"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "{M0.him}{F0.her}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "{M0.him}{F0.her}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "{M0.him}{F0.her}",
+    "target": "",
+    "expected": "{M0.him}{F0.her}"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "{M0.him}{F0.her}",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Settings",
+    "target": "",
+    "expected": "settings"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Settings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Settings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Settings",
+    "target": "",
+    "expected": "Settings"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Settings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "die Einstellungen",
+    "target": "",
+    "expected": "die einstellungen"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "die Einstellungen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "die Einstellungen",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "die Einstellungen",
+    "target": "",
+    "expected": "die Einstellungen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "die Einstellungen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "cum on der Haut",
+    "target": "",
+    "expected": "cum on der haut"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "cum on der Haut",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "cum on der Haut",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "cum on der Haut",
+    "target": "",
+    "expected": "cum on der Haut"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "cum on der Haut",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Enable notifications",
+    "target": "",
+    "expected": "enable notifications"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Enable notifications",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Enable notifications",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Enable notifications",
+    "target": "",
+    "expected": "Enable notifications"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Enable notifications",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Ask for help",
+    "target": "",
+    "expected": "ask for help"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Ask for help",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Ask for help",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Ask for help",
+    "target": "",
+    "expected": "Ask for help"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Ask for help",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hello\nWorld",
+    "target": "",
+    "expected": "hello world"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hello\nWorld",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Hello\nWorld",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hello\nWorld",
+    "target": "",
+    "expected": "Hello\nWorld"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hello\nWorld",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "AtWork",
+    "target": "",
+    "expected": "atwork"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "AtWork",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "AtWork",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "AtWork",
+    "target": "",
+    "expected": "Bei der Arbeit"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "AtWork",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "BodyHair",
+    "target": "",
+    "expected": "bodyhair"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "BodyHair",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "BodyHair",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "BodyHair",
+    "target": "",
+    "expected": "Körperbehaarung"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "BodyHair",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "BodySelector",
+    "target": "",
+    "expected": "bodyselector"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "BodySelector",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "BodySelector",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "BodySelector",
+    "target": "",
+    "expected": "Körperauswahl"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "BodySelector",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumClean",
+    "target": "",
+    "expected": "cumclean"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumClean",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumClean",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumClean",
+    "target": "",
+    "expected": "Sperma entfernt"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumClean",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumDazed",
+    "target": "",
+    "expected": "cumdazed"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumDazed",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumDazed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumDazed",
+    "target": "",
+    "expected": "Sperma-benommen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumDazed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumDrinkCooldown",
+    "target": "",
+    "expected": "cumdrinkcooldown"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumDrinkCooldown",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumDrinkCooldown",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumDrinkCooldown",
+    "target": "",
+    "expected": "Sperma-Trinken-Abklingzeit"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumDrinkCooldown",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumQueen",
+    "target": "",
+    "expected": "cumqueen"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumQueen",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumQueen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumQueen",
+    "target": "",
+    "expected": "Sperma-Queen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumQueen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumTrigger",
+    "target": "",
+    "expected": "cumtrigger"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumTrigger",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumTrigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumTrigger",
+    "target": "",
+    "expected": "Sperma-Auslöser"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumTrigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumsumablesResolved",
+    "target": "",
+    "expected": "cumsumablesresolved"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumsumablesResolved",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumsumablesResolved",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumsumablesResolved",
+    "target": "",
+    "expected": "Cumsumables gelöst"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumsumablesResolved",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCum",
+    "target": "",
+    "expected": "extracum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCum",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCum",
+    "target": "",
+    "expected": "Extra-Sperma"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCumHands",
+    "target": "",
+    "expected": "extracumhands"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCumHands",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCumHands",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCumHands",
+    "target": "",
+    "expected": "Extra-Sperma an den Händen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCumHands",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCumHandsLegs",
+    "target": "",
+    "expected": "extracumhandslegs"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCumHandsLegs",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCumHandsLegs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCumHandsLegs",
+    "target": "",
+    "expected": "Extra-Sperma an Händen und Beinen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCumHandsLegs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCumLegs",
+    "target": "",
+    "expected": "extracumlegs"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCumLegs",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCumLegs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCumLegs",
+    "target": "",
+    "expected": "Extra-Sperma an den Beinen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCumLegs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCumPenisAll",
+    "target": "",
+    "expected": "extracumpenisall"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCumPenisAll",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCumPenisAll",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCumPenisAll",
+    "target": "",
+    "expected": "Extra-Sperma am ganzen Penis"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCumPenisAll",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "ExtraCumPenisBase",
+    "target": "",
+    "expected": "extracumpenisbase"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "ExtraCumPenisBase",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "ExtraCumPenisBase",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "ExtraCumPenisBase",
+    "target": "",
+    "expected": "Extra-Sperma am Penisansatz"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "ExtraCumPenisBase",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "GayBar",
+    "target": "",
+    "expected": "gaybar"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "GayBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "GayBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "GayBar",
+    "target": "",
+    "expected": "Schwule Bar"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "GayBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "GayBear",
+    "target": "",
+    "expected": "gaybear"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "GayBear",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "GayBear",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "GayBear",
+    "target": "",
+    "expected": "Bär"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "GayBear",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "GayClub",
+    "target": "",
+    "expected": "gayclub"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "GayClub",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "GayClub",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "GayClub",
+    "target": "",
+    "expected": "Schwuler Club"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "GayClub",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "GayDating",
+    "target": "",
+    "expected": "gaydating"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "GayDating",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "GayDating",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "GayDating",
+    "target": "",
+    "expected": "Schwules Dating"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "GayDating",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "GayRomance",
+    "target": "",
+    "expected": "gayromance"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "GayRomance",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "GayRomance",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "GayRomance",
+    "target": "",
+    "expected": "Schwule Romanze"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "GayRomance",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumAll",
+    "target": "",
+    "expected": "hiddencumall"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumAll",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumAll",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumAll",
+    "target": "",
+    "expected": "Verstecktes Sperma überall"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumAll",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumChest",
+    "target": "",
+    "expected": "hiddencumchest"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumChest",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumChest",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumChest",
+    "target": "",
+    "expected": "Verstecktes Sperma auf der Brust"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumChest",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumChestSoaked",
+    "target": "",
+    "expected": "hiddencumchestsoaked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumChestSoaked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumChestSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumChestSoaked",
+    "target": "",
+    "expected": "Versteckte spermadurchtränkte Brust"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumChestSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumFaceSoaked",
+    "target": "",
+    "expected": "hiddencumfacesoaked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumFaceSoaked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumFaceSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumFaceSoaked",
+    "target": "",
+    "expected": "Verstecktes spermadurchtränktes Gesicht"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumFaceSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumFaced",
+    "target": "",
+    "expected": "hiddencumfaced"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumFaced",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumFaced",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumFaced",
+    "target": "",
+    "expected": "Verstecktes besamtes Gesicht"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumFaced",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumPresent",
+    "target": "",
+    "expected": "hiddencumpresent"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumPresent",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumPresent",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumPresent",
+    "target": "",
+    "expected": "Verstecktes Sperma vorhanden"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumPresent",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumVagina",
+    "target": "",
+    "expected": "hiddencumvagina"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumVagina",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumVagina",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumVagina",
+    "target": "",
+    "expected": "Verstecktes Sperma an der Vagina"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumVagina",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "HiddenCumVaginaSoaked",
+    "target": "",
+    "expected": "hiddencumvaginasoaked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "HiddenCumVaginaSoaked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "HiddenCumVaginaSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "HiddenCumVaginaSoaked",
+    "target": "",
+    "expected": "Versteckte spermadurchtränkte Vagina"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "HiddenCumVaginaSoaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hidden_SeesCumBuff",
+    "target": "",
+    "expected": "hidden_seescumbuff"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hidden_SeesCumBuff",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hidden_SeesCumBuff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hidden_SeesCumBuff",
+    "target": "",
+    "expected": "Hidden_SeesCumBuff"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hidden_SeesCumBuff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "LowerBack",
+    "target": "",
+    "expected": "lowerback"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "LowerBack",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "LowerBack",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "LowerBack",
+    "target": "",
+    "expected": "Unterer Rücken"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "LowerBack",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "LeatherBar",
+    "target": "",
+    "expected": "leatherbar"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "LeatherBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "LeatherBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "LeatherBar",
+    "target": "",
+    "expected": "Lederbar"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "LeatherBar",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "NuditySettings",
+    "target": "",
+    "expected": "nuditysettings"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "NuditySettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "NuditySettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "NuditySettings",
+    "target": "",
+    "expected": "Nacktheitseinstellungen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "NuditySettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "PeepingSims",
+    "target": "",
+    "expected": "peepingsims"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "PeepingSims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "PeepingSims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "PeepingSims",
+    "target": "",
+    "expected": "Spannende Sims"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "PeepingSims",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "PowerBottom",
+    "target": "",
+    "expected": "powerbottom"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "PowerBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "PowerBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "PowerBottom",
+    "target": "",
+    "expected": "Power-Bottom"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "PowerBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "PrideFlag",
+    "target": "",
+    "expected": "prideflag"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "PrideFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "PrideFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "PrideFlag",
+    "target": "",
+    "expected": "Pride-Flagge"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "PrideFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "RainbowFlag",
+    "target": "",
+    "expected": "rainbowflag"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "RainbowFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "RainbowFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "RainbowFlag",
+    "target": "",
+    "expected": "Regenbogenflagge"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "RainbowFlag",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SeenWithFacial",
+    "target": "",
+    "expected": "seenwithfacial"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SeenWithFacial",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "SeenWithFacial",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SeenWithFacial",
+    "target": "",
+    "expected": "Mit Gesichtsbesamung gesehen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SeenWithFacial",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexAlluring",
+    "target": "",
+    "expected": "sexalluring"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexAlluring",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexAlluring",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexAlluring",
+    "target": "",
+    "expected": "Sexuell verführerisch"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexAlluring",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SubBottom",
+    "target": "",
+    "expected": "subbottom"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SubBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SubBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SubBottom",
+    "target": "",
+    "expected": "Devoter Bottom"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SubBottom",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexLocations",
+    "target": "",
+    "expected": "sexlocations"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexLocations",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexLocations",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexLocations",
+    "target": "",
+    "expected": "Sex-Orte"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexLocations",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexParty",
+    "target": "",
+    "expected": "sexparty"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexParty",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexParty",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexParty",
+    "target": "",
+    "expected": "Sexparty"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexParty",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexPlaylist",
+    "target": "",
+    "expected": "sexplaylist"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexPlaylist",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexPlaylist",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexPlaylist",
+    "target": "",
+    "expected": "Sex-Playlist"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexPlaylist",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexSettings",
+    "target": "",
+    "expected": "sexsettings"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexSettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexSettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexSettings",
+    "target": "",
+    "expected": "Sex-Einstellungen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexSettings",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SexTuner",
+    "target": "",
+    "expected": "sextuner"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SexTuner",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "SexTuner",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SexTuner",
+    "target": "",
+    "expected": "Sex-Tuning"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SexTuner",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "TempCumSwallowed",
+    "target": "",
+    "expected": "tempcumswallowed"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "TempCumSwallowed",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "TempCumSwallowed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "TempCumSwallowed",
+    "target": "",
+    "expected": "Temporär Sperma geschluckt"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "TempCumSwallowed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "TestWWCum",
+    "target": "",
+    "expected": "testwwcum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "TestWWCum",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "TestWWCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "TestWWCum",
+    "target": "",
+    "expected": "Test WW Sperma"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "TestWWCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "TraitMoodLocked",
+    "target": "",
+    "expected": "traitmoodlocked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "TraitMoodLocked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "TraitMoodLocked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "TraitMoodLocked",
+    "target": "",
+    "expected": "Merkmalsstimmung gesperrt"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "TraitMoodLocked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "TraitMoodLockTemp",
+    "target": "",
+    "expected": "traitmoodlocktemp"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "TraitMoodLockTemp",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "TraitMoodLockTemp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "TraitMoodLockTemp",
+    "target": "",
+    "expected": "Merkmalsstimmung temporär gesperrt"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "TraitMoodLockTemp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "UpperBack",
+    "target": "",
+    "expected": "upperback"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "UpperBack",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "UpperBack",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "UpperBack",
+    "target": "",
+    "expected": "Oberer Rücken"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "UpperBack",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "All",
+    "target": "",
+    "expected": "all"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "All",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "All",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "All",
+    "target": "",
+    "expected": "All"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "All",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Addict",
+    "target": "",
+    "expected": "addict"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Addict",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Addict",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Addict",
+    "target": "",
+    "expected": "Addict"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Addict",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Ask",
+    "target": "",
+    "expected": "ask"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Ask",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Ask",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Ask",
+    "target": "",
+    "expected": "Ask"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Ask",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Aura",
+    "target": "",
+    "expected": "aura"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Aura",
+    "target": "",
+    "expected": "Aura"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Back",
+    "target": "",
+    "expected": "back"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Back",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Back",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Back",
+    "target": "",
+    "expected": "Back"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Back",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Base",
+    "target": "",
+    "expected": "base"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Base",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Base",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Base",
+    "target": "",
+    "expected": "Base"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Base",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Buff",
+    "target": "",
+    "expected": "buff"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Buff",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Buff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Buff",
+    "target": "",
+    "expected": "Buff"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Buff",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Butt",
+    "target": "",
+    "expected": "butt"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Butt",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Butt",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Butt",
+    "target": "",
+    "expected": "Butt"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Butt",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Chest",
+    "target": "",
+    "expected": "chest"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Chest",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Chest",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Chest",
+    "target": "",
+    "expected": "Chest"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Chest",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Clean",
+    "target": "",
+    "expected": "clean"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Clean",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Clean",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Clean",
+    "target": "",
+    "expected": "Clean"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Clean",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CM",
+    "target": "",
+    "expected": "cm"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CM",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "CM",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CM",
+    "target": "",
+    "expected": "CM"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CM",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cooch",
+    "target": "",
+    "expected": "cooch"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cooch",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Cooch",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cooch",
+    "target": "",
+    "expected": "Cooch"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cooch",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cooldown",
+    "target": "",
+    "expected": "cooldown"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cooldown",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Cooldown",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cooldown",
+    "target": "",
+    "expected": "Cooldown"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cooldown",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Confessional",
+    "target": "",
+    "expected": "confessional"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Confessional",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Confessional",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Confessional",
+    "target": "",
+    "expected": "Confessional"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Confessional",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Consumable",
+    "target": "",
+    "expected": "consumable"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Consumable",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Consumable",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Consumable",
+    "target": "",
+    "expected": "Consumable"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Consumable",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cum",
+    "target": "",
+    "expected": "cum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cum",
+    "target": "",
+    "expected": "Cum"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cumshine",
+    "target": "",
+    "expected": "cumshine"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cumshine",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Cumshine",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cumshine",
+    "target": "",
+    "expected": "Cumshine"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cumshine",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Dazed",
+    "target": "",
+    "expected": "dazed"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Dazed",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Dazed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Dazed",
+    "target": "",
+    "expected": "Dazed"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Dazed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Disabled",
+    "target": "",
+    "expected": "disabled"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Disabled",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Disabled",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Disabled",
+    "target": "",
+    "expected": "Disabled"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Disabled",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Drink",
+    "target": "",
+    "expected": "drink"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Drink",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Drink",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Drink",
+    "target": "",
+    "expected": "Drink"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Drink",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Extra",
+    "target": "",
+    "expected": "extra"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Extra",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Extra",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Extra",
+    "target": "",
+    "expected": "Extra"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Extra",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Face",
+    "target": "",
+    "expected": "face"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Face",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Face",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Face",
+    "target": "",
+    "expected": "Face"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Face",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Faced",
+    "target": "",
+    "expected": "faced"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Faced",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Faced",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Faced",
+    "target": "",
+    "expected": "Faced"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Faced",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Gooey",
+    "target": "",
+    "expected": "gooey"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Gooey",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Gooey",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Gooey",
+    "target": "",
+    "expected": "Gooey"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Gooey",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hands",
+    "target": "",
+    "expected": "hands"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hands",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hands",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hands",
+    "target": "",
+    "expected": "Hands"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hands",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hidden",
+    "target": "",
+    "expected": "hidden"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hidden",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hidden",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hidden",
+    "target": "",
+    "expected": "Hidden"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hidden",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Ignore",
+    "target": "",
+    "expected": "ignore"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Ignore",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Ignore",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Ignore",
+    "target": "",
+    "expected": "Ignore"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Ignore",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "In",
+    "target": "",
+    "expected": "in"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "In",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "In",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "In",
+    "target": "",
+    "expected": "In"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "In",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Legs",
+    "target": "",
+    "expected": "legs"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Legs",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Legs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Legs",
+    "target": "",
+    "expected": "Legs"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Legs",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Lock",
+    "target": "",
+    "expected": "lock"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Lock",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Lock",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Lock",
+    "target": "",
+    "expected": "Lock"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Lock",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Locked",
+    "target": "",
+    "expected": "locked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Locked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Locked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Locked",
+    "target": "",
+    "expected": "Locked"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Locked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Lower",
+    "target": "",
+    "expected": "lower"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Lower",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Lower",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Lower",
+    "target": "",
+    "expected": "Lower"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Lower",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Min",
+    "target": "",
+    "expected": "min"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Min",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Min",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Min",
+    "target": "",
+    "expected": "Min"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Min",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "MinTime",
+    "target": "",
+    "expected": "mintime"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "MinTime",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "MinTime",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "MinTime",
+    "target": "",
+    "expected": "Mindest-Zeit"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "MinTime",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Mood",
+    "target": "",
+    "expected": "mood"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Mood",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Mood",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Mood",
+    "target": "",
+    "expected": "Mood"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Mood",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Masturbating",
+    "target": "",
+    "expected": "masturbating"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Masturbating",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Masturbating",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Masturbating",
+    "target": "",
+    "expected": "Masturbating"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Masturbating",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Outcome",
+    "target": "",
+    "expected": "outcome"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Outcome",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Outcome",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Outcome",
+    "target": "",
+    "expected": "Outcome"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Outcome",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Penis",
+    "target": "",
+    "expected": "penis"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Penis",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Penis",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Penis",
+    "target": "",
+    "expected": "Penis"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Penis",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Progress",
+    "target": "",
+    "expected": "progress"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Progress",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Progress",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Progress",
+    "target": "",
+    "expected": "Progress"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Progress",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Present",
+    "target": "",
+    "expected": "present"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Present",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Present",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Present",
+    "target": "",
+    "expected": "Present"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Present",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "PC",
+    "target": "",
+    "expected": "pc"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "PC",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "PC",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "PC",
+    "target": "",
+    "expected": "PC"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "PC",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Queen",
+    "target": "",
+    "expected": "queen"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Queen",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Queen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Queen",
+    "target": "",
+    "expected": "Queen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Queen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Resolved",
+    "target": "",
+    "expected": "resolved"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Resolved",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Resolved",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Resolved",
+    "target": "",
+    "expected": "Resolved"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Resolved",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Save",
+    "target": "",
+    "expected": "save"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Save",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Save",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Save",
+    "target": "",
+    "expected": "Save"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Save",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SaveCum",
+    "target": "",
+    "expected": "savecum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SaveCum",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "SaveCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SaveCum",
+    "target": "",
+    "expected": "speichern-Sperma"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SaveCum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Sees",
+    "target": "",
+    "expected": "sees"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Sees",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Sees",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Sees",
+    "target": "",
+    "expected": "Sees"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Sees",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Seen",
+    "target": "",
+    "expected": "seen"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Seen",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Seen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Seen",
+    "target": "",
+    "expected": "Seen"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Seen",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Signed",
+    "target": "",
+    "expected": "signed"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Signed",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Signed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Signed",
+    "target": "",
+    "expected": "Signed"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Signed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "SignedUp",
+    "target": "",
+    "expected": "signedup"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "SignedUp",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "SignedUp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "SignedUp",
+    "target": "",
+    "expected": "SignedUp"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "SignedUp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Soaked",
+    "target": "",
+    "expected": "soaked"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Soaked",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Soaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Soaked",
+    "target": "",
+    "expected": "Soaked"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Soaked",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Stats",
+    "target": "",
+    "expected": "stats"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Stats",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Stats",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Stats",
+    "target": "",
+    "expected": "Stats"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Stats",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Swallowed",
+    "target": "",
+    "expected": "swallowed"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Swallowed",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Swallowed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Swallowed",
+    "target": "",
+    "expected": "Swallowed"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Swallowed",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Temp",
+    "target": "",
+    "expected": "temp"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Temp",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Temp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Temp",
+    "target": "",
+    "expected": "Temp"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Temp",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Test",
+    "target": "",
+    "expected": "test"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Test",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Test",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Test",
+    "target": "",
+    "expected": "Test"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Test",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Time",
+    "target": "",
+    "expected": "time"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Time",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Time",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Time",
+    "target": "",
+    "expected": "Time"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Time",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Token",
+    "target": "",
+    "expected": "token"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Token",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "Token",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Token",
+    "target": "",
+    "expected": "Token"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Token",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Trait",
+    "target": "",
+    "expected": "trait"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Trait",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Trait",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Trait",
+    "target": "",
+    "expected": "Trait"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Trait",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Trigger",
+    "target": "",
+    "expected": "trigger"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Trigger",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Trigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Trigger",
+    "target": "",
+    "expected": "Trigger"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Trigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Upper",
+    "target": "",
+    "expected": "upper"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Upper",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Upper",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Upper",
+    "target": "",
+    "expected": "Upper"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Upper",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Vagina",
+    "target": "",
+    "expected": "vagina"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Vagina",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Vagina",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Vagina",
+    "target": "",
+    "expected": "Vagina"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Vagina",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "With",
+    "target": "",
+    "expected": "with"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "With",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "With",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "With",
+    "target": "",
+    "expected": "With"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "With",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "WW",
+    "target": "",
+    "expected": "ww"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "WW",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "looks_german",
+    "source": "WW",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "WW",
+    "target": "",
+    "expected": "WW"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "WW",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cum Queen Aura",
+    "target": "",
+    "expected": "cum queen aura"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cum Queen Aura",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Cum Queen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cum Queen Aura",
+    "target": "",
+    "expected": "Sperma-Queen-Aura"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cum Queen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "CumQueen Aura",
+    "target": "",
+    "expected": "cumqueen aura"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "CumQueen Aura",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "CumQueen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "CumQueen Aura",
+    "target": "",
+    "expected": "Sperma-Queen-Aura"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "CumQueen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hidden Cum Queen Aura",
+    "target": "",
+    "expected": "hidden cum queen aura"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hidden Cum Queen Aura",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hidden Cum Queen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hidden Cum Queen Aura",
+    "target": "",
+    "expected": "Versteckte Sperma-Queen-Aura"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hidden Cum Queen Aura",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Hidden Cum",
+    "target": "",
+    "expected": "hidden cum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Hidden Cum",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Hidden Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Hidden Cum",
+    "target": "",
+    "expected": "Verstecktes Sperma"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Hidden Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Extra Cum",
+    "target": "",
+    "expected": "extra cum"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Extra Cum",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Extra Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Extra Cum",
+    "target": "",
+    "expected": "Extra-Sperma"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Extra Cum",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "normalize_lookup_key",
+    "source": "Cum Trigger",
+    "target": "",
+    "expected": "cum trigger"
+  },
+  {
+    "function": "is_technical_translation_candidate",
+    "source": "Cum Trigger",
+    "target": "",
+    "expected": true
+  },
+  {
+    "function": "looks_german",
+    "source": "Cum Trigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "translate_compound_terms",
+    "source": "Cum Trigger",
+    "target": "",
+    "expected": "Sperma-Auslöser"
+  },
+  {
+    "function": "looks_polishable_german",
+    "source": "Cum Trigger",
+    "target": "",
+    "expected": false
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Hello",
+    "target": "Hallo",
+    "expected": "Hallo"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Hello",
+    "target": "Hallo",
+    "expected": "Hallo"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Hello",
+    "target": "Hallo",
+    "expected": "Hallo"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Hello",
+    "target": "Hallo",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "WickedWhims",
+    "target": "Böse Launen",
+    "expected": "WickedWhims"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "WickedWhims",
+    "target": "Böse Launen",
+    "expected": "WickedWhims"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "WickedWhims",
+    "target": "Böse Launen",
+    "expected": "WickedWhims"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "WickedWhims",
+    "target": "Böse Launen",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Enable notifications",
+    "target": "Aktivieren Sie Ihre Benachrichtigungen",
+    "expected": "Aktivieren Sie Ihre Benachrichtigungen"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Enable notifications",
+    "target": "Aktivieren Sie Ihre Benachrichtigungen",
+    "expected": "Aktiviere deine Benachrichtigungen"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Enable notifications",
+    "target": "Aktivieren Sie Ihre Benachrichtigungen",
+    "expected": "Aktivieren Sie Ihre Benachrichtigungen"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Enable notifications",
+    "target": "Aktivieren Sie Ihre Benachrichtigungen",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Ask for help",
+    "target": "Bitte um Hilfe",
+    "expected": "Bitte um Hilfe"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Ask for help",
+    "target": "Bitte um Hilfe",
+    "expected": "Um Hilfe bitten"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Ask for help",
+    "target": "Bitte um Hilfe",
+    "expected": "Bitte um Hilfe"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Ask for help",
+    "target": "Bitte um Hilfe",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "{M0.he}{F0.she} mit {0.SimPronounObjective}",
+    "expected": "{M0.er}{F0.sie} mit {M0.ihm}{F0.ihr}"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Other",
+    "target": "{M0.he}{F0.she} mit {0.SimPronounObjective}",
+    "expected": "{M0.er}{F0.sie} mit {M0.ihm}{F0.ihr}"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Other",
+    "target": "{M0.he}{F0.she} mit {0.SimPronounObjective}",
+    "expected": "{M0.he}{F0.she} mit {0.SimPronounObjective}"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Other",
+    "target": "{M0.he}{F0.she} mit {0.SimPronounObjective}",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "{0.SimPronounPossessiveDependent} die Mutter",
+    "expected": "{M0.seine}{F0.ihre} Mutter"
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Other",
+    "target": "{0.SimPronounPossessiveDependent} die Mutter",
+    "expected": "{M0.seine}{F0.ihre} Mutter"
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Other",
+    "target": "{0.SimPronounPossessiveDependent} die Mutter",
+    "expected": "{0.SimPronounPossessiveDependent} die Mutter"
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Other",
+    "target": "{0.SimPronounPossessiveDependent} die Mutter",
+    "expected": true
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.him}{F0.her} Kribbeln with excitement.",
+    "expected": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.ihn}{F0.sie} Kribbeln with excitement."
+  },
+  {
+    "function": "polish_german_translation",
+    "source": "Other",
+    "target": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.him}{F0.her} Kribbeln with excitement.",
+    "expected": "Das Gefühl von Sperma auf der Haut von {0.SimFirstName} lässt {M0.ihn}{F0.sie} vor Erregung kribbeln."
+  },
+  {
+    "function": "repair_wicked_brand_terms",
+    "source": "Other",
+    "target": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.him}{F0.her} Kribbeln with excitement.",
+    "expected": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.him}{F0.her} Kribbeln with excitement."
+  },
+  {
+    "function": "is_good_dictionary_entry",
+    "source": "Other",
+    "target": "The feeling of cum on {0.SimFirstName}'s Haut makes {M0.him}{F0.her} Kribbeln with excitement.",
+    "expected": false
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} Mutter",
+    "expected": "mit {M0.seinem}{F0.ihrem} Mutter"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} Mutter",
+    "expected": "von {M0.seinem}{F0.ihrem} Mutter"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} Mutter",
+    "expected": "für {M0.seine}{F0.ihre} Mutter"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} Mutter",
+    "expected": " {M0.seine}{F0.ihre} Mutter"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} Vater",
+    "expected": "mit {M0.seinem}{F0.ihrem} Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} Vater",
+    "expected": "von {M0.seinem}{F0.ihrem} Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} Vater",
+    "expected": "für {M0.seine}{F0.ihre} Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} Vater",
+    "expected": " {M0.seine}{F0.ihre} Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} Kind",
+    "expected": "mit {M0.seinem}{F0.ihrem} Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} Kind",
+    "expected": "von {M0.seinem}{F0.ihrem} Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} Kind",
+    "expected": "für {M0.seine}{F0.ihre} Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} Kind",
+    "expected": " {M0.seine}{F0.ihre} Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} Freunden",
+    "expected": "mit {M0.seinem}{F0.ihrem} Freunden"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} Freunden",
+    "expected": "von {M0.seinem}{F0.ihrem} Freunden"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} Freunden",
+    "expected": "für {M0.seine}{F0.ihre} Freunden"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} Freunden",
+    "expected": " {M0.seine}{F0.ihre} Freunden"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} großer Vater",
+    "expected": "mit {M0.seinem}{F0.ihrem} großer Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} großer Vater",
+    "expected": "von {M0.seinem}{F0.ihrem} großer Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} großer Vater",
+    "expected": "für {M0.seine}{F0.ihre} großer Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} großer Vater",
+    "expected": " {M0.seine}{F0.ihre} großer Vater"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} kleines Kind",
+    "expected": "mit {M0.seinem}{F0.ihrem} kleines Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} kleines Kind",
+    "expected": "von {M0.seinem}{F0.ihrem} kleines Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} kleines Kind",
+    "expected": "für {M0.seine}{F0.ihre} kleines Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} kleines Kind",
+    "expected": " {M0.seine}{F0.ihre} kleines Kind"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "mit {0.SimPronounPossessiveDependent} Brust",
+    "expected": "mit {M0.seinem}{F0.ihrem} Brust"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "von {0.SimPronounPossessiveDependent} Brust",
+    "expected": "von {M0.seinem}{F0.ihrem} Brust"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": "für {0.SimPronounPossessiveDependent} Brust",
+    "expected": "für {M0.seine}{F0.ihre} Brust"
+  },
+  {
+    "function": "postprocess_pronoun_placeholders",
+    "source": "Other",
+    "target": " {0.SimPronounPossessiveDependent} Brust",
+    "expected": " {M0.seine}{F0.ihre} Brust"
+  }
+]

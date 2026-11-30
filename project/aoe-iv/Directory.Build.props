@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Früher Import: Auch NuGet-Zwischendateien bleiben außerhalb der Quellen. -->
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\build\aoe-iv\bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\aoe-iv\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/bin/**;**/obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

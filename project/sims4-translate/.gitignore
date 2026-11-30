@@ -1,0 +1,20 @@
+# Temporäre Build-Ausgaben und fertige lokale Installation
+/build/
+/dist/
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+# Persönliche Daten und Sicherungen
+settings.ini
+config.ini
+package_state.json
+recent_work.json
+*.bak
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

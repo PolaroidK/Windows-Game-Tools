@@ -1,0 +1,993 @@
+{
+  "looks_german_markers": [
+    "ä",
+    "ö",
+    "ü",
+    "ß",
+    " der ",
+    " die ",
+    " das ",
+    " den ",
+    " dem ",
+    " des ",
+    " und ",
+    " oder ",
+    " nicht ",
+    " keine ",
+    " kein ",
+    " einstellungen",
+    " eigenschaften",
+    " beziehung",
+    " sicher",
+    " profil ",
+    " erweitert",
+    " personalisierung",
+    " hauptsächlich",
+    " sonstiges",
+    " standard",
+    " installiert",
+    " beta ",
+    " noir ",
+    " penis ",
+    " zurück",
+    " zurücksetzen",
+    " sie ",
+    " dass ",
+    " für ",
+    " mit ",
+    " auf ",
+    " von ",
+    " zu "
+  ],
+  "PROTECTED_CAMEL_WORDS": [
+    "AdviserBot",
+    "CmarNYC",
+    "GameVersion",
+    "ObjectDescription",
+    "ObjectName",
+    "SimFirstName",
+    "SimHub",
+    "SimName",
+    "SimPronounObjective",
+    "SimPronounPossessiveDependent",
+    "SimPronounPossessiveIndependent",
+    "SimPronounSubjective",
+    "WickedWhims",
+    "WonderfulWhims",
+    "WooHoo"
+  ],
+  "COMPOUND_TRANSLATIONS": {
+    "AtWork": "Bei der Arbeit",
+    "BodyHair": "Körperbehaarung",
+    "BodySelector": "Körperauswahl",
+    "CumClean": "Sperma entfernt",
+    "CumDazed": "Sperma-benommen",
+    "CumDrinkCooldown": "Sperma-Trinken-Abklingzeit",
+    "CumQueen": "Sperma-Queen",
+    "CumTrigger": "Sperma-Auslöser",
+    "CumsumablesResolved": "Cumsumables gelöst",
+    "ExtraCum": "Extra-Sperma",
+    "ExtraCumHands": "Extra-Sperma an den Händen",
+    "ExtraCumHandsLegs": "Extra-Sperma an Händen und Beinen",
+    "ExtraCumLegs": "Extra-Sperma an den Beinen",
+    "ExtraCumPenisAll": "Extra-Sperma am ganzen Penis",
+    "ExtraCumPenisBase": "Extra-Sperma am Penisansatz",
+    "GayBar": "Schwule Bar",
+    "GayBear": "Bär",
+    "GayClub": "Schwuler Club",
+    "GayDating": "Schwules Dating",
+    "GayRomance": "Schwule Romanze",
+    "HiddenCumAll": "Verstecktes Sperma überall",
+    "HiddenCumChest": "Verstecktes Sperma auf der Brust",
+    "HiddenCumChestSoaked": "Versteckte spermadurchtränkte Brust",
+    "HiddenCumFaceSoaked": "Verstecktes spermadurchtränktes Gesicht",
+    "HiddenCumFaced": "Verstecktes besamtes Gesicht",
+    "HiddenCumPresent": "Verstecktes Sperma vorhanden",
+    "HiddenCumVagina": "Verstecktes Sperma an der Vagina",
+    "HiddenCumVaginaSoaked": "Versteckte spermadurchtränkte Vagina",
+    "Hidden_SeesCumBuff": "Versteckt: Sieht Sperma-Buff",
+    "LowerBack": "Unterer Rücken",
+    "LeatherBar": "Lederbar",
+    "NuditySettings": "Nacktheitseinstellungen",
+    "PeepingSims": "Spannende Sims",
+    "PowerBottom": "Power-Bottom",
+    "PrideFlag": "Pride-Flagge",
+    "RainbowFlag": "Regenbogenflagge",
+    "SeenWithFacial": "Mit Gesichtsbesamung gesehen",
+    "SexAlluring": "Sexuell verführerisch",
+    "SubBottom": "Devoter Bottom",
+    "SexLocations": "Sex-Orte",
+    "SexParty": "Sexparty",
+    "SexPlaylist": "Sex-Playlist",
+    "SexSettings": "Sex-Einstellungen",
+    "SexTuner": "Sex-Tuning",
+    "TempCumSwallowed": "Temporär Sperma geschluckt",
+    "TestWWCum": "Test WW Sperma",
+    "TraitMoodLocked": "Merkmalsstimmung gesperrt",
+    "TraitMoodLockTemp": "Merkmalsstimmung temporär gesperrt",
+    "UpperBack": "Oberer Rücken"
+  },
+  "MOD_PHRASE_TRANSLATIONS": {
+    "Cum Queen Aura": "Sperma-Queen-Aura",
+    "CumQueen Aura": "Sperma-Queen-Aura",
+    "Hidden Cum Queen Aura": "Versteckte Sperma-Queen-Aura",
+    "Hidden Cum": "Verstecktes Sperma",
+    "Extra Cum": "Extra-Sperma",
+    "Cum Trigger": "Sperma-Auslöser"
+  },
+  "WICKED_TERM_NOUNS": {
+    "animations": [
+      "Animationen"
+    ],
+    "animation": [
+      "Animation"
+    ],
+    "attributes": [
+      "Attribute",
+      "Eigenschaften"
+    ],
+    "attribute": [
+      "Attribut",
+      "Eigenschaft"
+    ],
+    "jobs": [
+      "Jobs",
+      "Berufe"
+    ],
+    "job": [
+      "Job",
+      "Beruf"
+    ],
+    "perversions": [
+      "Perversionen"
+    ],
+    "settings": [
+      "Einstellungen"
+    ],
+    "store": [
+      "Store",
+      "Shop",
+      "Laden"
+    ],
+    "traits": [
+      "Merkmale",
+      "Eigenschaften",
+      "Traits"
+    ],
+    "trait": [
+      "Merkmal",
+      "Eigenschaft",
+      "Trait"
+    ],
+    "whims": [
+      "Launen",
+      "Wünsche",
+      "Whims"
+    ],
+    "woohoo": [
+      "WooHoo",
+      "Techtelmechtel"
+    ]
+  },
+  "COMPOUND_PARTS": {
+    "All": "überall",
+    "Addict": "Sucht",
+    "Ask": "Frage",
+    "Aura": "Aura",
+    "Back": "Rücken",
+    "Base": "Ansatz",
+    "Buff": "Buff",
+    "Butt": "Hintern",
+    "Chest": "Brust",
+    "Clean": "sauber",
+    "CM": "CM",
+    "Cooch": "Muschi",
+    "Cooldown": "Abklingzeit",
+    "Confessional": "Beichte",
+    "Consumable": "Verbrauchsobjekt",
+    "Cum": "Sperma",
+    "Cumshine": "Cumshine",
+    "Dazed": "benommen",
+    "Disabled": "deaktiviert",
+    "Drink": "Trinken",
+    "Extra": "Extra",
+    "Face": "Gesicht",
+    "Faced": "besamt",
+    "Gooey": "klebrig",
+    "Hands": "Hände",
+    "Hidden": "versteckt",
+    "Ignore": "ignorieren",
+    "In": "in",
+    "Legs": "Beine",
+    "Lock": "Sperre",
+    "Locked": "gesperrt",
+    "Lower": "unterer",
+    "Min": "Mindest",
+    "MinTime": "Mindestzeit",
+    "Mood": "Stimmung",
+    "Masturbating": "Masturbieren",
+    "Outcome": "Ergebnis",
+    "Penis": "Penis",
+    "Progress": "Fortschritt",
+    "Present": "vorhanden",
+    "PC": "PC",
+    "Queen": "Queen",
+    "Resolved": "gelöst",
+    "Save": "speichern",
+    "SaveCum": "Sperma speichern",
+    "Sees": "sieht",
+    "Seen": "gesehen",
+    "Signed": "angemeldet",
+    "SignedUp": "angemeldet",
+    "Soaked": "durchtränkt",
+    "Stats": "Werte",
+    "Swallowed": "geschluckt",
+    "Temp": "temporär",
+    "Test": "Test",
+    "Time": "Zeit",
+    "Token": "Token",
+    "Trait": "Merkmal",
+    "Trigger": "Auslöser",
+    "Upper": "oberer",
+    "Vagina": "Vagina",
+    "With": "mit",
+    "WW": "WW"
+  },
+  "GERMAN_ARTICLE_PATTERN": "(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)",
+  "DATIVE_PREPOSITIONS": [
+    "an",
+    "auf",
+    "aus",
+    "bei",
+    "gegenüber",
+    "hinter",
+    "in",
+    "mit",
+    "nach",
+    "neben",
+    "seit",
+    "unter",
+    "von",
+    "vor",
+    "zu",
+    "zwischen",
+    "über"
+  ],
+  "FEMININE_NOUNS": [
+    "arbeit",
+    "begegnung",
+    "beziehung",
+    "familie",
+    "fantasie",
+    "haut",
+    "karriere",
+    "laune",
+    "liebe",
+    "lust",
+    "stimmung",
+    "umgebung",
+    "wange",
+    "zuneigung"
+  ],
+  "MASCULINE_NOUNS": [
+    "ehepartner",
+    "körper",
+    "liebhaber",
+    "mund",
+    "partner",
+    "sim"
+  ],
+  "NEUTER_NOUNS": [
+    "bedürfnis",
+    "bein",
+    "gesicht",
+    "leben",
+    "limit",
+    "verlangen"
+  ],
+  "PLURAL_DATIVE_NOUNS": [
+    "bedürfnissen",
+    "beinen",
+    "gedanken",
+    "händen",
+    "oberschenkeln"
+  ],
+  "looks_polishable_german_markers": [
+    " hören sie ",
+    " passen sie ",
+    " wählen sie ",
+    " klicken sie ",
+    " aktivieren sie ",
+    " deaktivieren sie ",
+    " möchten sie ",
+    " sind sie sicher",
+    " sie können ",
+    " sie müssen ",
+    " ihre ",
+    " ihr ",
+    " ihren ",
+    " ihrem ",
+    "bitten sie um",
+    "fragen sie nach"
+  ],
+  "_has_leftover_english_english_markers": [
+    " the ",
+    " of ",
+    " on ",
+    " in ",
+    " at ",
+    " with ",
+    " from ",
+    " to ",
+    " makes ",
+    " make ",
+    " feeling ",
+    " skin ",
+    " excitement ",
+    " arousal ",
+    " cum ",
+    " semen ",
+    " sex ",
+    " orgasm ",
+    " body ",
+    " hands "
+  ],
+  "_has_leftover_english_german_markers": [
+    " der ",
+    " die ",
+    " das ",
+    " auf ",
+    " mit ",
+    " von ",
+    " und ",
+    " sich ",
+    " haut ",
+    " erregung ",
+    " kribbeln ",
+    " sperma ",
+    " körper "
+  ],
+  "_translate_common_leftover_english_replacements": [
+    [
+      "\\bThe feeling of cum on\\b",
+      "Das Gefühl von Sperma auf"
+    ],
+    [
+      "\\bthe feeling of cum on\\b",
+      "das Gefühl von Sperma auf"
+    ],
+    [
+      "\\bThe feeling of semen on\\b",
+      "Das Gefühl von Sperma auf"
+    ],
+    [
+      "\\bthe feeling of semen on\\b",
+      "das Gefühl von Sperma auf"
+    ],
+    [
+      "\\bfeeling of cum on\\b",
+      "Gefühl von Sperma auf"
+    ],
+    [
+      "\\bfeeling of semen on\\b",
+      "Gefühl von Sperma auf"
+    ],
+    [
+      "\\bfeeling of\\b",
+      "Gefühl von"
+    ],
+    [
+      "\\bcum\\b",
+      "Sperma"
+    ],
+    [
+      "\\bsemen\\b",
+      "Sperma"
+    ],
+    [
+      "\\bon skin\\b",
+      "auf der Haut"
+    ],
+    [
+      "\\bskin\\b",
+      "Haut"
+    ],
+    [
+      "\\bmakes\\b",
+      "lässt"
+    ],
+    [
+      "\\bmake\\b",
+      "lässt"
+    ],
+    [
+      "\\bwith excitement\\b",
+      "vor Erregung"
+    ],
+    [
+      "\\bwith arousal\\b",
+      "vor Erregung"
+    ],
+    [
+      "\\bwith Erregung\\b",
+      "vor Erregung"
+    ],
+    [
+      "\\bexcitement\\b",
+      "Erregung"
+    ],
+    [
+      "\\barousal\\b",
+      "Erregung"
+    ],
+    [
+      "\\bKribbeln\\b",
+      "kribbeln"
+    ]
+  ],
+  "_polish_google_formal_german_replacements": [
+    [
+      "\\bHören Sie sich\\b",
+      "Höre dir"
+    ],
+    [
+      "\\bPassen Sie\\b",
+      "Passe"
+    ],
+    [
+      "\\bWählen Sie\\b",
+      "Wähle"
+    ],
+    [
+      "\\bKlicken Sie\\b",
+      "Klicke"
+    ],
+    [
+      "\\bSchneiden Sie\\b",
+      "Schneide"
+    ],
+    [
+      "\\bLesen Sie\\b",
+      "Lies"
+    ],
+    [
+      "\\bErwarten Sie\\b",
+      "Erwarte"
+    ],
+    [
+      "\\bTrainieren Sie\\b",
+      "Trainiere"
+    ],
+    [
+      "\\bGeben Sie\\b",
+      "Gib"
+    ],
+    [
+      "\\bBringen Sie\\b",
+      "Bring"
+    ],
+    [
+      "\\bVerbessern Sie\\b",
+      "Verbessere"
+    ],
+    [
+      "\\bBauen Sie\\b",
+      "Baue"
+    ],
+    [
+      "\\bHolen Sie\\b",
+      "Hol"
+    ],
+    [
+      "\\bKonzentrieren Sie\\b",
+      "Konzentriere"
+    ],
+    [
+      "\\bStimulieren Sie\\b",
+      "Stimuliere"
+    ],
+    [
+      "\\bAktivieren Sie\\b",
+      "Aktiviere"
+    ],
+    [
+      "\\bDeaktivieren Sie\\b",
+      "Deaktiviere"
+    ],
+    [
+      "\\bStellen Sie sicher\\b",
+      "Stelle sicher"
+    ],
+    [
+      "\\bBitte warten Sie\\b",
+      "Bitte warte"
+    ],
+    [
+      "\\bMöchten Sie\\b",
+      "Möchtest du"
+    ],
+    [
+      "\\bSind Sie sicher\\b",
+      "Bist du sicher"
+    ],
+    [
+      "\\bKönnen Sie\\b",
+      "Kannst du"
+    ],
+    [
+      "\\bkönnen Sie\\b",
+      "kannst du"
+    ],
+    [
+      "\\bMüssen Sie\\b",
+      "Musst du"
+    ],
+    [
+      "\\bmüssen Sie\\b",
+      "musst du"
+    ],
+    [
+      "\\bHaben Sie\\b",
+      "Hast du"
+    ],
+    [
+      "\\bhaben Sie\\b",
+      "hast du"
+    ],
+    [
+      "\\bWerden Sie\\b",
+      "Wirst du"
+    ],
+    [
+      "\\bwerden Sie\\b",
+      "wirst du"
+    ],
+    [
+      "\\bWissen Sie\\b",
+      "Weißt du"
+    ],
+    [
+      "\\bwissen Sie\\b",
+      "weißt du"
+    ],
+    [
+      "\\bSehen Sie\\b",
+      "Siehst du"
+    ],
+    [
+      "\\bsehen Sie\\b",
+      "siehst du"
+    ],
+    [
+      "\\bSie können\\b",
+      "Du kannst"
+    ],
+    [
+      "\\bSie müssen\\b",
+      "Du musst"
+    ],
+    [
+      "\\bSie sollten\\b",
+      "Du solltest"
+    ],
+    [
+      "\\bSie haben\\b",
+      "Du hast"
+    ],
+    [
+      "\\bSie werden\\b",
+      "Du wirst"
+    ],
+    [
+      "\\bSie wissen\\b",
+      "Du weißt"
+    ],
+    [
+      "\\bdass Sie\\b",
+      "dass du"
+    ],
+    [
+      "\\bIhre\\b",
+      "Deine"
+    ],
+    [
+      "\\bIhr\\b",
+      "Dein"
+    ],
+    [
+      "\\bIhren\\b",
+      "deinen"
+    ],
+    [
+      "\\bIhrem\\b",
+      "deinem"
+    ],
+    [
+      "\\bIhnen\\b",
+      "dir"
+    ]
+  ],
+  "_should_use_informal_ui_style_command_prefixes": [
+    "ask for ",
+    "ask ",
+    "listen to ",
+    "adjust ",
+    "select ",
+    "choose ",
+    "click ",
+    "enable ",
+    "disable ",
+    "set ",
+    "get rid of ",
+    "make sure "
+  ],
+  "_cleanup_english_pronoun_tokens_replacements": {
+    "he": "er",
+    "she": "sie",
+    "He": "Er",
+    "She": "Sie",
+    "him": "ihn",
+    "her": "sie",
+    "himself": "sich",
+    "herself": "sich"
+  },
+  "casefold": {
+    "µ": "μ",
+    "ß": "ss",
+    "ŉ": "ʼn",
+    "ſ": "s",
+    "ǰ": "ǰ",
+    "ͅ": "ι",
+    "ΐ": "ΐ",
+    "ΰ": "ΰ",
+    "ς": "σ",
+    "ϐ": "β",
+    "ϑ": "θ",
+    "ϕ": "φ",
+    "ϖ": "π",
+    "ϰ": "κ",
+    "ϱ": "ρ",
+    "ϵ": "ε",
+    "և": "եւ",
+    "Ꭰ": "Ꭰ",
+    "Ꭱ": "Ꭱ",
+    "Ꭲ": "Ꭲ",
+    "Ꭳ": "Ꭳ",
+    "Ꭴ": "Ꭴ",
+    "Ꭵ": "Ꭵ",
+    "Ꭶ": "Ꭶ",
+    "Ꭷ": "Ꭷ",
+    "Ꭸ": "Ꭸ",
+    "Ꭹ": "Ꭹ",
+    "Ꭺ": "Ꭺ",
+    "Ꭻ": "Ꭻ",
+    "Ꭼ": "Ꭼ",
+    "Ꭽ": "Ꭽ",
+    "Ꭾ": "Ꭾ",
+    "Ꭿ": "Ꭿ",
+    "Ꮀ": "Ꮀ",
+    "Ꮁ": "Ꮁ",
+    "Ꮂ": "Ꮂ",
+    "Ꮃ": "Ꮃ",
+    "Ꮄ": "Ꮄ",
+    "Ꮅ": "Ꮅ",
+    "Ꮆ": "Ꮆ",
+    "Ꮇ": "Ꮇ",
+    "Ꮈ": "Ꮈ",
+    "Ꮉ": "Ꮉ",
+    "Ꮊ": "Ꮊ",
+    "Ꮋ": "Ꮋ",
+    "Ꮌ": "Ꮌ",
+    "Ꮍ": "Ꮍ",
+    "Ꮎ": "Ꮎ",
+    "Ꮏ": "Ꮏ",
+    "Ꮐ": "Ꮐ",
+    "Ꮑ": "Ꮑ",
+    "Ꮒ": "Ꮒ",
+    "Ꮓ": "Ꮓ",
+    "Ꮔ": "Ꮔ",
+    "Ꮕ": "Ꮕ",
+    "Ꮖ": "Ꮖ",
+    "Ꮗ": "Ꮗ",
+    "Ꮘ": "Ꮘ",
+    "Ꮙ": "Ꮙ",
+    "Ꮚ": "Ꮚ",
+    "Ꮛ": "Ꮛ",
+    "Ꮜ": "Ꮜ",
+    "Ꮝ": "Ꮝ",
+    "Ꮞ": "Ꮞ",
+    "Ꮟ": "Ꮟ",
+    "Ꮠ": "Ꮠ",
+    "Ꮡ": "Ꮡ",
+    "Ꮢ": "Ꮢ",
+    "Ꮣ": "Ꮣ",
+    "Ꮤ": "Ꮤ",
+    "Ꮥ": "Ꮥ",
+    "Ꮦ": "Ꮦ",
+    "Ꮧ": "Ꮧ",
+    "Ꮨ": "Ꮨ",
+    "Ꮩ": "Ꮩ",
+    "Ꮪ": "Ꮪ",
+    "Ꮫ": "Ꮫ",
+    "Ꮬ": "Ꮬ",
+    "Ꮭ": "Ꮭ",
+    "Ꮮ": "Ꮮ",
+    "Ꮯ": "Ꮯ",
+    "Ꮰ": "Ꮰ",
+    "Ꮱ": "Ꮱ",
+    "Ꮲ": "Ꮲ",
+    "Ꮳ": "Ꮳ",
+    "Ꮴ": "Ꮴ",
+    "Ꮵ": "Ꮵ",
+    "Ꮶ": "Ꮶ",
+    "Ꮷ": "Ꮷ",
+    "Ꮸ": "Ꮸ",
+    "Ꮹ": "Ꮹ",
+    "Ꮺ": "Ꮺ",
+    "Ꮻ": "Ꮻ",
+    "Ꮼ": "Ꮼ",
+    "Ꮽ": "Ꮽ",
+    "Ꮾ": "Ꮾ",
+    "Ꮿ": "Ꮿ",
+    "Ᏸ": "Ᏸ",
+    "Ᏹ": "Ᏹ",
+    "Ᏺ": "Ᏺ",
+    "Ᏻ": "Ᏻ",
+    "Ᏼ": "Ᏼ",
+    "Ᏽ": "Ᏽ",
+    "ᏸ": "Ᏸ",
+    "ᏹ": "Ᏹ",
+    "ᏺ": "Ᏺ",
+    "ᏻ": "Ᏻ",
+    "ᏼ": "Ᏼ",
+    "ᏽ": "Ᏽ",
+    "ᲀ": "в",
+    "ᲁ": "д",
+    "ᲂ": "о",
+    "ᲃ": "с",
+    "ᲄ": "т",
+    "ᲅ": "т",
+    "ᲆ": "ъ",
+    "ᲇ": "ѣ",
+    "ᲈ": "ꙋ",
+    "ẖ": "ẖ",
+    "ẗ": "ẗ",
+    "ẘ": "ẘ",
+    "ẙ": "ẙ",
+    "ẚ": "aʾ",
+    "ẛ": "ṡ",
+    "ẞ": "ss",
+    "ὐ": "ὐ",
+    "ὒ": "ὒ",
+    "ὔ": "ὔ",
+    "ὖ": "ὖ",
+    "ᾀ": "ἀι",
+    "ᾁ": "ἁι",
+    "ᾂ": "ἂι",
+    "ᾃ": "ἃι",
+    "ᾄ": "ἄι",
+    "ᾅ": "ἅι",
+    "ᾆ": "ἆι",
+    "ᾇ": "ἇι",
+    "ᾈ": "ἀι",
+    "ᾉ": "ἁι",
+    "ᾊ": "ἂι",
+    "ᾋ": "ἃι",
+    "ᾌ": "ἄι",
+    "ᾍ": "ἅι",
+    "ᾎ": "ἆι",
+    "ᾏ": "ἇι",
+    "ᾐ": "ἠι",
+    "ᾑ": "ἡι",
+    "ᾒ": "ἢι",
+    "ᾓ": "ἣι",
+    "ᾔ": "ἤι",
+    "ᾕ": "ἥι",
+    "ᾖ": "ἦι",
+    "ᾗ": "ἧι",
+    "ᾘ": "ἠι",
+    "ᾙ": "ἡι",
+    "ᾚ": "ἢι",
+    "ᾛ": "ἣι",
+    "ᾜ": "ἤι",
+    "ᾝ": "ἥι",
+    "ᾞ": "ἦι",
+    "ᾟ": "ἧι",
+    "ᾠ": "ὠι",
+    "ᾡ": "ὡι",
+    "ᾢ": "ὢι",
+    "ᾣ": "ὣι",
+    "ᾤ": "ὤι",
+    "ᾥ": "ὥι",
+    "ᾦ": "ὦι",
+    "ᾧ": "ὧι",
+    "ᾨ": "ὠι",
+    "ᾩ": "ὡι",
+    "ᾪ": "ὢι",
+    "ᾫ": "ὣι",
+    "ᾬ": "ὤι",
+    "ᾭ": "ὥι",
+    "ᾮ": "ὦι",
+    "ᾯ": "ὧι",
+    "ᾲ": "ὰι",
+    "ᾳ": "αι",
+    "ᾴ": "άι",
+    "ᾶ": "ᾶ",
+    "ᾷ": "ᾶι",
+    "ᾼ": "αι",
+    "ι": "ι",
+    "ῂ": "ὴι",
+    "ῃ": "ηι",
+    "ῄ": "ήι",
+    "ῆ": "ῆ",
+    "ῇ": "ῆι",
+    "ῌ": "ηι",
+    "ῒ": "ῒ",
+    "ΐ": "ΐ",
+    "ῖ": "ῖ",
+    "ῗ": "ῗ",
+    "ῢ": "ῢ",
+    "ΰ": "ΰ",
+    "ῤ": "ῤ",
+    "ῦ": "ῦ",
+    "ῧ": "ῧ",
+    "ῲ": "ὼι",
+    "ῳ": "ωι",
+    "ῴ": "ώι",
+    "ῶ": "ῶ",
+    "ῷ": "ῶι",
+    "ῼ": "ωι",
+    "ꭰ": "Ꭰ",
+    "ꭱ": "Ꭱ",
+    "ꭲ": "Ꭲ",
+    "ꭳ": "Ꭳ",
+    "ꭴ": "Ꭴ",
+    "ꭵ": "Ꭵ",
+    "ꭶ": "Ꭶ",
+    "ꭷ": "Ꭷ",
+    "ꭸ": "Ꭸ",
+    "ꭹ": "Ꭹ",
+    "ꭺ": "Ꭺ",
+    "ꭻ": "Ꭻ",
+    "ꭼ": "Ꭼ",
+    "ꭽ": "Ꭽ",
+    "ꭾ": "Ꭾ",
+    "ꭿ": "Ꭿ",
+    "ꮀ": "Ꮀ",
+    "ꮁ": "Ꮁ",
+    "ꮂ": "Ꮂ",
+    "ꮃ": "Ꮃ",
+    "ꮄ": "Ꮄ",
+    "ꮅ": "Ꮅ",
+    "ꮆ": "Ꮆ",
+    "ꮇ": "Ꮇ",
+    "ꮈ": "Ꮈ",
+    "ꮉ": "Ꮉ",
+    "ꮊ": "Ꮊ",
+    "ꮋ": "Ꮋ",
+    "ꮌ": "Ꮌ",
+    "ꮍ": "Ꮍ",
+    "ꮎ": "Ꮎ",
+    "ꮏ": "Ꮏ",
+    "ꮐ": "Ꮐ",
+    "ꮑ": "Ꮑ",
+    "ꮒ": "Ꮒ",
+    "ꮓ": "Ꮓ",
+    "ꮔ": "Ꮔ",
+    "ꮕ": "Ꮕ",
+    "ꮖ": "Ꮖ",
+    "ꮗ": "Ꮗ",
+    "ꮘ": "Ꮘ",
+    "ꮙ": "Ꮙ",
+    "ꮚ": "Ꮚ",
+    "ꮛ": "Ꮛ",
+    "ꮜ": "Ꮜ",
+    "ꮝ": "Ꮝ",
+    "ꮞ": "Ꮞ",
+    "ꮟ": "Ꮟ",
+    "ꮠ": "Ꮠ",
+    "ꮡ": "Ꮡ",
+    "ꮢ": "Ꮢ",
+    "ꮣ": "Ꮣ",
+    "ꮤ": "Ꮤ",
+    "ꮥ": "Ꮥ",
+    "ꮦ": "Ꮦ",
+    "ꮧ": "Ꮧ",
+    "ꮨ": "Ꮨ",
+    "ꮩ": "Ꮩ",
+    "ꮪ": "Ꮪ",
+    "ꮫ": "Ꮫ",
+    "ꮬ": "Ꮬ",
+    "ꮭ": "Ꮭ",
+    "ꮮ": "Ꮮ",
+    "ꮯ": "Ꮯ",
+    "ꮰ": "Ꮰ",
+    "ꮱ": "Ꮱ",
+    "ꮲ": "Ꮲ",
+    "ꮳ": "Ꮳ",
+    "ꮴ": "Ꮴ",
+    "ꮵ": "Ꮵ",
+    "ꮶ": "Ꮶ",
+    "ꮷ": "Ꮷ",
+    "ꮸ": "Ꮸ",
+    "ꮹ": "Ꮹ",
+    "ꮺ": "Ꮺ",
+    "ꮻ": "Ꮻ",
+    "ꮼ": "Ꮼ",
+    "ꮽ": "Ꮽ",
+    "ꮾ": "Ꮾ",
+    "ꮿ": "Ꮿ",
+    "ﬀ": "ff",
+    "ﬁ": "fi",
+    "ﬂ": "fl",
+    "ﬃ": "ffi",
+    "ﬄ": "ffl",
+    "ﬅ": "st",
+    "ﬆ": "st",
+    "ﬓ": "մն",
+    "ﬔ": "մե",
+    "ﬕ": "մի",
+    "ﬖ": "վն",
+    "ﬗ": "մխ"
+  },
+  "TECHNICAL_ENGLISH_WORDS": [
+    "addict",
+    "all",
+    "ask",
+    "back",
+    "base",
+    "buff",
+    "butt",
+    "chest",
+    "clean",
+    "confessional",
+    "consumable",
+    "cooch",
+    "cooldown",
+    "cum",
+    "cumshine",
+    "dazed",
+    "disabled",
+    "drink",
+    "extra",
+    "face",
+    "faced",
+    "gooey",
+    "hands",
+    "hidden",
+    "ignore",
+    "in",
+    "legs",
+    "lock",
+    "locked",
+    "lower",
+    "masturbating",
+    "min",
+    "mintime",
+    "mood",
+    "outcome",
+    "present",
+    "progress",
+    "queen",
+    "resolved",
+    "save",
+    "savecum",
+    "seen",
+    "sees",
+    "signed",
+    "signedup",
+    "soaked",
+    "stats",
+    "swallowed",
+    "temp",
+    "time",
+    "trait",
+    "trigger",
+    "upper",
+    "vagina",
+    "with"
+  ],
+  "PROTECTED_PATTERN": "(\\{[^{}]*\\}|<[^<>]*>|%[0-9.]*[a-zA-Z]|\\\\[nrt])",
+  "CAMEL_CASE_PATTERN": "\\b[A-Z][a-z]+(?:[A-Z][a-z]+|[A-Z]{2,})+\\b",
+  "CAMEL_SPLIT_PATTERN": "[A-Z]+(?=[A-Z][a-z]|\\b)|[A-Z]?[a-zäöüß]+|\\d+"
+}

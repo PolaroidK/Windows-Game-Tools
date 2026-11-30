@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+ <ItemGroup><EmbeddedResource Include="../../data/language-rules.json" LogicalName="LanguageRules"/><EmbeddedResource Include="../../data/Deutsch_Master.dct" LogicalName="MasterDictionary"/><EmbeddedResource Include="../../data/dictionary-quality.json" LogicalName="DictionaryQuality"/><EmbeddedResource Include="../../data/mod-texts.json" LogicalName="ModTexts"/></ItemGroup>
+ <ItemGroup><EmbeddedResource Include="../../data/lexical-terms.json" LogicalName="LexicalTerms"/></ItemGroup>
+</Project>

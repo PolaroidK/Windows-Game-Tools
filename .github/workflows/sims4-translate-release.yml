@@ -1,0 +1,68 @@
+name: Sims4-Translate Release
+on:
+  push:
+    tags: ['sims4-translate/v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Produkt-Tag, z. B. sims4-translate/v1.0'
+        type: string
+        required: true
+      publish:
+        description: 'GitHub-Release ausdrücklich veröffentlichen'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/sims4-translate-checks.yml
+    with:
+      ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
+    permissions:
+      contents: read
+  release:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ format('refs/tags/{0}', inputs.tag) }}
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: project/sims4-translate/global.json
+      - name: Produktversion und Tag prüfen
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [xml]$props=Get-Content -LiteralPath 'project/sims4-translate/Directory.Build.props' -Raw
+          $version=[string]$props.Project.PropertyGroup.Version
+          if (-not $version -or $env:RELEASE_TAG -cne "sims4-translate/v$version") { throw 'Tag und Produktversion stimmen nicht überein.' }
+      - name: Installer aus dem geprüften Quellstand bauen
+        shell: pwsh
+        run: ./project/sims4-translate/Build.ps1 -SkipDesktopExport
+      - name: Installer isoliert prüfen
+        shell: pwsh
+        run: ./project/sims4-translate/tools/test-installer.ps1
+      - name: Geprüftes Release erstellen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [xml]$props=Get-Content -LiteralPath 'project/sims4-translate/Directory.Build.props' -Raw
+          $version=[string]$props.Project.PropertyGroup.Version
+          $setup="build/sims4-translate/delivery/Sims4-Translate-Setup-$version.exe"
+          if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw 'Installer fehlt.' }
+          $assets=@($setup)
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'Das Release existiert bereits und wird nicht überschrieben.' }
+          gh release create $env:RELEASE_TAG @assets --verify-tag --title "Sims4-Translate $version" --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Release konnte nicht erstellt werden.' }

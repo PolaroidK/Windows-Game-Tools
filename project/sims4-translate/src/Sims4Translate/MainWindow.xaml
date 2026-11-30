@@ -1,0 +1,31 @@
+<design:BrandedWindow x:Class="Sims4Translate.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:design="clr-namespace:Sims4Translate.Design" Title="Sims4-Translate · 1.0" Width="1340" Height="900" MinWidth="950" MinHeight="650" Icon="pack://application:,,,/Sims4-Translate;component/Assets/sims4-translate.ico">
+ <Grid Margin="22,16"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,16"><Image Source="pack://application:,,,/Sims4-Translate;component/Assets/sims4-translate.png" Width="66" Height="66" Margin="0,0,16,0"/><StackPanel VerticalAlignment="Center"><TextBlock Text="Sims4-Translate" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="Sims-4-Mods übersetzen" Foreground="{DynamicResource Muted}" Margin="0,4,0,0"/></StackPanel><TextBlock Text="1.0" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Amber}" FontSize="18"/></DockPanel>
+  <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+   <Button x:Name="OpenButton" Content="Package öffnen" Click="OpenClick"/><Button x:Name="SaveButton" Content="Speichern" Click="SaveClick"/><Button x:Name="UndoButton" Content="Rückgängig" Click="UndoClick"/>
+   <Button x:Name="FileMenuButton" Content="Datei ▾" Click="FileMenuClick"/><Button x:Name="TranslateMenuButton" Content="Übersetzung ▾" Click="TranslateMenuClick"/><Button x:Name="DictionaryMenuButton" Content="Wörterbuch ▾" Click="DictionaryMenuClick"/><Button x:Name="ModTextsMenuButton" Content="Modtexte ▾" Click="ModTextsMenuClick"/><Button x:Name="ModsMenuButton" Content="Mods ▾" Click="ModsMenuClick"/><Button Content="Einstellungen" Click="SettingsClick"/><Button Content="Hilfe" Click="HelpClick"/>
+  </WrapPanel>
+  <Grid Grid.Row="2" Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/><ColumnDefinition Width="200"/></Grid.ColumnDefinitions>
+   <TextBox x:Name="SearchBox" ToolTip="ID, Original, Übersetzung oder Status durchsuchen" TextChanged="FilterChanged" Margin="0,0,12,0"/>
+   <ComboBox x:Name="StateFilter" Grid.Column="1" Margin="0,0,12,0" SelectionChanged="FilterSelectionChanged"/>
+   <ComboBox x:Name="InstanceFilter" Grid.Column="2" SelectionChanged="FilterSelectionChanged"/>
+  </Grid>
+  <Grid Grid.Row="3"><Grid.RowDefinitions><RowDefinition Height="*" MinHeight="150"/><RowDefinition Height="8"/><RowDefinition Height="210" MinHeight="150"/></Grid.RowDefinitions>
+   <Grid><DataGrid x:Name="RowsGrid" SelectionChanged="RowSelected" BeginningEdit="BeginCellEdit" RowHeight="39"><DataGrid.Columns>
+    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="125" IsReadOnly="True"/>
+    <DataGridTextColumn Header="Original" Binding="{Binding Source}" Width="*" IsReadOnly="True"/>
+    <DataGridTextColumn Header="Deutsch" Binding="{Binding German, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+    <DataGridTextColumn Header="Status" Binding="{Binding State}" Width="115" IsReadOnly="True"/>
+   </DataGrid.Columns></DataGrid><Border x:Name="EmptyState" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="36" IsHitTestVisible="False"><StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="640"><TextBlock Text="Keine Datei geöffnet" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="Package öffnen oder CSV über Datei importieren." Foreground="{DynamicResource Muted}" Margin="0,14,0,0"/></StackPanel></Border></Grid>
+   <GridSplitter Grid.Row="1" Height="4" HorizontalAlignment="Stretch" Background="{DynamicResource Line}"/>
+   <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <DockPanel><TextBlock DockPanel.Dock="Top" Text="Originaltext" Foreground="{DynamicResource Muted}" Margin="0,5,0,8"/><TextBox x:Name="SourceEditor" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/></DockPanel>
+    <DockPanel Grid.Column="2"><DockPanel DockPanel.Dock="Top" Margin="0,0,0,8"><TextBlock Text="Deutsche Übersetzung" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/><Button x:Name="ApplyEditButton" Content="Übernehmen" Click="ApplyEditClick" Padding="10,4" MinHeight="30" HorizontalAlignment="Right" Margin="12,0,0,0"/></DockPanel><TextBox x:Name="GermanEditor" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/></DockPanel>
+   </Grid>
+  </Grid>
+  <Grid Grid.Row="4" Margin="0,14,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><DockPanel>
+   <Button x:Name="TranslateButton" Content="Auswahl übersetzen" Click="TranslateClick"/><Button x:Name="ValidateButton" Content="Auswahl validieren" Click="ValidateClick"/><Button x:Name="CancelButton" Content="Abbrechen" Click="CancelClick" Visibility="Collapsed"/><TextBlock x:Name="StatsLabel" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+  </DockPanel><TextBlock Grid.Row="1" x:Name="StatusLabel" Text="Bereit" Margin="0,9,0,0" Foreground="{DynamicResource Muted}"/>
+  </Grid>
+ </Grid>
+</design:BrandedWindow>

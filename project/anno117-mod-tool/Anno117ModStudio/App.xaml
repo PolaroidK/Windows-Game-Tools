@@ -1,0 +1,5 @@
+<Application x:Class="Anno117ModStudio.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary Source="Themes/DesignSystem.xaml" />
+  </Application.Resources>
+</Application>

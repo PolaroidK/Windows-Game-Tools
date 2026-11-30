@@ -1,0 +1,37 @@
+name: Sims4-Translate prüfen
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+        default: ""
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['project/sims4-translate/**', '.github/workflows/sims4-translate-checks.yml', 'agent-rules.json']
+  pull_request:
+    paths: ['project/sims4-translate/**', '.github/workflows/sims4-translate-checks.yml', 'agent-rules.json']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: project/sims4-translate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: project/sims4-translate/global.json
+      - name: Build, Fach- und Oberflächenprüfungen und Installer
+        run: pwsh -NoProfile -File Build.ps1 -SkipDesktopExport
+      - name: Installation und Deinstallation isoliert prüfen
+        run: pwsh -NoProfile -File tools/test-installer.ps1
+      - name: Release-Ablage simuliert prüfen
+        run: pwsh -NoProfile -File tools/Test-ReleasePublication.ps1

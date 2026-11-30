@@ -1,0 +1,10 @@
+* text=auto
+*.cs text
+*.csproj text
+*.slnx text
+*.md text
+*.iss text
+*.ps1 text
+*.svg text
+*.ico binary
+*.png binary

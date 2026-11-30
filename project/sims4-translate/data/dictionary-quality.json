@@ -1,0 +1,1064 @@
+{
+  "version": 1,
+  "corrections": [
+    {
+      "source": "Alien",
+      "previous": "Ausländer",
+      "replacement": "Außerirdischer",
+      "reason": "Sims-Spezies, keine Staatsangehörigkeit"
+    },
+    {
+      "source": "Custom",
+      "previous": "Brauch",
+      "replacement": "Benutzerdefiniert",
+      "reason": "UI-Einstellung, kein Brauchtum"
+    },
+    {
+      "source": "Decline",
+      "previous": "Abfall",
+      "replacement": "Ablehnen",
+      "reason": "Handlungsoption, kein Abfall"
+    },
+    {
+      "source": "Makeup",
+      "previous": "Bilden",
+      "replacement": "Make-up",
+      "reason": "Kosmetik, kein Verb „bilden“"
+    },
+    {
+      "source": "Cheats",
+      "previous": "Betrüger",
+      "replacement": "Cheat-Befehle",
+      "reason": "Sims-Cheatfunktionen, keine Personen"
+    },
+    {
+      "source": "Impregnated",
+      "previous": "Imprägniert",
+      "replacement": "Befruchtet",
+      "reason": "Fortpflanzung statt Materialbehandlung; genaue Formulierung am UI-Kontext prüfen"
+    },
+    {
+      "source": "Impregnation",
+      "previous": "Imprägnierung",
+      "replacement": "Befruchtung",
+      "reason": "Fortpflanzung statt Imprägnierung"
+    },
+    {
+      "source": "Times Impregnated",
+      "previous": "Mal imprägniert",
+      "replacement": "Anzahl der Befruchtungen",
+      "reason": "Fortpflanzungszähler statt Materialbehandlung"
+    },
+    {
+      "source": "Sitting",
+      "previous": "Sitzung",
+      "replacement": "Sitzen",
+      "reason": "Körperhaltung statt Besprechung"
+    },
+    {
+      "source": "Skittish",
+      "previous": "Ungeschickt",
+      "replacement": "Schreckhaft",
+      "reason": "Ängstliche Reaktion statt Ungeschicklichkeit"
+    },
+    {
+      "source": "Treadmill",
+      "previous": "Tretmühle",
+      "replacement": "Laufband",
+      "reason": "Fitnessgerät statt übertragener Tretmühle"
+    },
+    {
+      "source": "Loveseat",
+      "previous": "Liebessitz",
+      "replacement": "Zweisitzer",
+      "reason": "Möbelbezeichnung statt wörtlicher Fehlübersetzung"
+    },
+    {
+      "source": "Rough",
+      "previous": "Rauh",
+      "replacement": "Rau",
+      "reason": "Veraltete Schreibweise „rauh“"
+    },
+    {
+      "source": "Привет!",
+      "previous": "Bitte!",
+      "replacement": "Hallo!",
+      "reason": "Russische Begrüßung statt „Bitte!“"
+    },
+    {
+      "source": "नमस्ते!",
+      "previous": "Ja!",
+      "replacement": "Hallo!",
+      "reason": "Begrüßung statt „Ja!“"
+    },
+    {
+      "source": "หวัดดี!",
+      "previous": "Verdammt!",
+      "replacement": "Hallo!",
+      "reason": "Begrüßung statt „Verdammt!“"
+    },
+    {
+      "source": "야!",
+      "previous": "Ja!",
+      "replacement": "Hey!",
+      "reason": "Informelle Anrede statt Zustimmung"
+    },
+    {
+      "source": "12AM (00:00)",
+      "previous": "12:00 Uhr (00:00)",
+      "replacement": "00:00 Uhr",
+      "reason": "Mitternacht statt Mittag"
+    },
+    {
+      "source": "<b>{0.String}</b>",
+      "previous": "<b>{0.String</b>",
+      "replacement": "<b>{0.String}</b>",
+      "reason": "Schließende Platzhalterklammer fehlt"
+    },
+    {
+      "source": "Ignore {0.SimPronounObjective|xxUpper}",
+      "previous": "Ignorieren 0 Sim Pronoun Objective xx oberer",
+      "replacement": "Ignoriere {0.SimPronounObjective|xxUpper}",
+      "reason": "Sims-Platzhalter wurde in Wörter zerlegt"
+    },
+    {
+      "source": "I can't wait to be a parent!",
+      "previous": "Ich kann es nicht erwarten, {M0.Vater}{F0.Mutter} zu sein!",
+      "replacement": "Ich kann es kaum erwarten, ein Elternteil zu sein!",
+      "reason": "Neue Gender-Argumente ohne entsprechende Originalplatzhalter"
+    },
+    {
+      "source": "Let's do it a <i>couple</i> of times!",
+      "previous": "Lass es uns ein paar Mal machen!",
+      "replacement": "Lass es uns <i>ein paar</i> Mal machen!",
+      "reason": "Kursiv-Markierung ging verloren"
+    },
+    {
+      "source": "Sure, I'm coming to pick <b>it</b> up ;)",
+      "previous": "Klar, ich komme, um es abzuholen ;)",
+      "replacement": "Klar, ich komme, um <b>es</b> abzuholen ;)",
+      "reason": "Fettdruck-Markierung ging verloren"
+    },
+    {
+      "source": "<font color='#510061'>Twice the Shower Thoughts</font>",
+      "previous": "<font color='#510061'>Twice the Duschen Thoughts</font>",
+      "replacement": "<font color='#510061'>Doppelt so viele Duschgedanken</font>",
+      "reason": "Nur das Wort „Shower“ wurde ersetzt"
+    },
+    {
+      "source": "<font color='#510061'>The Elder Fiasco</font>",
+      "previous": "<font color='#510061'>The Elder Fiasko</font>",
+      "replacement": "<font color='#510061'>Das Senioren-Fiasko</font>",
+      "reason": "Englischer Titel nur teilweise übersetzt"
+    },
+    {
+      "source": "Attractiveness Traits Sims Selector",
+      "previous": "Attraktivitätsmerkmale Sims Selector",
+      "replacement": "Sims-Auswahl für Attraktivitätsmerkmale",
+      "reason": "Unübersetzter UI-Bezeichner"
+    },
+    {
+      "source": "Copy Attractiveness Preferences Sims Selector",
+      "previous": "Attraktivitätseinstellungen kopieren Sims Selector",
+      "replacement": "Sims-Auswahl zum Kopieren von Attraktivitätsvorlieben",
+      "reason": "Unübersetzter UI-Bezeichner"
+    },
+    {
+      "source": "Developing Attractiveness Sims Selector",
+      "previous": "Attraktivität entwickeln Sims Selector",
+      "replacement": "Sims-Auswahl zur Entwicklung der Attraktivität",
+      "reason": "Unübersetzter UI-Bezeichner; genauer Kontext offen"
+    },
+    {
+      "source": "Selected Sims Alien Body Selector",
+      "previous": "Ausgewählter Sims Alien Body Selector",
+      "replacement": "Alien-Körperauswahl für ausgewählte Sims",
+      "reason": "Unübersetzter UI-Bezeichner"
+    },
+    {
+      "source": "Selected Sims Succubus Body Selector",
+      "previous": "Ausgewählter Sims Succubus Body Selector",
+      "replacement": "Sukkubus-Körperauswahl für ausgewählte Sims",
+      "reason": "Unübersetzter UI-Bezeichner"
+    },
+    {
+      "source": "Cum Auto Apply Switch",
+      "previous": "Cum Auto Anwenden Switch",
+      "replacement": "Automatisches Auftragen von Sperma umschalten",
+      "reason": "Mehrere englische Wörter blieben stehen"
+    },
+    {
+      "source": "Cum Layers Package Selector",
+      "previous": "Sperma Layers Package Selector",
+      "replacement": "Package-Auswahl für Spermaschichten",
+      "reason": "Technische Auswahl nur teilweise übersetzt"
+    },
+    {
+      "source": "This one is going straight to my fap folder.",
+      "previous": "This one is going straight to my fap Ordner.",
+      "replacement": "Das kommt direkt in meinen Wichsordner.",
+      "reason": "Fast vollständig englisch geblieben"
+    },
+    {
+      "source": "Uploads this photo to your SimHub profile available for everybody to see.",
+      "previous": "Uploads this photo to your SimHub profile Verfügbar for everybody to see.",
+      "replacement": "Lädt dieses Foto auf dein SimHub-Profil hoch, wo es alle sehen können.",
+      "reason": "Nur „available“ wurde übersetzt"
+    },
+    {
+      "source": "Uploads this photo to your SimHub profile available only for your subscribers.",
+      "previous": "Uploads this photo to your SimHub profile Verfügbar only for your subscribers.",
+      "replacement": "Lädt dieses Foto auf dein SimHub-Profil hoch, wo es nur deine Abonnenten sehen können.",
+      "reason": "Nur „available“ wurde übersetzt"
+    },
+    {
+      "source": "I did all my chores, now I wanna do you.",
+      "previous": "Ich habe alle meine Aufgaben erledigt, jetzt will ich dich erledigen.",
+      "replacement": "Ich habe alle meine Aufgaben erledigt, jetzt will ich mit dir schlafen.",
+      "reason": "„Dich erledigen“ verfälscht den sexuellen Sinn"
+    },
+    {
+      "source": "Preference to Sims butt <b>thicc</b>ness.",
+      "previous": "Bevorzugung der Dicke des Hinterns von Sims.",
+      "replacement": "Vorliebe für einen <b>üppigen</b> Hintern bei Sims.",
+      "reason": "Fettdruck-Markierung erhalten und unbeholfene Übersetzung korrigieren."
+    },
+    {
+      "source": "Top",
+      "previous": "Spitze",
+      "replacement": "Top",
+      "reason": "Vom Nutzer als sexuelle Rolle festgelegt; andere Bedeutungen bleiben zur Prüfung gesperrt."
+    },
+    {
+      "source": "Thighjob",
+      "previous": "Oberschenkeljob",
+      "replacement": "Schenkelverkehr",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Thighjob Context",
+      "previous": "Oberschenkeljob-Kontext",
+      "replacement": "Kontext für Schenkelverkehr",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Buttjob",
+      "previous": "Arschjob",
+      "replacement": "Sex zwischen den Pobacken",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Look at these jugs, damn!",
+      "previous": "Schau dir diese Krüge an, verdammt!",
+      "replacement": "Schau dir diese Brüste an, verdammt!",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "#Straight",
+      "previous": "#Gerade",
+      "replacement": "#Heterosexuell",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "#Wasted",
+      "previous": "#Verschwendet",
+      "replacement": "#Betrunken",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Main",
+      "previous": "Hauptgericht",
+      "replacement": "Hauptbereich",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "I like good looking makeup.",
+      "previous": "Ich mag gut aussehendes Make-up.",
+      "replacement": "Mir gefällt schönes Make-up.",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Bottom",
+      "previous": "Unten",
+      "replacement": "Bottom",
+      "reason": "Nach Nutzerfreigabe: sinnvolle Bedeutung im bekannten Sims-/sexuellen Kontext."
+    },
+    {
+      "source": "Counter",
+      "previous": "Schalter",
+      "replacement": "Zähler",
+      "reason": "Vom Nutzer festgelegter Kontext: sexueller Mod, Zähler/Bodycount beziehungsweise Wasser."
+    },
+    {
+      "source": "Water",
+      "previous": "Gießen",
+      "replacement": "Wasser",
+      "reason": "Vom Nutzer festgelegter Kontext: sexueller Mod, Zähler/Bodycount beziehungsweise Wasser."
+    },
+    {
+      "source": "Advanced",
+      "previous": "Fortschrittlich",
+      "replacement": "Fortgeschritten",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Ahoj!",
+      "previous": "Ahoja!",
+      "replacement": "Ahoi!",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Bartending",
+      "previous": "Barkeeper",
+      "replacement": "Mixen",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Bath",
+      "previous": "Baden",
+      "replacement": "Bad",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Birth Control",
+      "previous": "Geburtenkontrolle",
+      "replacement": "Verhütung",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Bladder-Distress",
+      "previous": "Blase - Schwäche",
+      "replacement": "Starker Harndrang",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Bladder-Failure",
+      "previous": "Blase - Versagen",
+      "replacement": "Blasenkontrolle verloren",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Bohemian",
+      "previous": "Bohemien",
+      "replacement": "Boho",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "BOLD!",
+      "previous": "DEUTLICH!",
+      "replacement": "Mutig!",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Buffs",
+      "previous": "Stimmungen",
+      "replacement": "Stimmungseffekte",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Cancel",
+      "previous": "Stornieren",
+      "replacement": "Abbrechen",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Cautious",
+      "previous": "Zurückhaltend",
+      "replacement": "Vorsichtig",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Choking",
+      "previous": "Ersticken",
+      "replacement": "Würgen",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Creep",
+      "previous": "Kriechen",
+      "replacement": "Widerling",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Cuckold",
+      "previous": "Hahnrei",
+      "replacement": "Cuckold",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Doggy",
+      "previous": "Hündchen",
+      "replacement": "Hündchenstellung",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Elder",
+      "previous": "Älterer",
+      "replacement": "Senior",
+      "reason": "Sprachliche Prüfung des vorhandenen Wortbestands und des verfügbaren Mod-Kontexts."
+    },
+    {
+      "source": "Femdom",
+      "replacement": "weibliche Dominanz",
+      "reason": "Bezeichnet das Dominanzkonzept, nicht die Person einer Domina; diese heißt Dominatrix.",
+      "previous": "Domina"
+    },
+    {
+      "source": "Groping",
+      "replacement": "begrapschen",
+      "reason": "Bezeichnet das (sexuelle) Betasten oder Begrapschen; „Tastend“ trifft die belegte Tätigkeit nicht.",
+      "previous": "Tastend"
+    },
+    {
+      "source": "Mischief",
+      "replacement": "Unfug",
+      "reason": "Das englische Substantiv bezeichnet Unfug oder Streiche; „Schelmisch“ ist ein Adjektiv.",
+      "previous": "Schelmisch"
+    },
+    {
+      "source": "Moodlet",
+      "replacement": "Stimmungseffekt",
+      "reason": "Ein Moodlet ist ein einzelner Stimmungseffekt, nicht die gesamte Stimmung eines Sims.",
+      "previous": "Stimmung"
+    },
+    {
+      "source": "Mopey",
+      "replacement": "trübsinnig",
+      "reason": "Bedeutet bedrückt oder trübsinnig; „Müde“ würde tired entsprechen.",
+      "previous": "Müde"
+    },
+    {
+      "source": "Occult",
+      "replacement": "okkult",
+      "reason": "Die allgemeine Adjektivübersetzung lautet „okkult“; „Okkulte“ ist eine unpassend flektierte Form.",
+      "previous": "Okkulte"
+    },
+    {
+      "source": "Outdoorsy",
+      "replacement": "naturverbunden",
+      "reason": "Beschreibt eine naturverbundene Person oder Ausrichtung; „Draußen“ benennt nur einen Aufenthaltsort.",
+      "previous": "Draußen"
+    },
+    {
+      "source": "Randomize",
+      "replacement": "zufällig festlegen",
+      "reason": "Bezeichnet eine Handlung zur Zufallsauswahl; „Zufällig“ ist lediglich ein Adjektiv oder Adverb.",
+      "previous": "Zufällig"
+    },
+    {
+      "source": "Salut!",
+      "replacement": "Hallo!",
+      "reason": "Französische informelle Begrüßung; „Gruß!“ ist als deutsche Begrüßungsformel unnatürlich.",
+      "previous": "Gruß!"
+    },
+    {
+      "source": "Socializer",
+      "replacement": "geselliger Mensch",
+      "reason": "Bezeichnet jemanden, der gern Kontakte pflegt; „Sozialisierer“ suggeriert stattdessen die Sozialisation anderer.",
+      "previous": "Sozialisierer"
+    },
+    {
+      "source": "Submission",
+      "replacement": "Unterwerfung",
+      "reason": "Bezeichnet Unterordnung oder Unterwerfung; „Hingabe“ entspricht eher devotion und verwischt die Bedeutung.",
+      "previous": "Hingabe"
+    },
+    {
+      "source": "Underwater",
+      "replacement": "unter Wasser",
+      "reason": "Die übliche deutsche Ortsangabe wird getrennt geschrieben; „Unterwasser“ ist kein allgemeines Adverb.",
+      "previous": "Unterwasser"
+    },
+    {
+      "source": "Weirdo",
+      "replacement": "Sonderling",
+      "reason": "Das englische Wort bezeichnet eine Person; „Verrückt“ ist ein Adjektiv und verändert die Bedeutung.",
+      "previous": "Verrückt"
+    },
+    {
+      "source": "VFX",
+      "replacement": "visuelle Effekte",
+      "reason": "Die Abkürzung steht ausdrücklich für visual effects; „Effekte“ lässt den visuellen Bestandteil weg.",
+      "previous": "Effekte"
+    }
+  ],
+  "review": [
+    {
+      "source": "Gross",
+      "german": "Brutto",
+      "reason": "Ohne Kontext unklar, finanzielle oder wertende Bedeutung."
+    },
+    {
+      "source": "Load",
+      "german": "Ladung",
+      "reason": "Dateiaktion und Substantiv dürfen nicht pauschal gleichgesetzt werden."
+    },
+    {
+      "source": "Period",
+      "german": "Zeitraum",
+      "reason": "Körperfunktion und Zeitspanne unterscheiden."
+    },
+    {
+      "source": "Stud",
+      "german": "Zucht",
+      "reason": "Ohne Mod-Kontext keine zuverlässige globale Ersetzung."
+    },
+    {
+      "source": "Studs",
+      "german": "Stollen",
+      "reason": "Mehrere Bedeutungen; „Stollen“ ist keine allgemeine Lösung."
+    },
+    {
+      "source": "Sage",
+      "german": "Salbei",
+      "reason": "Sims-Zauberwesen und Pflanze unterscheiden."
+    }
+  ],
+  "removed": [
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2.5_BED",
+      "german": "BACKED A Sex in Bed P2.5 BED",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2.5_BTTM",
+      "german": "BACKED A Sex in Bed P2.5 BTTM",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2.5_TOP",
+      "german": "BACKED A Sex in Bed P2.5 Spitze",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2_BED",
+      "german": "BACKED A Sex in Bed P2 BED",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2_BTTM",
+      "german": "BACKED A Sex in Bed P2 BTTM",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BACKED_A_Sex_In_Bed_P2_TOP",
+      "german": "BACKED A Sex in Bed P2 Spitze",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 101",
+      "german": "Buff Sperma Glasses 101",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 102",
+      "german": "Buff Sperma Glasses 102",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 103",
+      "german": "Buff Sperma Glasses 103",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 104",
+      "german": "Buff Sperma Glasses 104",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 105",
+      "german": "Buff Sperma Glasses 105",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "BuffCumGlasses 201",
+      "german": "Buff Sperma Glasses 201",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "careergoal_pro_bossadvice",
+      "german": "karriereziel_pro_bossadvice",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "careergoal_pro_bossbrownnose",
+      "german": "karriereziel_pro_bossbrownnose",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "careergoal_pro_bossgreet",
+      "german": "karriereziel_pro_bossgrüße",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "careergoal_pro_proboast",
+      "german": "karriereziel_pro_proboast",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "Social_Auto_AskForSex",
+      "german": "Sozial Auto Frage For Sex",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "Social_NPC_AskForSex",
+      "german": "Sozial NPC Frage For Sex",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "Super_ImmediateSexFromAsk",
+      "german": "Super Immediate Sex From Frage",
+      "reason": "Teilübersetzte interne Kennung. Ohne Mod-Kontext nicht zu einer vermeintlich richtigen Universalübersetzung umdeuten."
+    },
+    {
+      "source": "# GENERIC",
+      "reason": "Interne Gruppierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - BodySelector ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - Main ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - NudityActivities ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - NuditySettings ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - NudityTuner ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - PeepingSims ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - RelationshipsProtocols ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - RelationshipsSettings ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - Sex ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexActivities ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexLocations ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexParty ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexPlaylist ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexQuestionnaire ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexSettings ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "### L18N GROUP - SexTuner ###",
+      "reason": "Interne Lokalisierungsmetadaten."
+    },
+    {
+      "source": "Active Spin",
+      "reason": "Interner Test- oder Animationsauslöser; kein sinnvoller nutzergerichteter Sprachbaustein."
+    },
+    {
+      "source": "Adult-Teen Relationships Switch",
+      "reason": "Altersbezogene Option im Sexualmod; nicht für automatische Übersetzungen freigegeben."
+    },
+    {
+      "source": "Autotest Chips",
+      "reason": "Interner Test- oder Animationsauslöser; kein sinnvoller nutzergerichteter Sprachbaustein."
+    },
+    {
+      "source": "Check for teen Sims to participate in nudity functionalities.",
+      "reason": "Nicht freigegeben: Sexualisierung minderjähriger Sims im Mod-Kontext."
+    },
+    {
+      "source": "Cummed Glasses 102",
+      "reason": "Nummerierte interne Objekt-/Zustandskennung; konkrete Zuordnung nicht belegt."
+    },
+    {
+      "source": "Hairy Idle Trigger",
+      "reason": "Interner Test- oder Animationsauslöser; kein sinnvoller nutzergerichteter Sprachbaustein."
+    },
+    {
+      "source": "Have a Quick Autotest Meal",
+      "reason": "Interner Test- oder Animationsauslöser; kein sinnvoller nutzergerichteter Sprachbaustein."
+    },
+    {
+      "source": "Paresis Hall",
+      "reason": "Vermutlicher Orts-Eigenname; bleibt unverändert und benötigt keinen allgemeinen Übersetzungsbaustein."
+    },
+    {
+      "source": "Teen Nudity Switch",
+      "reason": "Sexualisierte Nacktheit Minderjähriger; nicht zur automatischen Übersetzung freigeben."
+    },
+    {
+      "source": "Teen Sex Switch",
+      "reason": "Sexualisierte Inhalte mit Minderjährigen; nicht zur automatischen Übersetzung freigeben."
+    },
+    {
+      "source": "Temp Cum Swallowed",
+      "reason": "Temporäre interne Zustandsbezeichnung; kein sinnvoller Sprachbaustein."
+    },
+    {
+      "source": "Trait Mood Lock Temp",
+      "reason": "Temporäre interne Merkmalssperre; kein nutzergerichteter Text."
+    },
+    {
+      "source": "Trait Mood Locked",
+      "reason": "Interne Merkmalssperre; kein nutzergerichteter Text."
+    },
+    {
+      "source": "Vocal Idle",
+      "reason": "Interner Test- oder Animationsauslöser; kein sinnvoller nutzergerichteter Sprachbaustein."
+    },
+    {
+      "source": "Wants Outfit1",
+      "reason": "Interner Outfit-Zustand, keine sinnvolle Übersetzungseinheit."
+    },
+    {
+      "source": "# NAKED_FEMALE_BOTTOM",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "# OUTFIT_UNDERWEAR",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "100%",
+      "reason": "Kein übersetzbarer sprachlicher Inhalt; Formatvorlage oder Zahlenwert."
+    },
+    {
+      "source": "25%",
+      "reason": "Kein übersetzbarer sprachlicher Inhalt; Formatvorlage oder Zahlenwert."
+    },
+    {
+      "source": "50%",
+      "reason": "Kein übersetzbarer sprachlicher Inhalt; Formatvorlage oder Zahlenwert."
+    },
+    {
+      "source": "75%",
+      "reason": "Kein übersetzbarer sprachlicher Inhalt; Formatvorlage oder Zahlenwert."
+    },
+    {
+      "source": "<b>{0.String}</b>",
+      "reason": "Kein übersetzbarer sprachlicher Inhalt; Formatvorlage oder Zahlenwert."
+    },
+    {
+      "source": "Buff_UniformExists",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Consumable_Handler",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "CumClean",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "CumDazed",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "CumDrinkCooldown",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "CumQueen",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "CumQueen Aura",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "CumTrigger",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "E - Mirror_P1.5_S_BTTM",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "E - Mirror_P4_CLIMAX__BTTM",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "E - Mirror_P4_CLIMAX__TOP",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "ExtraCum",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "ExtraCumHands",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "ExtraCumHandsLegs",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "ExtraCumLegs",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "ExtraCumPenisAll",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "ExtraCumPenisBase",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "foodFingersRound_EP21GENfufu Placeholder Name",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "GayBar",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "GayClub",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "GayDating",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "GayRomance",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "Hidden Cum All",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Chest",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Chest Soaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Face Soaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Faced",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Present",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Queen Aura",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Vagina",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden Cum Vagina Soaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_Consumable_MinTime",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_CumButt",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_ExtraCum_Disabled",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_IgnoreCumAddictToken",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_SeesCumBuff",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Hidden_Soaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumAll",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumChest",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumChestSoaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumFaced",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumFaceSoaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumPresent",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumVagina",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "HiddenCumVaginaSoaked",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "LeatherBar",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "PC_Masturbating_SaveCum",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "PrideFlag",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "RainbowFlag",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "SeenWithFacial",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "SexAlluring",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Take Vacation Day (Career_NPC_GTGuy)",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "Take Vacation Day (Career_Procurer)",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "Temp_CumAskCooldown",
+      "reason": "Interne Animations-/Ressourcenkennung."
+    },
+    {
+      "source": "TempCumSwallowed",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsBottom",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsClient",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsGTGuy",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsStableMaster",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsStableOwner",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_IsTop",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "Trait_Spoo_SignedUp",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    },
+    {
+      "source": "TraitMoodLocked",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "TraitMoodLockTemp",
+      "reason": "Interne Kennung; kein vollständiger nutzergerichteter Text."
+    },
+    {
+      "source": "WWOutcomeStats",
+      "reason": "Interne Zustands-/Ressourcenkennung, ohne Modzuordnung nicht verlässlich übersetzbar."
+    }
+  ],
+  "additions": [
+    {
+      "source": "BTTM",
+      "german": "Bottom",
+      "reason": "Vom Nutzer ausdrücklich als Abkürzung für die sexuelle Rolle festgelegt."
+    }
+  ],
+  "roleTerms": {
+    "TOP": "Top",
+    "BTTM": "Bottom",
+    "Top": "Top",
+    "Bottom": "Bottom",
+    "BOTTOM": "Bottom",
+    "Cuckold": "Cuckold",
+    "cuckold": "Cuckold"
+  },
+  "contextConfirmed": {
+    "Glasses": "Gläser",
+    "Counter": "Zähler",
+    "Water": "Wasser",
+    "TOP": "Top",
+    "BTTM": "Bottom"
+  },
+  "internalModReview": [
+    "Critic Max - Full Progression",
+    "Glaswood Tree",
+    "Initiate Exam (debug)",
+    "Mutton Monger",
+    "Quivering Timbers",
+    "Setup Exam",
+    "Creamie",
+    "Gzhel",
+    "Promiscuoso"
+  ]
+}

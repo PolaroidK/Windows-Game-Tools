@@ -11,6 +11,8 @@ die Cheats bequem per Tastenkürzel eingeben möchten. Sie öffnet den Spielchat
 tippt den gewählten Cheat Zeichen für Zeichen und sendet ihn mit Enter ab.
 Eine einblendbare Übersicht zeigt die Belegung direkt über dem Spielfenster.
 
+
+Dieser Bereich gehört zum Monorepository [Windows-Game-Tools](../../README.md). Der Produktstand ist Version **1.0**.
 ## Vorschau
 
 Das Hauptfenster zeigt die 17 vorbelegten Cheats und ihre Tastenkürzel.
@@ -50,18 +52,10 @@ Voraussetzungen sind **Windows x64** und Age of Empires IV. Im Spiel muss eine
 Partie mit aktivierten Cheats laufen. Die .NET-Laufzeit ist im Programm enthalten;
 für die Nutzung ist kein SDK erforderlich. Das Setup benötigt Administratorrechte.
 
-1. [AoE4-Cheats-Setup.exe aus Release 1.0 herunterladen](https://github.com/PolaroidK/Windows-AoE-IV/releases/download/v1.0/AoE4-Cheats-Setup.exe).
-   Das Repository und seine Downloads sind privat und setzen eine GitHub-Zugriffsberechtigung voraus.
-2. Das Setup ausführen und die Windows-Abfrage bestätigen. Es installiert fest
-   nach `%ProgramFiles%\AoE4-Cheats` und legt einen Startmenü-Eintrag an.
-3. Die App bleibt beim Start im Infobereich.
-   Das Hauptfenster lässt sich ausdrücklich über das Tray-Icon oder Startmenü öffnen.
-   Der Windows-Autostart ist bei neuen Installationen aus.
-   Er kann im Setup oder später unter **Einstellungen → Eingabe und Autostart** aktiviert werden.
+Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt das Setup unter `build/aoe-iv/delivery/AoE4-Cheats-Setup.exe`. Nach einer späteren Veröffentlichung:
 
-Versionshinweise und die Auslieferungsdatei stehen im
-[Starter-Release 1.0](https://github.com/PolaroidK/Windows-AoE-IV/releases/tag/v1.0).
-Bei einem lokalen Build liegt das Setup unter `build/aoe-iv/delivery/AoE4-Cheats-Setup.exe`.
+1. Das Setup ausführen und die Windows-Abfrage bestätigen. Es installiert nach `%ProgramFiles%\AoE4-Cheats` und legt einen Startmenü-Eintrag an.
+2. Die App startet im Infobereich. Das Hauptfenster kann über das Tray-Icon oder Startmenü geöffnet werden. Der Windows-Autostart ist zunächst aus und kann im Setup oder später in den Einstellungen aktiviert werden.
 
 ## Erste Schritte
 
@@ -80,7 +74,7 @@ Infobereich; über das Tray-Menü **Beenden** wird die App vollständig beendet.
 Die Titelleiste verschiebt das Fenster; ein Doppelklick maximiert es oder stellt
 die vorherige Größe wieder her. In Dialogen schließt **×** den Dialog ohne Speichern.
 
-## Einstellungen und Hilfe
+## Konfiguration und Daten
 
 Vor dem ersten Start sind keine Konfigurationsdateien anzulegen. In den
 Einstellungen lassen sich Eingabepausen, Autostart und Overlay ändern.
@@ -92,13 +86,12 @@ Administratorrechten, kann auch die App entsprechend erhöhte Rechte benötigen;
 die Statusleiste weist auf diesen Konflikt hin.
 
 - [Bedienungsanleitung mit vollständiger Cheat-Belegung, Datensicherung und Fehlerhilfe](AoE4-Cheat-Tasten/BEDIENUNG.md)
-- [Fehler melden oder Änderungen vorschlagen](https://github.com/PolaroidK/Windows-AoE-IV/issues): App-Version, Spielplattform und reproduzierbare Schritte nennen.
+- Fehler und Änderungsvorschläge mit App-Version, Spielplattform und reproduzierbaren Schritten an die Projektverantwortlichen richten.
 
-## Entwickeln und mitwirken
+## Entwicklung
 
 Für einen vollständigen Build werden Windows, das **.NET-10-SDK** und
-**Inno Setup ab 6.3** sowie Git benötigt. Das private Repository setzt beim Klonen
-eine Zugriffsberechtigung voraus; NuGet muss für Restore erreichbar sein.
+**Inno Setup ab 6.3** sowie Git benötigt. NuGet muss für Restore erreichbar sein.
 Mit den deklarierten Werkzeugen:
 
 ```powershell
@@ -123,9 +116,13 @@ Details: [Entwicklungs- und Buildanleitung](docs/entwicklung.md),
 [Architektur und Eingabevertrag](docs/architektur.md),
 [Release-Verfahren](docs/release.md) und [Änderungen](CHANGELOG.md).
 Für Codebeiträge die Projektregeln in [AGENTS.md](../../AGENTS.md) beachten und relevante
-Tests ausführen. Rückfragen und Vorschläge können über den Issue-Tracker erfolgen.
+Tests ausführen. Rückfragen und Vorschläge an die Projektverantwortlichen richten.
 
-## Verantwortliche und Lizenz
+## Hilfe und Mitwirken
+
+Die [Bedienungsanleitung](AoE4-Cheat-Tasten/BEDIENUNG.md) beschreibt Belegung, Datensicherung und Fehlerhilfe. Für Beiträge die [Projektregeln](../../agent-rules.json) beachten und relevante Prüfungen ausführen. Ein Issue-Tracker für das neue Monorepository ist noch nicht eingerichtet.
+
+## Lizenz und Verantwortliche
 
 Das Repository wird unter [PolaroidK](https://github.com/PolaroidK) verwaltet.
 Eine Projektlizenz ist im Repository nicht festgelegt; eine Lizenzfreigabe ist offen.

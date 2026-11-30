@@ -10,8 +10,7 @@ auf Wunsch direkt über dem Spielfenster. Die Zwischenablage bleibt unverändert
 
 ## Installation und erster Cheat
 
-1. Das [Setup aus Release 1.0](https://github.com/PolaroidK/Windows-AoE-IV/releases/tag/v1.0)
-   herunterladen und ausführen. Der private Download erfordert GitHub-Zugriff.
+1. Das Setup ausführen. Für das neue Monorepository ist ein Release noch nicht veröffentlicht; ein lokaler Prüfbuild kann das Setup erzeugen.
    Windows x64 und Administratorrechte für das Setup werden benötigt; die .NET-Laufzeit ist enthalten.
 2. Der feste Installationsordner ist `%ProgramFiles%\AoE4-Cheats`.
    Der Windows-Autostart im Infobereich ist standardmäßig aus
@@ -129,15 +128,10 @@ Datei als `.log.1` aufbewahrt. Bei einer Deinstallation bleiben persönliche Dat
 - **Overlay fehlt:** Randloses Fenster wählen und Modifier lange genug halten.
 - **Fenster verschwunden:** Das Tray-Icon im Infobereich öffnen.
 
-Weitere Hilfe und Vorschläge über den
-[Issue-Tracker](https://github.com/PolaroidK/Windows-AoE-IV/issues).
-App-Version, Plattform und reproduzierbare Schritte nennen; persönliche Daten
-vor dem Weitergeben eines Logs entfernen.
+Weitere Hilfe und Vorschläge an die Projektverantwortlichen richten. App-Version, Plattform und reproduzierbare Schritte nennen; persönliche Daten vor dem Weitergeben eines Logs entfernen.
 
 ## Mitwirkung, Verantwortliche und Lizenz
 
 Das Repository wird unter [PolaroidK](https://github.com/PolaroidK) verwaltet.
-Beiträge und Rückfragen über den Issue-Tracker abstimmen. Entwickler finden
-Build- und Architekturhinweise in der
-[Repository-README](https://github.com/PolaroidK/Windows-AoE-IV).
+Beiträge und Rückfragen mit den Projektverantwortlichen abstimmen. Entwickler finden Build- und Architekturhinweise im Produktbereich des Monorepositories Windows-Game-Tools.
 Im Repository ist keine Projektlizenz festgelegt; eine Lizenzfreigabe ist offen.

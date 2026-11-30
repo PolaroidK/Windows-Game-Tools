@@ -6,6 +6,8 @@
 
 Eine native C#-Windows-Anwendung zum Erstellen, Bearbeiten und Pflegen von Mods für **Anno 117: Pax Romana**. Sie richtet sich an Spieler, die eigene XML-Mods entwickeln oder vorhandene Mods als Projektkopie weiterbearbeiten möchten.
 
+
+Dieser Bereich gehört zum Monorepository [Windows-Game-Tools](../../README.md). Der Produktstand ist Version **1.0**.
 ## Vorschau
 
 ![Echter WPF-Mod-Editor mit einem synthetischen Hafenprojekt und erzeugter ModOp](docs/screenshots/mod-editor.png)
@@ -28,16 +30,13 @@ Die [Vorschauanleitung](docs/Vorschau.md) beschreibt die wiederholbare Aufnahme 
 - Mods im Spielordner installieren und aktualisieren. Eine vorhandene Version wird vorher separat gesichert.
 - Installierte Mods einschließlich verschachtelter Sammlungen einlesen, Profilstatus anzeigen, sichern und als Quellprojekt kopieren.
 
-Das eigene App-Icon wird in EXE, Fenster, Dialogen, Oberfläche und dieser README verwendet. Es enthält Windows-Auflösungen von 16 bis 256 Pixeln.
+Das eigene App-Icon wird in EXE, Fenster, Dialogen, Oberfläche und diesem Überblick verwendet. Es enthält Windows-Auflösungen von 16 bis 256 Pixeln.
 
 ## Voraussetzungen und Installation
 
 **Windows x64**. Das Setup enthält die .NET-Laufzeit und installiert das ModStudio fest in deinem Benutzerprofil; eine separate Runtime-Installation ist nicht erforderlich. Es erstellt einen Startmenüeintrag und lässt sich über **Installierte Apps** wieder entfernen. Für den Einsatz eigener Mods wird eine Installation von Anno 117 benötigt.
 
-1. `Anno117ModStudio-1.0-win-x64-Setup.exe` aus den [GitHub-Releases](https://github.com/PolaroidK/Windows-Anno117-Mod-Tool/releases) herunterladen.
-2. Das Setup starten und **Installieren** wählen.
-
-Das Repository und seine Downloads sind privat; entsprechende GitHub-Rechte werden benötigt. Der aktuell lokal vorbereitete Stand ist noch nicht neu veröffentlicht. Die Setup-Ausgabe ist unsigniert.
+Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt `Anno117ModStudio-1.0-win-x64-Setup.exe` unter `build/anno117-mod-tool/delivery/`. Nach einer späteren Veröffentlichung das Setup öffnen und **Installieren** wählen. Die Setup-Ausgabe ist unsigniert.
 
 Das installierte Programm liegt unter `%LOCALAPPDATA%\Programs\Anno 117 Mod Studio\Anno117ModStudio.exe`.
 
@@ -57,6 +56,10 @@ Für neue Inhalte **Projekt bearbeiten → Neues Asset** öffnen. Vorlage, deuts
 Die GUID-Suche verwendet die Daten deiner Installation einschließlich verfügbarer Patcharchive und Spielvorlagen. Deutsche Spieltexte haben Vorrang; technische Bezeichner ohne Spieltext werden über ein deutsches Glossar erklärt. Unbekannte Fach- und Eigennamen bleiben als Originalbezeichner erhalten. Vollständig geerbte Eigenschaftswerte und bereits angewandte Mods werden noch nicht simuliert.
 
 Eine erfolgreiche Strukturprüfung bestätigt keine Update-Kompatibilität oder korrektes Verhalten im Spiel. Ein 3D-Editor ist nicht enthalten.
+
+## Konfiguration und Daten
+
+Projekte liegen standardmäßig unter `Dokumente/Anno 117 Mod Studio/Projects`; der Speicherort ist änderbar. Einstellungen und der lokale Spielindex liegen unter `%LOCALAPPDATA%/Anno117ModStudio`. Die Spielarchive werden lesend geöffnet; bestehende Mods werden als getrennte Projektkopie bearbeitet. Öffentliche GUID-Bereiche werden online geprüft, der Privatmodus benötigt dafür keine Verbindung. [Speicherorte und Bedienung](docs/Bedienung.md) erklären die Einzelheiten.
 
 ## Entwicklung
 
@@ -79,7 +82,7 @@ Der lokale Setup-Build benötigt keine Maintainer-Dateien, privaten Schlüssel o
 - [Oberflächenprüfung der Windows-Ausgabe](docs/Oberflaechenpruefung.md)
 - [Prüfung des Modbestands unter Update 3.0](docs/Modpruefung_Update_3.md)
 - [Abgleich mit Modding-Werkzeugen und nächste Funktionen](docs/Modding_Werkzeug_Abgleich.md)
-- [Probleme melden](https://github.com/PolaroidK/Windows-Anno117-Mod-Tool/issues)
+- Fehler und Änderungsvorschläge mit Version und einem synthetischen Beispiel an die Projektverantwortlichen richten.
 - [Anno-Modloader-Dokumentation](https://jakobharder.github.io/anno-mod-loader/)
 - [Anno Modding Tools für VS Code](https://anno-mods.github.io/vscode-anno/)
 

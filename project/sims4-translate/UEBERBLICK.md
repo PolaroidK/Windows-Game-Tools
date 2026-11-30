@@ -6,6 +6,8 @@
 
 Sims4-Translate ist ein Windows-Programm zum Übersetzen und Prüfen von Sims-4-Modtexten auf Deutsch. Es öffnet Package- und STBL-Texte, unterstützt DCT-/CSV-Wörterbücher und hält unfertige Übersetzungen sowie Prüfstände fest.
 
+
+Dieser Bereich gehört zum Monorepository [Windows-Game-Tools](../../README.md). Der Produktstand ist Version **1.0**.
 ## Vorschau
 
 Ein synthetisches CSV-Beispiel mit Originaltexten, Übersetzungen und unterschiedlichen Prüfständen.
@@ -30,7 +32,7 @@ Benötigt wird ein Windows-PC mit x64-Unterstützung: Windows 11 oder Windows 10
 2. Die feste Installation unter `%LOCALAPPDATA%\Programs\Sims4-Translate` abschließen.
 3. **Sims4-Translate** über das Windows-Startmenü öffnen.
 
-Die Setup-EXE findest du in den [GitHub-Releases](https://github.com/PolaroidK/Windows-Sims4-Translate/releases). Lokal liegt sie unter `Dokumente\Releases\Windows\Sims4-Translate` bei lokalen Prüfbuilds unter `build/sims4-translate/delivery/`.
+Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt das Setup unter `build/sims4-translate/delivery/`. Fertige spätere Veröffentlichungen werden nach Prüfung unter `Dokumente\Releases\Windows\Sims4-Translate` abgelegt.
 
 ## Erste Übersetzung
 
@@ -44,11 +46,15 @@ Textlisten lassen sich über **Datei → CSV importieren** öffnen. Die Offline-
 
 Das Wörterbuch enthält 6.365 Wörter und feste Begriffe. **Wörterbuch anzeigen** durchsucht englische und deutsche Begriffe. Innerhalb einer Beschreibung ergänzt die Wörterbuchhilfe passende Wörter und kennzeichnet das Ergebnis als **teilweise übersetzt**; den Satz formulierst und prüfst du anschließend selbst. Der getrennte Bereich **Modtexte** enthält 6.622 geprüfte vollständige Texte. Ganze Dialoge und Menütexte erhöhen damit nicht die Wörterbuchanzahl. Auch Fensterleisten, Dialoge und die Datei-/Ordnerauswahl verwenden das gemeinsame Design.
 
-## Hilfe
+## Konfiguration und Daten
 
-Die Hilfe im Programm erklärt Bedienelemente, Farben und Tastenkürzel. Die [Bedienungsanleitung](docs/BEDIENUNG.md) beschreibt Arbeitskopien, Wörterbuch, persönliche Daten, Online-Aufträge und Mods-Sortierung. Fehler können im [Issue-Tracker](https://github.com/PolaroidK/Windows-Sims4-Translate/issues) gemeldet werden; bitte Fehlermeldung und ein unkritisches Beispiel nennen, keine privaten Mods oder Zugangsschlüssel veröffentlichen.
+Persönliche Einstellungen und Wörterbücher liegen unter `%LOCALAPPDATA%\Sims4Uebersetzer`. Der mitgelieferte Wortbestand und die geprüften vollständigen Modtexte sind getrennt. Online-Dienste sind optional; Text wird erst nach Bestätigung gesendet. Weitere Angaben stehen in der [Bedienungsanleitung](docs/BEDIENUNG.md).
 
-## Mitwirken
+## Hilfe und Mitwirken
+
+Die Hilfe im Programm erklärt Bedienelemente, Farben und Tastenkürzel. Die [Bedienungsanleitung](docs/BEDIENUNG.md) beschreibt Arbeitskopien, Wörterbuch, persönliche Daten, Online-Aufträge und Mods-Sortierung. Fehler können den Projektverantwortlichen gemeldet werden; bitte Fehlermeldung und ein unkritisches Beispiel nennen, keine privaten Mods oder Zugangsschlüssel veröffentlichen.
+
+## Entwicklung
 
 Änderungen bitte mit einem nachvollziehbaren Beispiel oder Fehlerbericht abstimmen. Zum Bauen werden Windows x64, das in `global.json` angegebene .NET SDK, PowerShell 7 und Inno Setup 6.7+ benötigt. Vom Repository-Stamm startet `pwsh -File project/sims4-translate/Build.ps1` den vollständigen lokalen Build ohne persönliche Zugangsdaten. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) enthält Build-Befehle, Funktionstests und die Struktur der Produktbereiche und Build-Ausgaben.
 

@@ -9,6 +9,13 @@ $version=[string]$product.Project.PropertyGroup.Version
 if($version -notmatch '^\d+\.\d+$'){throw 'Ungültige Produktversion.'}
 if(-not $SetupPath){$SetupPath=Join-Path $repoRoot ("build/anno117-mod-tool/delivery/Anno117ModStudio-$version-win-x64-Setup.exe")}
 $SetupPath=(Resolve-Path -LiteralPath $SetupPath).Path
+$previousTemp=$env:TEMP
+$previousTmp=$env:TMP
+if($env:GITHUB_ACTIONS -eq 'true' -and $env:RUNNER_ENVIRONMENT -eq 'github-hosted'){
+    if([string]::IsNullOrWhiteSpace($env:RUNNER_TEMP) -or -not [IO.Path]::IsPathFullyQualified($env:RUNNER_TEMP) -or -not (Test-Path -LiteralPath $env:RUNNER_TEMP -PathType Container)) {throw 'Das temporäre Verzeichnis des GitHub-Runners fehlt.'}
+    $env:TEMP=$env:RUNNER_TEMP
+    $env:TMP=$env:RUNNER_TEMP
+}
 $testRoot=Join-Path ([IO.Path]::GetTempPath()) ('Anno117ModStudio-Installation-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $testRoot|Out-Null
 $previousRoot=$env:ANNO117_MOD_STUDIO_TEST_ROOT
@@ -76,5 +83,6 @@ try {
     $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$previousBundle
     $env:ANNO117_MOD_STUDIO_TEST_FAIL_AT=$previousFail
     if($key -and (Test-Path -LiteralPath $key) -and $key.StartsWith('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Anno117ModStudio-Test-',[StringComparison]::Ordinal)){Remove-Item -LiteralPath $key -Recurse -Force}
-    Move-WorkingItemToRecycleBin -LiteralPath $testRoot -Root ([IO.Path]::GetTempPath())
+    try { Move-WorkingItemToRecycleBin -LiteralPath $testRoot -Root ([IO.Path]::GetTempPath()) }
+    finally { $env:TEMP=$previousTemp; $env:TMP=$previousTmp }
 }

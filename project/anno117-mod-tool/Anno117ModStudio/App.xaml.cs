@@ -89,7 +89,7 @@ public partial class App : Application
         catch (Exception error)
         {
             exitCode = 12;
-            if (root != null) File.WriteAllText(Path.Combine(root, "result.json"), System.Text.Json.JsonSerializer.Serialize(new { ok = false, action, error = error.Message }));
+            if (root != null) File.WriteAllText(Path.Combine(root, "result.json"), System.Text.Json.JsonSerializer.Serialize(new { ok = false, action, error = error.ToString() }));
         }
         finally { Shutdown(exitCode); }
     }

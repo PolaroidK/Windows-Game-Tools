@@ -62,20 +62,27 @@ public static class InstallationService
             }
             FailForTest("after-registry");
         }
-        catch
+        catch (Exception installError)
         {
-            if (promoted && Directory.Exists(target)) Directory.Delete(target, true);
-            if (movedPrevious && Directory.Exists(previous)) Directory.Move(previous, target);
-            if (registrationsStarted)
+            try
             {
-                if (oldShortcut == null) { if (File.Exists(AppPaths.ShortcutPath)) File.Delete(AppPaths.ShortcutPath); }
-                else { Directory.CreateDirectory(Path.GetDirectoryName(AppPaths.ShortcutPath)!); File.WriteAllBytes(AppPaths.ShortcutPath, oldShortcut); }
-                Registry.CurrentUser.DeleteSubKeyTree(AppPaths.UninstallKey, false);
-                if (oldRegistry != null)
+                if (promoted && Directory.Exists(target)) Directory.Delete(target, true);
+                if (movedPrevious && Directory.Exists(previous)) Directory.Move(previous, target);
+                if (registrationsStarted)
                 {
-                    using RegistryKey restored = Registry.CurrentUser.CreateSubKey(AppPaths.UninstallKey);
-                    foreach (var entry in oldRegistry) restored.SetValue(entry.Key, entry.Value.Value, entry.Value.Kind);
+                    if (oldShortcut == null) { if (File.Exists(AppPaths.ShortcutPath)) File.Delete(AppPaths.ShortcutPath); }
+                    else { Directory.CreateDirectory(Path.GetDirectoryName(AppPaths.ShortcutPath)!); File.WriteAllBytes(AppPaths.ShortcutPath, oldShortcut); }
+                    Registry.CurrentUser.DeleteSubKeyTree(AppPaths.UninstallKey, false);
+                    if (oldRegistry != null)
+                    {
+                        using RegistryKey restored = Registry.CurrentUser.CreateSubKey(AppPaths.UninstallKey);
+                        foreach (var entry in oldRegistry) restored.SetValue(entry.Key, entry.Value.Value, entry.Value.Kind);
+                    }
                 }
+            }
+            catch (Exception rollbackError)
+            {
+                throw new AggregateException("Installation und Rücksicherung sind fehlgeschlagen.", installError, rollbackError);
             }
             throw;
         }

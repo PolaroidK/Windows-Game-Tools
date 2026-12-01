@@ -32,7 +32,7 @@ Benötigt wird ein Windows-PC mit x64-Unterstützung: Windows 11 oder Windows 10
 2. Die feste Installation unter `%LOCALAPPDATA%\Programs\Sims4-Translate` abschließen.
 3. **Sims4-Translate** über das Windows-Startmenü öffnen.
 
-Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt das Setup unter `build/sims4-translate/delivery/`. Fertige spätere Veröffentlichungen werden nach Prüfung unter `Dokumente\Releases\Windows\Sims4-Translate` abgelegt.
+Das [Setup 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/sims4-translate/v1.0) ist auf GitHub veröffentlicht. Der Zugriff auf das private Repository erfordert eine berechtigte Anmeldung. Die geprüfte lokale Auslieferung liegt unter `Dokumente\Releases\Windows\Sims4-Translate`.
 
 ## Erste Übersetzung
 

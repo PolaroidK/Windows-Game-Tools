@@ -15,8 +15,8 @@ $tagCommit=(& git -C $root rev-parse --verify "${tag}^{commit}" 2>$null).Trim()
 if($LASTEXITCODE -ne 0 -or $tagCommit -notmatch '^[a-f0-9]{40}$'){throw 'Der zur Produktversion passende Bereichstag fehlt.'}
 & git -C $root merge-base --is-ancestor $tagCommit HEAD
 if($LASTEXITCODE -ne 0){throw 'Der Bereichstag liegt nicht in der Historie des Arbeitsstands.'}
-& git -C $root diff --quiet $tagCommit HEAD -- 'project/aoe-iv'
-if($LASTEXITCODE -ne 0){throw 'Der Produktbereich hat sich seit dem Bereichstag geändert.'}
+. (Join-Path $root 'project/tools/ReleaseAreaState.ps1')
+Test-ReleaseAreaState -Root $root -Area 'aoe-iv' -TagCommit $tagCommit
 $name="AoE4-Cheats-Setup.exe"
 if(-not $Repository){
     $remote=(& git -C $root remote get-url origin).Trim()

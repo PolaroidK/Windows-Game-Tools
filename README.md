@@ -6,15 +6,15 @@ Drei Windows-Werkzeuge für Spieler und Modder: Anno 117 Mod Studio erstellt und
 
 ![Windows x64](https://img.shields.io/badge/Plattform-Windows%20x64-0078D6) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white) ![C#](https://img.shields.io/badge/Sprache-C%23-512BD4)
 
-> **Stand:** Alle drei Produkte und Installer wurden lokal gebaut und die Fachprüfungen bestanden. Für Anno und Sims bestanden auch isolierte Installerprüfungen. Der AoE-Installerlebenszyklus ist auf einem GitHub-gehosteten Runner vorgesehen und noch nicht nachgewiesen. GitHub-Workflows und Veröffentlichungen für dieses Monorepository stehen aus.
+> **Stand:** Alle drei Produkte sind in Version 1.0 auf GitHub veröffentlicht. Die Installer und zugehörigen Prüfungen wurden gebaut beziehungsweise ausgeführt. Dieses private Repository erfordert für den Download eine berechtigte GitHub-Anmeldung.
 
 ## Bereiche auf einen Blick
 
 | Produkt | Zweck und Zielgruppe | Stand und Zugang |
 | --- | --- | --- |
-| [Anno 117 Mod Studio](project/anno117-mod-tool/UEBERBLICK.md) | Mod-Projekte für Anno 117 erstellen und bearbeiten; für Spieler und Modder | 1.0 · lokaler Prüfbuild, neues Release ausstehend |
-| [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.0 · lokaler Prüfbuild, neues Release ausstehend |
-| [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.0 · lokaler Prüfbuild, neues Release ausstehend |
+| [Anno 117 Mod Studio](project/anno117-mod-tool/UEBERBLICK.md) | Mod-Projekte für Anno 117 erstellen und bearbeiten; für Spieler und Modder | 1.0 · veröffentlicht |
+| [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.0 · veröffentlicht |
+| [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.0 · veröffentlicht |
 
 Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick aus den Produktlogos. Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
 
@@ -24,7 +24,7 @@ Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick 
 
 Das Werkzeug erstellt Mod-Projekte, sucht Spielassets und erzeugt XML-ModOps. Es kann bestehende Mods als Projektkopie bearbeiten, prüfen, paketieren und im Spiel installieren; die Spielarchive werden nur gelesen. Eine Strukturprüfung garantiert keine Funktion im Spiel.
 
-**Voraussetzungen:** Windows x64 und für eigene Mods eine Anno-117-Installation. Die .NET-Laufzeit ist im Setup enthalten. **Zugang und Installation:** Ein Release für dieses Monorepository steht noch aus. Ein lokaler Prüfbuild erzeugt `Anno117ModStudio-1.0-win-x64-Setup.exe` unter `build/anno117-mod-tool/delivery/`. Das Setup installieren und über das Startmenü öffnen. **Erste Schritte:** Mod-Projekt erstellen, Asset auswählen, Änderung speichern und vor dem Installieren Struktur und Verhalten im Spiel prüfen. [Produktüberblick](project/anno117-mod-tool/UEBERBLICK.md) · [Bedienung](project/anno117-mod-tool/docs/Bedienung.md)
+**Voraussetzungen:** Windows x64 und für eigene Mods eine Anno-117-Installation. Die .NET-Laufzeit ist im Setup enthalten. **Zugang und Installation:** [Setup 1.0 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/anno117-mod-tool/v1.0). Das Setup installieren und über das Startmenü öffnen. **Erste Schritte:** Mod-Projekt erstellen, Asset auswählen, Änderung speichern und vor dem Installieren Struktur und Verhalten im Spiel prüfen. [Produktüberblick](project/anno117-mod-tool/UEBERBLICK.md) · [Bedienung](project/anno117-mod-tool/docs/Bedienung.md)
 
 ## AoE4-Cheats
 
@@ -32,7 +32,7 @@ Das Werkzeug erstellt Mod-Projekte, sucht Spielassets und erzeugt XML-ModOps. Es
 
 AoE4-Cheats sendet 17 vorbelegte Cheats per Tastenkombination über den Spielchat. Belegungen und ein Overlay lassen sich anpassen; das Programm läuft im Infobereich und nutzt die Zwischenablage nicht.
 
-**Voraussetzungen:** Windows x64, Age of Empires IV und eine Partie mit aktivierten Cheats; die Laufzeit ist enthalten und das Setup benötigt Administratorrechte. **Zugang und Installation:** Ein Release für dieses Monorepository steht noch aus. Der lokale Prüfbuild erzeugt `build/aoe-iv/delivery/AoE4-Cheats-Setup.exe`. Nach Installation das Programm im Infobereich öffnen. **Erste Schritte:** Spiel in den Vordergrund holen und eine vorbelegte Kombination verwenden; die Übersicht zeigt die Belegung. [Produktüberblick](project/aoe-iv/UEBERBLICK.md) · [Bedienung](project/aoe-iv/AoE4-Cheat-Tasten/BEDIENUNG.md)
+**Voraussetzungen:** Windows x64, Age of Empires IV und eine Partie mit aktivierten Cheats; die Laufzeit ist enthalten und das Setup benötigt Administratorrechte. **Zugang und Installation:** [Setup 1.0 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/aoe-iv/v1.0). Nach Installation das Programm im Infobereich öffnen. **Erste Schritte:** Spiel in den Vordergrund holen und eine vorbelegte Kombination verwenden; die Übersicht zeigt die Belegung. [Produktüberblick](project/aoe-iv/UEBERBLICK.md) · [Bedienung](project/aoe-iv/AoE4-Cheat-Tasten/BEDIENUNG.md)
 
 ## Sims4-Translate
 
@@ -40,7 +40,7 @@ AoE4-Cheats sendet 17 vorbelegte Cheats per Tastenkombination über den Spielcha
 
 Sims4-Translate bearbeitet Package- und STBL-Texte, unterstützt Wörterbücher, Prüfstände und Platzhalter. Google und Groq sind optionale Online-Hilfen; Texte werden erst nach Bestätigung gesendet.
 
-**Voraussetzungen:** Windows 11 oder Windows 10 22H2 mit x64; die Laufzeit ist im Setup enthalten. **Zugang und Installation:** Ein Release für dieses Monorepository steht noch aus. Der lokale Prüfbuild erzeugt `build/sims4-translate/delivery/Sims4-Translate-Setup-1.0.exe`. Setup ausführen und das Programm über das Startmenü öffnen. **Erste Schritte:** Package öffnen, eine deutsche STBL-Arbeitskopie anlegen, Übersetzung prüfen und speichern. [Produktüberblick](project/sims4-translate/UEBERBLICK.md) · [Bedienung](project/sims4-translate/docs/BEDIENUNG.md)
+**Voraussetzungen:** Windows 11 oder Windows 10 22H2 mit x64; die Laufzeit ist im Setup enthalten. **Zugang und Installation:** [Setup 1.0 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/sims4-translate/v1.0). Setup ausführen und das Programm über das Startmenü öffnen. **Erste Schritte:** Package öffnen, eine deutsche STBL-Arbeitskopie anlegen, Übersetzung prüfen und speichern. [Produktüberblick](project/sims4-translate/UEBERBLICK.md) · [Bedienung](project/sims4-translate/docs/BEDIENUNG.md)
 
 ## Entwicklung und Prüfung
 
@@ -56,11 +56,11 @@ pwsh -File project/sims4-translate/Build.ps1
 
 [Anno: Entwicklung und Prüfung](project/anno117-mod-tool/docs/Entwicklung.md) · [AoE: Entwicklung und Build](project/aoe-iv/docs/entwicklung.md) · [Sims: Entwicklung und Prüfung](project/sims4-translate/docs/ENTWICKLUNG.md)
 
-Ein normaler lokaler Build veröffentlicht nichts und verändert nicht die persönliche Releaseablage. Die vorgesehenen Bereichstags folgen `<bereich>/v<Produktversion>`; eine Veröffentlichung muss eigens beauftragt werden und der zugehörige GitHub-Workflow ist noch nicht geprüft.
+Ein normaler lokaler Build veröffentlicht nichts und verändert nicht die persönliche Releaseablage. Die vorgesehenen Bereichstags folgen `<bereich>/v<Produktversion>`; weitere Veröffentlichungen benötigen einen entsprechenden Auftrag.
 
 ## GitHub und lokale Releaseablage
 
-Die drei Release-Workflows prüfen jeweils den zugehörigen Bereichstag. Ein Tag-Push führt Prüfungen aus; die eigentliche Veröffentlichung erfordert einen manuellen Workflow-Start mit `publish=true` und dem passenden Tag. Die Workflows verwenden das von GitHub bereitgestellte Token; zusätzliche Repository-Secrets sind für diese drei Windows-Produkte nicht vorgesehen. Ein echter GitHub-Lauf steht noch aus.
+Die drei Release-Workflows prüfen jeweils den zugehörigen Bereichstag. Ein Tag-Push führt Prüfungen aus; die eigentliche Veröffentlichung erfordert einen manuellen Workflow-Start mit `publish=true` und dem passenden Tag. Die Workflows verwenden das von GitHub bereitgestellte Token; zusätzliche Repository-Secrets sind für diese drei Windows-Produkte nicht vorgesehen. Die drei Produkte sind mit eigenen Versionstags veröffentlicht.
 
 Nach einer beauftragten Veröffentlichung übertragen die drei `Publish-LocalRelease.ps1`-Werkzeuge den veröffentlichten Installer in den jeweiligen Ordner unter `Dokumente/Releases/Windows/`. Sie prüfen Bereichstag, sauberen Arbeitsstand und GitHub-Asset-Digest; Anno prüft zusätzlich seine veröffentlichte Prüfsummendatei. Änderungen an anderen Produktbereichen blockieren die Ablage nicht. GitHub CLI und Leserechte auf das Repository sind erforderlich.
 

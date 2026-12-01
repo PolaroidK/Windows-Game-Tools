@@ -16,7 +16,7 @@ Der Installer-Lebenszyklustest `project/aoe-iv/Test-Installer.ps1` ist ausschlie
 
 ## Veröffentlichung und lokale Ablage
 
-Ein Commit, Push oder GitHub-Release erfolgt nur im entsprechenden Auftrag. Ein Release verwendet denselben überprüften Versionscommit und das bereichsbezogene Tag. Das Release für dieses Monorepository ist noch nicht veröffentlicht; ein früheres Einzel-Repository begründet keine Freigabe für eine erneute Veröffentlichung.
+Ein Commit, Push oder GitHub-Release erfolgt nur im entsprechenden Auftrag. Ein Release verwendet denselben überprüften Versionscommit und das bereichsbezogene Tag. Das [Release 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/aoe-iv/v1.0) ist veröffentlicht; weitere Veröffentlichungen benötigen einen entsprechenden Auftrag.
 
 Bei einer beauftragten fertigen Auslieferung liegt die bytegeprüfte Setup-Datei unter `<Dokumente>/Releases/Windows/AoE4-Cheats/`. Vorhandene persönliche Einstellungen unter `%LOCALAPPDATA%/AoE4-Cheats` und fremde Dateien bleiben erhalten. Der lokale Build benötigt keine Signierschlüssel oder GitHub-Secrets.
 

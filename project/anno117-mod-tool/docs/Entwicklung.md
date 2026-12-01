@@ -32,7 +32,7 @@ dotnet run --project project/anno117-mod-tool/Anno117ModStudio.UiChecks -c Relea
 dotnet run --project project/anno117-mod-tool/Anno117ModStudio
 ```
 
-Der vorbereitete GitHub-Actions-Workflow soll dieselben Build- und Prüfprogramme auf einem Windows-Runner bei Pushes auf `main`, bei Versions-Tags `anno117-mod-tool/v*` und bei Pull Requests gegen `main` ausführen. Der Workflow wurde im neuen Monorepository noch nicht auf GitHub geprüft. Zusätzlich werden das Windows-Setup samt Prüfsummendatei gebaut und Erstinstallation, Start, Aktualisierung, vier Fehler-/Rücksicherungsfälle und Deinstallation isoliert geprüft. Der Workflow lädt keine Dateien hoch und verändert weder Releases noch Repository-Einstellungen.
+Der GitHub-Actions-Workflow führt Build- und Prüfprogramme auf einem Windows-Runner bei Pushes auf `main`, bei Versions-Tags `anno117-mod-tool/v*` und bei Pull Requests gegen `main` aus. Zusätzlich werden das Windows-Setup samt Prüfsummendatei gebaut und Erstinstallation, Start, Aktualisierung, vier Fehler-/Rücksicherungsfälle und Deinstallation isoliert geprüft. Der Workflow lädt keine Dateien hoch und verändert weder Releases noch Repository-Einstellungen.
 
 Windows-Setup mit App und .NET-Laufzeit:
 
@@ -86,6 +86,6 @@ Die WPF-Prüfung umfasst aktuell 13 Fälle, die Kernprüfung 62 Fälle. Reine Gr
 
 ## Aktueller Vorbereitungsauftrag und Bereinigung
 
-Version 1.0 ist lokal vorbereitet und das Monorepository besitzt einen ersten lokalen Commit. Tags, Releases und GitHub-Einstellungen wurden damit nicht veröffentlicht. Erst dann werden Installer und Prüfsummendatei mit dem tatsächlichen Release und der persönlichen Releases-Ablage verglichen.
+Das [Release 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/anno117-mod-tool/v1.0) mit Installer und Prüfsummendatei ist veröffentlicht. Für den Zugriff auf das private Repository ist eine berechtigte GitHub-Anmeldung erforderlich.
 
 Gewöhnliche entbehrliche Arbeitsdateien werden wiederherstellbar in den Windows-Papierkorb verschoben. Nur eigene temporäre Dateien eines GitHub-gehosteten Runners dürfen direkt entfernt werden. Vorhandene Mod-Originalsicherungen und offene Nutzerarbeit sind keine pauschalen Aufräumziele. Die eigenen Installationsstufen werden transaktional ersetzt; verknüpfte Installationsziele werden abgelehnt. Nach einem Fehler werden Programmstand, Verknüpfung und Windows-Eintrag zurückgestellt. Gelingt nach einem erfolgreichen Update die Bereinigung des vorherigen Programmstands nicht, bleibt er erhalten und die Oberfläche nennt den Rückstand.

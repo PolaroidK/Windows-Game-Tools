@@ -21,8 +21,8 @@ $tagCommit = (& git -C $repoRoot rev-parse --verify "${resolvedTag}^{commit}" 2>
 if ($LASTEXITCODE -ne 0 -or $tagCommit -notmatch '^[a-f0-9]{40}$') { throw 'Der zur Produktversion passende Bereichstag fehlt.' }
 & git -C $repoRoot merge-base --is-ancestor $tagCommit HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Der Bereichstag liegt nicht in der Historie des Arbeitsstands.' }
-& git -C $repoRoot diff --quiet $tagCommit HEAD -- 'project/anno117-mod-tool'
-if ($LASTEXITCODE -ne 0) { throw 'Der Produktbereich hat sich seit dem Bereichstag geändert.' }
+. (Join-Path $repoRoot 'project/tools/ReleaseAreaState.ps1')
+Test-ReleaseAreaState -Root $repoRoot -Area 'anno117-mod-tool' -TagCommit $tagCommit
 
 $exeName = "Anno117ModStudio-$version-win-x64-Setup.exe"
 $checksumName = "SHA256SUMS-$version.txt"

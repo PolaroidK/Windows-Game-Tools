@@ -15,8 +15,8 @@ $tagCommit=(& git -C $root rev-parse --verify "${tag}^{commit}" 2>$null).Trim()
 if($LASTEXITCODE -ne 0 -or $tagCommit -notmatch '^[a-f0-9]{40}$'){throw 'Der zur Produktversion passende Bereichstag fehlt.'}
 & git -C $root merge-base --is-ancestor $tagCommit HEAD
 if($LASTEXITCODE -ne 0){throw 'Der Bereichstag liegt nicht in der Historie des Arbeitsstands.'}
-& git -C $root diff --quiet $tagCommit HEAD -- 'project/sims4-translate'
-if($LASTEXITCODE -ne 0){throw 'Der Produktbereich hat sich seit dem Bereichstag geändert.'}
+. (Join-Path $root 'project/tools/ReleaseAreaState.ps1')
+Test-ReleaseAreaState -Root $root -Area 'sims4-translate' -TagCommit $tagCommit
 $name="Sims4-Translate-Setup-$version.exe"
 if(-not $Repository){
     $remote=(& git -C $root remote get-url origin).Trim()

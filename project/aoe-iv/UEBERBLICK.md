@@ -52,7 +52,7 @@ Voraussetzungen sind **Windows x64** und Age of Empires IV. Im Spiel muss eine
 Partie mit aktivierten Cheats laufen. Die .NET-Laufzeit ist im Programm enthalten;
 für die Nutzung ist kein SDK erforderlich. Das Setup benötigt Administratorrechte.
 
-Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt das Setup unter `build/aoe-iv/delivery/AoE4-Cheats-Setup.exe`. Nach einer späteren Veröffentlichung:
+Das [Setup 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/aoe-iv/v1.0) aus dem GitHub-Release herunterladen. Der Zugriff auf das private Repository erfordert eine berechtigte Anmeldung:
 
 1. Das Setup ausführen und die Windows-Abfrage bestätigen. Es installiert nach `%ProgramFiles%\AoE4-Cheats` und legt einen Startmenü-Eintrag an.
 2. Die App startet im Infobereich. Das Hauptfenster kann über das Tray-Icon oder Startmenü geöffnet werden. Der Windows-Autostart ist zunächst aus und kann im Setup oder später in den Einstellungen aktiviert werden.

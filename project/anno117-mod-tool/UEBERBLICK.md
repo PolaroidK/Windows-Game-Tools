@@ -36,7 +36,7 @@ Das eigene App-Icon wird in EXE, Fenster, Dialogen, Oberfläche und diesem Über
 
 **Windows x64**. Das Setup enthält die .NET-Laufzeit und installiert das ModStudio fest in deinem Benutzerprofil; eine separate Runtime-Installation ist nicht erforderlich. Es erstellt einen Startmenüeintrag und lässt sich über **Installierte Apps** wieder entfernen. Für den Einsatz eigener Mods wird eine Installation von Anno 117 benötigt.
 
-Für dieses Monorepository ist noch kein Release veröffentlicht. Ein lokaler Prüfbuild erzeugt `Anno117ModStudio-1.0-win-x64-Setup.exe` unter `build/anno117-mod-tool/delivery/`. Nach einer späteren Veröffentlichung das Setup öffnen und **Installieren** wählen. Die Setup-Ausgabe ist unsigniert.
+Das [Setup 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/anno117-mod-tool/v1.0) aus dem GitHub-Release herunterladen, öffnen und **Installieren** wählen. Der Zugriff auf das private Repository erfordert eine berechtigte Anmeldung. Die Setup-Ausgabe ist unsigniert; das Release enthält auch eine Prüfsummendatei.
 
 Das installierte Programm liegt unter `%LOCALAPPDATA%\Programs\Anno 117 Mod Studio\Anno117ModStudio.exe`.
 

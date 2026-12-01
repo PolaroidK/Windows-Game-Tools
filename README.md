@@ -1,4 +1,4 @@
-<p align="center"><img src="project/docs/header.svg" alt="Windows-Game-Tools – Werkzeuge für Spiele und Mods"></p>
+<p align="center"><img src="project/docs/header.png" alt="Windows-Game-Tools mit den Logos von Anno 117 Mod Studio, AoE4-Cheats und Sims4-Translate" width="100%"></p>
 
 # Windows-Game-Tools
 
@@ -16,7 +16,7 @@ Drei Windows-Werkzeuge für Spieler und Modder: Anno 117 Mod Studio erstellt und
 | [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.0 · lokaler Prüfbuild, neues Release ausstehend |
 | [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.0 · lokaler Prüfbuild, neues Release ausstehend |
 
-Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
+Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick aus den Produktlogos. Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
 
 ## Anno 117 Mod Studio
 

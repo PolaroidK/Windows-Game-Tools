@@ -820,10 +820,10 @@
         "sections": []
       },
       {
-        "title": "Lokaler Prüfstand und ausstehende GitHub-Nachweise",
+        "title": "Prüfstand und GitHub-Auslieferung",
         "content": [
           "Die drei Produkte und ihre Installer wurden lokal gebaut; die zugehörigen Fachprüfungen und die isolierten Installerprüfungen für Anno und Sims bestanden. Der Installationslebenszyklus von AoE4-Cheats ist gemäß Produktregel ausschließlich auf einem GitHub-gehosteten Runner zu prüfen.",
-          "Die GitHub-Workflows und tatsächlichen Veröffentlichungen wurden noch nicht auf GitHub ausgeführt. Ein Tag-Push startet Prüfungen; Veröffentlichungen erfordern einen gesonderten ausdrücklichen Auftrag und einen manuellen Workflow-Start mit publish=true.",
+          "Die GitHub-Prüfläufe wurden ausgeführt und alle drei Produkte in Version 1.0 veröffentlicht. Die veröffentlichten Installer wurden geprüft und in der persönlichen Releaseablage abgelegt. Weitere Veröffentlichungen erfordern einen entsprechenden Auftrag; der vorgesehene Workflow-Start verwendet publish=true.",
           "Jeder Produktbereich wird unabhängig versioniert. Neue Release-Tags verwenden <bereich>/v<Produktversion>."
         ],
         "sections": []
@@ -852,7 +852,7 @@
             "Automatische Prüfungen verwenden ausschließlich synthetische Spiel- und Moddaten unter ANNO117_MOD_STUDIO_TEST_ROOT. Originalspiel, installierte Mods und produktive Profile bleiben unberührt. Strukturprüfungen belegen keine Ingame-Kompatibilität.",
             "Neben Build und Kernprüfprogramm ist das separate WPF-Prüfprogramm auszuführen; dotnet test ersetzt diese Konsolenprogramme nicht.",
             "Die bestätigte Auslieferung besteht aus Setup-EXE und SHA256SUMS-1.0.txt. Der Installer ist derzeit unsigniert; keine portable Ausgabe erzeugen. Fertige Auslieferungen gehören unter <Dokumente>\\Releases\\Windows\\Anno117-Mod-Tool.",
-            "Quellen liegen unter project/anno117-mod-tool/, temporäre Ausgaben unter build/anno117-mod-tool/. Der Bereichstag lautet anno117-mod-tool/v<Produktversion>. Release- und Installerwege müssen nach der Umstellung noch vollständig geprüft werden."
+            "Quellen liegen unter project/anno117-mod-tool/, temporäre Ausgaben unter build/anno117-mod-tool/. Der Bereichstag lautet anno117-mod-tool/v<Produktversion>. Das Release 1.0 mit Installer und Prüfsummendatei wurde veröffentlicht und für die lokale Ablage geprüft."
           ],
           "sections": []
         }

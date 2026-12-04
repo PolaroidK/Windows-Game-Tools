@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/aoe-iv/global.json
       - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         shell: pwsh
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich aoe-iv

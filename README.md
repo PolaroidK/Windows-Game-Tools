@@ -6,15 +6,15 @@ Drei Windows-Werkzeuge für Spieler und Modder: Anno 117 Mod Studio erstellt und
 
 ![Windows x64](https://img.shields.io/badge/Plattform-Windows%20x64-0078D6) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white) ![C#](https://img.shields.io/badge/Sprache-C%23-512BD4)
 
-> **Stand:** Alle drei Produkte sind in Version 1.0 auf GitHub veröffentlicht. Die Installer und zugehörigen Prüfungen wurden gebaut beziehungsweise ausgeführt. Dieses private Repository erfordert für den Download eine berechtigte GitHub-Anmeldung.
+> **Stand:** Alle drei Produkte sind in Version 1.1 auf GitHub veröffentlicht. Brieftaube holt die Installer aus den GitHub-Releases in die Releases-Ablage; der direkte Download aus diesem privaten Repository erfordert eine berechtigte GitHub-Anmeldung.
 
 ## Bereiche auf einen Blick
 
 | Produkt | Zweck und Zielgruppe | Stand und Zugang |
 | --- | --- | --- |
-| [Anno 117 Mod Studio](project/anno117-mod-tool/UEBERBLICK.md) | Mod-Projekte für Anno 117 erstellen und bearbeiten; für Spieler und Modder | 1.0 · veröffentlicht |
-| [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.0 · veröffentlicht |
-| [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.0 · veröffentlicht |
+| [Anno 117 Mod Studio](project/anno117-mod-tool/UEBERBLICK.md) | Mod-Projekte für Anno 117 erstellen und bearbeiten; für Spieler und Modder | 1.1 · veröffentlicht |
+| [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.1 · veröffentlicht |
+| [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.1 · veröffentlicht |
 
 Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick aus den Produktlogos. Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
 
@@ -24,7 +24,7 @@ Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick 
 
 Das Werkzeug erstellt Mod-Projekte, sucht Spielassets und erzeugt XML-ModOps. Es kann bestehende Mods als Projektkopie bearbeiten, prüfen, paketieren und im Spiel installieren; die Spielarchive werden nur gelesen. Eine Strukturprüfung garantiert keine Funktion im Spiel.
 
-**Voraussetzungen:** Windows x64 und für eigene Mods eine Anno-117-Installation. Die .NET-Laufzeit ist im Installationspaket enthalten. **Zugang und Installation:** [Release herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases?q=anno117-mod-tool). Das MSI installieren (Administratorrechte, nach `%ProgramFiles%\Solvex`) und über das Startmenü öffnen. **Erste Schritte:** Mod-Projekt erstellen, Asset auswählen, Änderung speichern und vor dem Installieren Struktur und Verhalten im Spiel prüfen. [Produktüberblick](project/anno117-mod-tool/UEBERBLICK.md) · [Bedienung](project/anno117-mod-tool/docs/BEDIENUNG.md)
+**Voraussetzungen:** Windows x64 und für eigene Mods eine Anno-117-Installation. Die .NET-Laufzeit ist im Installationspaket enthalten. **Zugang und Installation:** [Release 1.1 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/anno117-mod-tool/v1.1). Das MSI installieren (Administratorrechte, nach `%ProgramFiles%\Solvex`) und über das Startmenü öffnen. **Erste Schritte:** Mod-Projekt erstellen, Asset auswählen, Änderung speichern und vor dem Installieren Struktur und Verhalten im Spiel prüfen. [Produktüberblick](project/anno117-mod-tool/UEBERBLICK.md) · [Bedienung](project/anno117-mod-tool/docs/BEDIENUNG.md)
 
 ## AoE4-Cheats
 
@@ -32,7 +32,7 @@ Das Werkzeug erstellt Mod-Projekte, sucht Spielassets und erzeugt XML-ModOps. Es
 
 AoE4-Cheats sendet 17 vorbelegte Cheats per Tastenkombination über den Spielchat. Belegungen und ein Overlay lassen sich anpassen; das Programm läuft im Infobereich und nutzt die Zwischenablage nicht.
 
-**Voraussetzungen:** Windows x64, Age of Empires IV und eine Partie mit aktivierten Cheats; die Laufzeit ist enthalten und die Installation benötigt Administratorrechte. **Zugang und Installation:** [Release herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases?q=aoe-iv). Das MSI installieren (nach `%ProgramFiles%\Solvex`). Nach Installation das Programm im Infobereich öffnen. **Erste Schritte:** Spiel in den Vordergrund holen und eine vorbelegte Kombination verwenden; die Übersicht zeigt die Belegung. [Produktüberblick](project/aoe-iv/UEBERBLICK.md) · [Bedienung](project/aoe-iv/docs/BEDIENUNG.md)
+**Voraussetzungen:** Windows x64, Age of Empires IV und eine Partie mit aktivierten Cheats; die Laufzeit ist enthalten und die Installation benötigt Administratorrechte. **Zugang und Installation:** [Release 1.1 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/aoe-iv/v1.1). Das MSI installieren (nach `%ProgramFiles%\Solvex`). Nach Installation das Programm im Infobereich öffnen. **Erste Schritte:** Spiel in den Vordergrund holen und eine vorbelegte Kombination verwenden; die Übersicht zeigt die Belegung. [Produktüberblick](project/aoe-iv/UEBERBLICK.md) · [Bedienung](project/aoe-iv/docs/BEDIENUNG.md)
 
 ## Sims4-Translate
 
@@ -40,7 +40,7 @@ AoE4-Cheats sendet 17 vorbelegte Cheats per Tastenkombination über den Spielcha
 
 Sims4-Translate bearbeitet Package- und STBL-Texte, unterstützt Wörterbücher, Prüfstände und Platzhalter. Google und Groq sind optionale Online-Hilfen; Texte werden erst nach Bestätigung gesendet.
 
-**Voraussetzungen:** Windows 11 oder Windows 10 22H2 mit x64; die Laufzeit ist im Installationspaket enthalten. **Zugang und Installation:** [Release herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases?q=sims4-translate). Das MSI installieren (Administratorrechte, nach `%ProgramFiles%\Solvex`) und das Programm über das Startmenü öffnen. **Erste Schritte:** Package öffnen, eine deutsche STBL-Arbeitskopie anlegen, Übersetzung prüfen und speichern. [Produktüberblick](project/sims4-translate/UEBERBLICK.md) · [Bedienung](project/sims4-translate/docs/BEDIENUNG.md)
+**Voraussetzungen:** Windows 11 oder Windows 10 22H2 mit x64; die Laufzeit ist im Installationspaket enthalten. **Zugang und Installation:** [Release 1.1 herunterladen](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/sims4-translate/v1.1). Das MSI installieren (Administratorrechte, nach `%ProgramFiles%\Solvex`) und das Programm über das Startmenü öffnen. **Erste Schritte:** Package öffnen, eine deutsche STBL-Arbeitskopie anlegen, Übersetzung prüfen und speichern. [Produktüberblick](project/sims4-translate/UEBERBLICK.md) · [Bedienung](project/sims4-translate/docs/BEDIENUNG.md)
 
 ## Entwicklung und Prüfung
 
@@ -49,7 +49,8 @@ Die Produkte werden unabhängig versioniert; jeder Bereich hat eigene Quellen, T
 Aus dem Repository-Stamm:
 
 ```powershell
-dotnet build project/anno117-mod-tool/installer/Anno117ModStudio.Installer.wixproj -c Release --no-incremental -o build/anno117-mod-tool/delivery
+# Im Bereichsordner bauen, damit dessen global.json das SDK festlegt.
+Push-Location project/anno117-mod-tool; dotnet build installer/Anno117ModStudio.Installer.wixproj -c Release --no-incremental -o ../../build/anno117-mod-tool/delivery; Pop-Location
 pwsh -File project/aoe-iv/tools/Test-Application.ps1
 pwsh -File project/sims4-translate/tools/Test-Application.ps1
 python -B project/tools/check_repository.py

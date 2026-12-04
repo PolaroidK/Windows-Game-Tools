@@ -492,6 +492,17 @@ internal static class Program
             e.Save(p);
             Check(!e.Dirty);
         });
+        Test("Bisheriges Profil wird einmalig unter der Solvex-Kennung übernommen", () =>
+        {
+            string previous = FilePath(Path.Combine("profile", "Sims4Uebersetzer")), current = FilePath(Path.Combine("profile", UserStore.Identifier));
+            Directory.CreateDirectory(Path.Combine(previous, "dictionary"));
+            File.WriteAllText(Path.Combine(previous, "settings.ini"), "[synthetic]");
+            Check(UserStore.TakeOverPreviousRoot(previous, current), "Profil wurde nicht übernommen");
+            Check(!Directory.Exists(previous), "Bisheriges Profil blieb liegen");
+            Eq("[synthetic]", File.ReadAllText(new UserStore(current).SettingsPath));
+            Directory.CreateDirectory(previous);
+            Check(!UserStore.TakeOverPreviousRoot(previous, current) && Directory.Exists(previous), "Vorhandenes neues Profil wurde ersetzt");
+        });
         Test("Prüfstand und alte SHA1-Schlüssel kompatibel", () =>
         {
             var store = new UserStore(FilePath("state"));

@@ -13,3 +13,6 @@
 !**/.env.example
 **/*.user
 **/__pycache__/
+.local/
+.vscode/
+.claude/

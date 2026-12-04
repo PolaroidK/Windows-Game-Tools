@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von AoE4-Cheats für alle Benutzer unter Programme\Solvex. Persönliche Einstellungen und Logs unter
+     %LOCALAPPDATA%\de.solvex.aoe4cheats gehören nicht zur Installation und bleiben bei Update und Deinstallation erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="B13DC130-87A0-4FF2-B4B5-C76B7BBDB3BE" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\AoE4-Cheat-Tasten\Assets\App.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren Setup (bis Version 1.0) unter Programme\AoE4-Cheats: Es wird mit seinem eigenen
+         Deinstallationsprogramm still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt. Dessen erste
+         Phase kehrt vor dem eigentlichen Entfernen zurück; gewartet wird deshalb, bis sein Eintrag verschwunden ist
+         (höchstens eine Minute), damit es die gleichnamige neue Startmenüverknüpfung nicht nachträglich löscht.
+         Persönliche Daten bleiben erhalten. -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{2E39461D-80B5-4C67-9A93-0CC9009E4F3B}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{2E39461D-80B5-4C67-9A93-0CC9009E4F3B}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART &amp; for /l %i in (1,1,60) do @((&quot;[System64Folder]reg.exe&quot; query &quot;[OLDSETUPKEY]&quot; &gt;nul 2&gt;&amp;1 || exit /b 0) &amp; &quot;[System64Folder]PING.EXE&quot; -n 2 127.0.0.1 &gt;nul)&quot;" />
+
+    <!-- AUTOSTART=1 richtet wie die frühere Setup-Option den Windows-Autostart des installierenden Kontos ein.
+         Standardmäßig bleibt er aus; ein Autostart des früheren Setups wird übernommen und von der App unter der
+         neuen Kennung neu geschrieben. Updates verändern eine in der App getroffene Wahl nicht. -->
+    <Property Id="AUTOSTART" Secure="yes" />
+    <Property Id="OLDAUTOSTART">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="AoE4-Cheats" Type="raw" />
+    </Property>
+    <SetProperty Id="AUTOSTART" Value="1" After="AppSearch" Condition="OLDAUTOSTART AND NOT Installed" Sequence="both" />
+    <CustomAction Id="ConfigureAutostart" FileRef="ApplicationExe" ExeCommand="--configure-autostart" Execute="immediate" Return="ignore" />
+    <!-- Bei der endgültigen Deinstallation entfernt sie den Autostart des Kontos, auch unter den früheren Namen. -->
+    <CustomAction Id="RemoveAutostart" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;for %v in (de.solvex.aoe4cheats AoE4-Cheats AoE4-Cheat-Tasten) do &quot;[System64Folder]reg.exe&quot; delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v %v /f&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="ConfigureAutostart" After="InstallFinalize" Condition="AUTOSTART = &quot;1&quot; AND NOT REMOVE" />
+      <Custom Action="RemoveAutostart" Before="RemoveFiles" Condition="REMOVE ~= &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="AoE4-Cheats">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Application" Title="AoE4-Cheats">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)AoE4-Cheats.exe" KeyPath="yes">
+          <!-- Das Startmenü öffnet ausdrücklich das Hauptfenster; der normale Start bleibt im Infobereich. -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="AoE4-Cheats" Arguments="--show"
+                    Description="Cheats für Age of Empires IV per Tastenkürzel" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <File Directory="INSTALLFOLDER" Name="README.md" Source="$(var.AreaDir)\docs\BEDIENUNG.md" />
+      <File Directory="INSTALLFOLDER" Source="$(var.AreaDir)\THIRD_PARTY_NOTICES.md" />
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)\licenses\*.txt" />
+    </Feature>
+  </Package>
+</Wix>

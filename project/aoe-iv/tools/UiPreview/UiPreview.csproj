@@ -10,6 +10,6 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../AoE4-Cheat-Tasten/AoE4-Cheat-Tasten.csproj" />
+    <ProjectReference Include="../../src/AoE4-Cheat-Tasten/AoE4-Cheat-Tasten.csproj" />
   </ItemGroup>
 </Project>

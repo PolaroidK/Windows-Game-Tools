@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von Anno 117 Mod Studio für alle Benutzer unter Programme\Solvex. Persönliche Daten unter
+     %LOCALAPPDATA%\de.solvex.anno117modstudio und die Projekte in Dokumente gehören nicht zur Installation und bleiben erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="57402E9C-90E6-46E6-869F-9C94E305573E" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\assets\app-icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Übergang vom früheren selbst installierenden Setup (bis Version 1.0): Es lag im Benutzerprofil des
+         installierenden Kontos und wird still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt. -->
+    <Property Id="OLDSELFINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Anno117ModStudio" Name="DisplayName" Type="raw" />
+    </Property>
+    <SetProperty Id="OLDSELFINSTALLDIR" Value="[LocalAppDataFolder]Programs\Anno 117 Mod Studio\" After="AppSearch" Condition="OLDSELFINSTALL" Sequence="execute" />
+    <SetProperty Id="OLDSELFSHORTCUTDIR" Value="[AppDataFolder]Microsoft\Windows\Start Menu\Programs\" After="AppSearch" Condition="OLDSELFINSTALL" Sequence="execute" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Anno 117 Mod Studio">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Application" Title="Anno 117 Mod Studio">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)Anno117ModStudio.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Anno 117 Mod Studio"
+                    Description="Mods für Anno 117 erstellen und pflegen" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+        <util:RemoveFolderEx Property="OLDSELFINSTALLDIR" On="install" />
+        <RemoveFile Id="OldSelfInstallShortcut" Property="OLDSELFSHORTCUTDIR" Name="Anno 117 Mod Studio.lnk" On="install" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Anno117ModStudio" Action="removeOnInstall" />
+      </Component>
+      <File Directory="INSTALLFOLDER" Source="$(var.AreaDir)\THIRD_PARTY_NOTICES.md" />
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)\licenses\*.txt" />
+    </Feature>
+  </Package>
+</Wix>

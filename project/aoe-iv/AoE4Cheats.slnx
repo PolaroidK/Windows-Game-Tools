@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/AoE4-Cheat-Tasten/AoE4-Cheat-Tasten.csproj" />
+  <Project Path="src/AoE4-Cheat-Tasten/Core/AoE4-Cheat-Tasten.Core.csproj" />
+  <Project Path="tests/AoE4-Cheat-Tasten.Tests/AoE4-Cheat-Tasten.Tests.csproj" />
+  <Project Path="tools/UiPreview/UiPreview.csproj" />
+</Solution>

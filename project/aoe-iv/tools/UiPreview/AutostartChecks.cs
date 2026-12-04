@@ -17,13 +17,19 @@ internal static class AutostartChecks
             if (service.IsEnabled()) throw new InvalidOperationException("Ein normaler Start hat Autostart aktiviert.");
             service.SetEnabled(true);
             using (var run = root.OpenSubKey(runPath))
-                if (!service.IsEnabled() || (string?)run?.GetValue("AoE4-Cheats") != $"\"{executable}\" --minimized")
+                if (!service.IsEnabled() || (string?)run?.GetValue("de.solvex.aoe4cheats") != $"\"{executable}\" --minimized")
                     throw new InvalidOperationException("Autostart wurde nicht korrekt eingeschaltet.");
             service.SetEnabled(false);
             service.RefreshEnabledEntry();
             if (service.IsEnabled()) throw new InvalidOperationException("Ausgeschalteter Autostart wurde wieder aktiviert.");
-            using (var run = root.CreateSubKey(runPath)) run.SetValue("AoE4-Cheat-Tasten", "synthetic-legacy.exe");
+            using (var run = root.CreateSubKey(runPath)) run.SetValue("AoE4-Cheats", "synthetic-legacy.exe");
             if (!service.IsEnabled()) throw new InvalidOperationException("Alter Autostart wurde nicht erkannt.");
+            service.RefreshEnabledEntry();
+            using (var run = root.OpenSubKey(runPath))
+                if (run?.GetValue("AoE4-Cheats") is not null || (string?)run?.GetValue("de.solvex.aoe4cheats") != $"\"{executable}\" --minimized")
+                    throw new InvalidOperationException("Alter Autostart wurde nicht auf die neue Kennung übernommen.");
+            using (var run = root.CreateSubKey(runPath)) run.SetValue("AoE4-Cheat-Tasten", "synthetic-legacy.exe");
+            if (!service.IsEnabled()) throw new InvalidOperationException("Ältester Autostart wurde nicht erkannt.");
             service.SetEnabled(false);
             if (service.IsEnabled()) throw new InvalidOperationException("Alter Autostart wurde nicht abgeschaltet.");
             service.ConfigureFromArguments(["--configure-autostart"]);

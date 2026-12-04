@@ -1,0 +1,33 @@
+name: Sims4-Translate prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/sims4-translate/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/sims4-translate-check.yml']
+  pull_request:
+    paths: ['project/sims4-translate/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/sims4-translate-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sims4-translate-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: project/sims4-translate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: project/sims4-translate/global.json
+      - name: Werkzeuge, Fach- und Oberflächenprüfungen, MSI und gepackte Anwendung prüfen
+        run: pwsh -NoProfile -File tools/Test-Application.ps1
+      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        working-directory: .
+        run: pwsh -NoProfile -File project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich sims4-translate

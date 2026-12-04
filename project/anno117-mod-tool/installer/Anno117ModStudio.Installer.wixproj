@@ -1,0 +1,25 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!-- Baut die vollständige, unsignierte MSI: veröffentlicht die Anwendung self-contained und verpackt sie
+       (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). -->
+  <PropertyGroup>
+    <OutputName>Anno117ModStudio-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Die Installation gilt immer für alle Benutzer (ALLUSERS=1): Die Startmenüverknüpfung liegt im gemeinsamen
+         Startmenü, HKCU wird nur zum Entfernen des früheren Setups angesprochen. ICE43/ICE57 setzen ein Benutzerprofil voraus. -->
+    <SuppressIces>ICE43;ICE57</SuppressIces>
+    <AppPublishDir>$(BaseIntermediateOutputPath)publish\</AppPublishDir>
+    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);PublishDir=$(AppPublishDir);AreaDir=$(MSBuildThisFileDirectory)..</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+  <!-- Die Anwendung behält ihre eigene Version aus Directory.Build.props; die Paketversion kommt aus $(Version). -->
+  <Target Name="PublishApplication" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <DotnetHost>$(DOTNET_HOST_PATH)</DotnetHost>
+      <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
+    </PropertyGroup>
+    <RemoveDir Directories="$(AppPublishDir)" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\Anno117ModStudio\Anno117ModStudio.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o &quot;$(AppPublishDir).&quot; --nologo" />
+  </Target>
+</Project>

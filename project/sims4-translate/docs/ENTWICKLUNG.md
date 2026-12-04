@@ -2,42 +2,58 @@
 
 Die Anwendung und ihre Werkzeuge sind vollständig in C# geschrieben. Das Windows-Frontend verwendet WPF und .NET 10. Persönliche Daten und Testprofile liegen außerhalb der Quellen. Es werden keine Python-, Qt- oder npm-Laufzeiten benötigt.
 
+## Voraussetzungen
+
+Windows x64, .NET SDK 10.0.403 (Patchauswahl über `global.json`) und PowerShell 7. SDK: [Microsoft .NET](https://dotnet.microsoft.com/download/dotnet/10.0). `NuGet.Config` verwendet ausschließlich den öffentlichen NuGet-Feed; darüber kommt auch das WiX-Toolset (`WixToolset.Sdk` 6.0.2) für das MSI. Ein separat installierter Installer-Compiler wird nicht benötigt. Die gepackte Laufzeit ist auf 10.0.14 festgelegt; die installierte Anwendung enthält ihre .NET-Laufzeit selbst.
+
+## Einrichtung
+
+Vom Repository-Stamm aus arbeiten. Es werden keine persönlichen Profile, API-Schlüssel, GitHub-Secrets oder bereits vorhandenen Build-Ausgaben benötigt:
+
+```powershell
+cd Windows-Game-Tools
+pwsh -File project/sims4-translate/tools/Test-Application.ps1
+```
+
+`--data-dir <Ordner>` startet die Oberfläche mit einem getrennten Profil. Ein normaler Start ohne diese Angabe verwendet das persönliche Profil und übernimmt dabei ein vorhandenes Profil der Version 1.0.
+
 ## Aufbau
 
 | Bereich | Inhalt |
 | --- | --- |
 | `project/sims4-translate/src/Sims4Translate.Core` | DBPF/STBL, DCT/CSV, Sprachregeln, Wörterbuch, Arbeitsstände, Mods, Online-Dienste |
 | `project/sims4-translate/src/Sims4Translate` | WPF-Oberfläche, Dialoge, gemeinsames Designsystem |
-| `project/sims4-translate/data` | Wortwörterbuch, getrennter geprüfter Modtext-Speicher, Inhaltsregeln und Sprachregeln |
-| `project/sims4-translate/assets` | Logo-Original, PNG, mehrstufiges ICO, Erzeugungshinweise |
+| `project/sims4-translate/data` | Wortwörterbuch, getrennter geprüfter Modtext-Speicher, Inhaltsregeln und Sprachregeln; Zusammensetzung in [BESTAND.md](BESTAND.md) |
+| `project/sims4-translate/assets` | Logo-Original, PNG und mehrstufiges ICO |
+| `project/sims4-translate/installer` | WiX-Projekt des MSI (`Package.wxs`, `Sims4Translate.Installer.wixproj`) |
 | `project/sims4-translate/tests` | Kernprüfungen, Sprach-Vergleichsfälle und WPF-Funktionstests |
-| `project/sims4-translate/tools` | Build, Icon-Konvertierung, Installationsprüfung, C#-Stapelwerkzeuge |
-| `project/sims4-translate/installer` | Inno-Setup-Eingabe |
-| `build` | Temporäre Compiler-, Publish- und Prüfausgaben |
-| `build/sims4-translate/delivery/` | Lokal gebautes Setup für die Prüfung |
+| `project/sims4-translate/tools` | `Test-Application.ps1`, Icon-Konvertierung `BrandAssets`, C#-Stapelwerkzeuge |
+| `build/sims4-translate/` | Temporäre Compiler-, Publish- und Prüfausgaben |
+| `build/sims4-translate/delivery/` | Lokal gebautes MSI |
 
-## Voraussetzungen und Befehle
+Die technische Kennung ist `de.solvex.sims4translate`. Sie benennt das Profil `%LOCALAPPDATA%\de.solvex.sims4translate` und den Registrierungsschlüssel `HKLM\Software\Solvex\de.solvex.sims4translate` für die Wahl der Desktop-Verknüpfung. `UserStore.TakeOverPreviousRoot` verschiebt beim ersten normalen Start das bis Version 1.0 genutzte Profil `%LOCALAPPDATA%\Sims4Uebersetzer` vollständig an den neuen Ort, solange dort noch nichts liegt. Prüfläufe mit `--data-dir` oder `--smoke-test` übernehmen nichts.
 
-Windows x64, .NET SDK 10.0.403 (Patchauswahl über `global.json`), PowerShell 7 und Inno Setup 6.7 oder neuer innerhalb Version 6. SDK: [Microsoft .NET](https://dotnet.microsoft.com/download/dotnet/10.0), Installer-Compiler: [Inno Setup](https://jrsoftware.org/isdl.php). `NuGet.Config` verwendet ausschließlich den öffentlichen NuGet-Feed; die gepackte Laufzeit ist auf 10.0.14 festgelegt. Die fest installierte Endnutzeranwendung enthält ihre .NET-Laufzeit selbst.
+## Bauen
 
 ```powershell
-dotnet run --project project/sims4-translate/tests/Sims4Translate.Tests/Sims4Translate.Tests.csproj -c Release
-dotnet run --project project/sims4-translate/tests/Sims4Translate.UiTests/Sims4Translate.UiTests.csproj -c Release
-pwsh -File project/sims4-translate/Build.ps1
-pwsh -File project/sims4-translate/tools/test-installer.ps1
+pwsh -File project/sims4-translate/tools/Test-Application.ps1
 ```
 
-Der Build prüft Struktur und lokale Regeln, baut alle eigenen Werkzeuge, führt Kern- und WPF-Tests aus, packt die eigenständige Anwendung unter `build/sims4-translate/installer-input`, prüft diese Fassung und baut die Setup-EXE. Bestehende Logo-Dateien bleiben unverändert. Ihre bewusste Neuerzeugung ist über `dotnet run --project project/sims4-translate/tools/BrandAssets -c Release -- project/sims4-translate/assets` möglich. Der normale Build verändert die persönliche Releaseablage nicht; `-SkipDesktopExport` bleibt als kompatibler Aufruf ohne zusätzliche Wirkung erhalten.
+Das Skript baut alle eigenen Werkzeuge, führt Kern- und WPF-Tests aus (`-SkipTests` lässt sie aus), erstellt das MSI unter `build/sims4-translate/delivery/` und prüft die darin verpackte Anwendung mit `--smoke-test` auf eingebettete Ressourcen, Package-Bearbeitung, Wörterbuch und Icon. Es installiert nichts. Das MSI allein:
 
-Die Installationsprüfung verwendet dieselbe Setup-EXE aus `build/sims4-translate/delivery/`, einen eigenen Testordner und eine pro Lauf zufällige Test-App-ID. Sie prüft den separaten Windows-Eintrag, Wiederinstallation mit Dateierhalt, installierte Laufzeitlizenzen, Package-Bearbeitung, Wörterbuch, eingebettetes Icon, echten WPF-Erststart mit `--data-dir` und anschließende Deinstallation. Das normale AppId bleibt unverändert. Testinstallationen erzeugen keine Verknüpfungen und schließen keine vorhandene produktive Anwendung. Persönliche Daten werden weder gelesen noch gelöscht. Eigene Testprofile und abgeschlossene Prüfausgaben werden lokal in den Papierkorb verschoben; auf kurzlebigen GitHub-Runnern direkt entfernt.
+```powershell
+dotnet build project/sims4-translate/installer/Sims4Translate.Installer.wixproj -c Release --no-incremental -o build/sims4-translate/delivery
+```
 
-## Prüfung der Funktionen
+Das WiX-Projekt veröffentlicht die Anwendung selbst als eigenständige Ein-Datei-EXE für win-x64 und verpackt sie mit `THIRD_PARTY_NOTICES.md` und den Lizenztexten (Ordner `Lizenzen`). `--no-incremental` ist nötig, weil geänderte Anwendungsquellen keine Eingabe des WiX-Projekts sind. `-p:Version=<Version>` setzt nur die Paketversion. Das MSI (Hersteller Solvex, `UpgradeCode` 3CF0D9A5-DBA5-41DD-BCE1-CC317D6D134B) installiert für alle Benutzer nach `%ProgramFiles%\Solvex\Sims4-Translate`, legt einen Startmenüeintrag und mit `DESKTOPSHORTCUT=1` eine Desktop-Verknüpfung an. Eine Installation des früheren Setups im Profil des installierenden Kontos (`{065D6BCA-5FF6-4C20-A9F8-946BEF2FF126}_is1`) entfernt es still mit deren Deinstallationsprogramm.
 
-Die Sprach-Vergleichsfälle halten das Verhalten der übernommenen Regeln fest. Weitere Tests erzeugen eigene DBPF-/STBL-/DCT-/CSV-Dateien und prüfen unter anderem Fremdressourcenerhalt, deutsche Locale, Unicode/Flags, korrupte Längen, Sicherungen, atomare Ausgaben, doppelte Wörterbucheinträge, Lernen, Prüfstände, Konflikte beim Sortieren und Online-Antwortvalidierung.
+Bestehende Logo-Dateien bleiben unverändert. `sims4-translate-source.png` ist das Logo-Original, erzeugt mit einem Bildgenerator mit transparenter Ausgabe; `sims4-translate.png` ist die 512-Pixel-Ableitung für Überblick und Oberfläche, `sims4-translate.ico` enthält 16 bis 256 Pixel für Programm, Fenster und Installationspaket. Das gemeinsame WPF-Design in `Design/DesignSystem.xaml` übernimmt Nachtblau, Saphirblau, Grün und Elfenbein aus dem Logo. Eine bewusste Neuerzeugung der Ableitungen ist über `dotnet run --project project/sims4-translate/tools/BrandAssets -c Release -- project/sims4-translate/assets` möglich. Verwendeter Prompt des Originals:
 
-Die WPF-Tests instanziieren echte Controls und betätigen die Ereignisse der Anwendung auf einem STA-Dispatcher. Sie verwenden ein isoliertes Benutzerprofil und nachgebildetes HTTP. Echte Google-/Groq-Konten und die privaten Mods werden für diese Tests nicht benötigt. Zusätzlich lässt sich die veröffentlichte EXE mit `--smoke-test <isolierter Ordner>` auf eingebettete Ressourcen und Package-Bearbeitung prüfen. `--data-dir <Ordner>` startet die Oberfläche mit einem getrennten Profil.
+```text
+Use case: logo-brand. Asset type: Windows desktop application icon and README emblem for Sims4-Translate, a German Sims 4 package translation editor. Create a polished, distinctive compact emblem: two overlapping translation speech bubbles with a small faceted green diamond crystal above the join, conveying language exchange and Sims mod translations. Main palette: deep midnight navy, bright sapphire blue, saturated emerald green (not mint), and warm ivory. Clean dimensional vector-like illustration, crisp silhouettes, readable at 32 pixels, generous transparent padding, centered square composition. No text, no letters, no watermark, no EA or Sims wordmark. Transparent background.
+```
 
-## C#-Stapelwerkzeuge
+### C#-Stapelwerkzeuge
 
 ```powershell
 dotnet run --project project/sims4-translate/tools/Sims4Translate.Tools -- dct-export dictionary.dct dictionary.csv
@@ -50,7 +66,7 @@ dotnet run --project project/sims4-translate/tools/Sims4Translate.Tools -- migra
 
 `dct-build` und `dct-merge` unterstützen `--raw` für reine Zlib-Nutzdaten. Auch die Werkzeuge führen Wörterbücher nach dem normalisierten Ausgangsbegriff zusammen.
 
-`split-vocabulary` trennt Wörter, vollständige Modtexte und technische Reste. `migrate-vocabulary` führt die Anwendungsmigration in einem ausdrücklich gewählten Profil aus. Ganze Texte werden ausschließlich als geprüfter vollständiger Treffer angewendet. `lexical-terms.json` definiert zusätzliche geprüfte feste Begriffe des Wortwörterbuchs. Die Wörterbuchhilfe innerhalb längerer Texte setzt den Status ausdrücklich auf „Teilweise“ und bewahrt geschützte Textbestandteile. Die Funktionstests prüfen die Trennung, wiederholtes Lernen, unveränderte Platzhalter/Dateinamen, das Aussondern interner Bestände und den Entzug der Freigabe bei Bearbeitung. Die Zusammensetzung des mitgelieferten Bestands beschreibt [BESTAND.md](BESTAND.md).
+`split-vocabulary` trennt Wörter, vollständige Modtexte und technische Reste. `migrate-vocabulary` führt die Anwendungsmigration in einem ausdrücklich gewählten Profil aus. Ganze Texte werden ausschließlich als geprüfter vollständiger Treffer angewendet. `lexical-terms.json` definiert zusätzliche geprüfte feste Begriffe des Wortwörterbuchs. Die Wörterbuchhilfe innerhalb längerer Texte setzt den Status ausdrücklich auf „Teilweise“ und bewahrt geschützte Textbestandteile.
 
 Ein expliziter Ordnerauftrag mit Groq benötigt die Einrichtung im angegebenen Benutzerprofil und die Option `--apply`:
 
@@ -60,45 +76,47 @@ dotnet run --project project/sims4-translate/tools/Sims4Translate.Tools -- polis
 
 Die Optionen wirken ausschließlich auf Übersetzungs-Arbeitskopien. Jede erfolgreich bearbeitete Datei erhält vor dem Speichern eine Sicherung. Online-Schlüssel niemals als Befehlsargument übergeben.
 
-## Technische Quellen
+### Technische Quellen
 
 Die Groq-Anbindung verwendet den dokumentierten [Chat-Completions-Endpunkt](https://console.groq.com/docs/api-reference) und ein konfigurierbares [Modell](https://console.groq.com/docs/model/llama-3.1-8b-instant). Antworten werden anwendungsseitig validiert. Der schlüssellose Google-Endpunkt wurde aus dem bestehenden Funktionsumfang übernommen; seine Verfügbarkeit ist keine garantierte Produkteigenschaft.
 
-Die [interne DBPF-Kompression](https://thesims4moddersreference.org/reference/internal-compression-dbpf/) ist durch synthetische Befehlsfolgen für alle Blockarten abgesichert. Insbesondere liest Block B drei Befehlsbytes, die Literalanzahl aus dem zweiten Byte und die Rückwärtsdistanz aus dessen unteren sechs Bits und dem dritten Byte. Diese Formatkorrektur geht über die bloße Übernahme des früheren Decoders hinaus.
+Die [interne DBPF-Kompression](https://thesims4moddersreference.org/reference/internal-compression-dbpf/) ist durch synthetische Befehlsfolgen für alle Blockarten abgesichert. Insbesondere liest Block B drei Befehlsbytes, die Literalanzahl aus dem zweiten Byte und die Rückwärtsdistanz aus dessen unteren sechs Bits und dem dritten Byte.
 
-## Veröffentlichung
-
-Commit, Push, Tag und GitHub-Release erfolgen nur bei einem entsprechenden Auftrag. Frühere abgeschlossene Starter-Aufträge sind keine neue Veröffentlichungsfreigabe. Keine Einzelveröffentlichung durch Build oder Tests. Der Build erzeugt keine ZIP-, Manifest-, Prüfsummen- oder portable Auslieferung. Das einzige Nutzerartefakt ist `Sims4-Translate-Setup-1.0.exe`.
-
-
-## Frischer Arbeitsstand
-
-Vom Repository-Stamm aus arbeiten. Es werden keine persönlichen Profile, API-Schlüssel, GitHub-Secrets oder bereits vorhandenen Build-Ausgaben benötigt:
+## Prüfen
 
 ```powershell
-cd Windows-Game-Tools
-pwsh -File project/sims4-translate/Build.ps1
-pwsh -File project/sims4-translate/tools/test-installer.ps1
+dotnet run --project project/sims4-translate/tests/Sims4Translate.Tests/Sims4Translate.Tests.csproj -c Release
+dotnet run --project project/sims4-translate/tests/Sims4Translate.UiTests/Sims4Translate.UiTests.csproj -c Release
+pwsh -File project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich sims4-translate
 ```
 
-Die Tests verwenden Konsolen-Prüfprogramme; `dotnet test` ersetzt ihre dokumentierten Aufrufe nicht. Der CI-Workflow verwendet dieselben Build- und Installationsskripte, auch für Versionstags. Der Installer ist unsigniert; es gibt keinen privaten Signierschlüsselvertrag.
+Die Tests verwenden Konsolen-Prüfprogramme; `dotnet test` ersetzt ihre dokumentierten Aufrufe nicht. Die Sprach-Vergleichsfälle halten das Verhalten der übernommenen Regeln fest. Weitere Tests erzeugen eigene DBPF-/STBL-/DCT-/CSV-Dateien und prüfen unter anderem Fremdressourcenerhalt, deutsche Locale, Unicode/Flags, korrupte Längen, Sicherungen, atomare Ausgaben, doppelte Wörterbucheinträge, Lernen, Prüfstände, die Übernahme des bisherigen Profils, Konflikte beim Sortieren und Online-Antwortvalidierung.
 
-## Vorschau erneuern
+Die WPF-Tests instanziieren echte Controls und betätigen die Ereignisse der Anwendung auf einem STA-Dispatcher. Sie verwenden ein isoliertes Benutzerprofil und nachgebildetes HTTP. Echte Google-/Groq-Konten und die privaten Mods werden für diese Tests nicht benötigt.
 
-Die Aufnahme verwendet das echte WPF-Fenster, einen eigenen temporären Benutzerbereich, vier synthetische CSV-Zeilen und nachgebildetes HTTP. Das Fenster liegt außerhalb der Arbeitsfläche und erhält weder Fokus noch Taskleisteneintrag. Es wird ausschließlich sein WPF-Inhalt gerendert, niemals der Desktop. Nach der echten Aktion „Auswahl validieren“ enthält die Statuszeile keine persönlichen Dateipfade.
+Die Installer-Abnahme des Bausteins windows-release baut das MSI in einer älteren und der aktuellen Version und prüft auf einem GitHub-Runner Installation, Update mit genau einem Eintrag unter „Installierte Apps“ und Deinstallation. Lokal baut sie nur und bricht danach bewusst ab.
 
-```powershell
-dotnet run --project project/sims4-translate/tests/Sims4Translate.UiTests/Sims4Translate.UiTests.csproj -c Release -- --capture build/sims4-translate/preview-candidate.png
-```
+### Abnahme
 
-Der Zielname muss neu sein. Die PNG-Datei visuell auf lesbare, vollständige Oberfläche und ausschließlich freigegebene Daten prüfen. Erst dann das bisherige Bild `project/sims4-translate/docs/screenshots/sims4-translate-beispielprojekt.png` in den Papierkorb verschieben und die geprüfte Datei dorthin kopieren. Die README verweist genau darauf. Das temporäre Testprofil wird auch bei Fehlern bereinigt.
+- [ ] Installation des MSI bei vorhandener Installation des früheren Setups: genau ein Eintrag „Sims4-Translate“ unter „Installierte Apps“, Programm unter `%ProgramFiles%\Solvex\Sims4-Translate`, alter Ordner `%LOCALAPPDATA%\Programs\Sims4-Translate` entfernt.
+- [ ] Erster Start: Wörterbücher, `settings.ini` und unfertige Arbeit sind vorhanden; das Profil liegt unter `%LOCALAPPDATA%\de.solvex.sims4translate`, der alte Ordner ist verschwunden.
+- [ ] Fenstertitel beziehungsweise Info zeigt die neue Version; ein echtes Package lässt sich öffnen, übersetzen und speichern.
+- [ ] Ohne Netz bleibt die Offline-Bearbeitung nutzbar; Online-Dienste melden den Fehler verständlich.
+- [ ] Update auf eine spätere Version erhält Profil und Desktop-Verknüpfungswahl.
+- [ ] Deinstallation entfernt Programm und Verknüpfungen; das persönliche Profil bleibt erhalten.
 
-## Fertiges Release zusätzlich ablegen
+## Vorschau
 
-Nach einer gesondert beauftragten Veröffentlichung, an einem sauberen Quellstand mit genau einem passenden Versionstag:
+Aufnahme und Prüfung von `docs/screenshots/sims4-translate-beispielprojekt.png` beschreibt [VORSCHAU.md](VORSCHAU.md).
 
-```powershell
-pwsh -File project/sims4-translate/tools/Publish-LocalRelease.ps1
-```
+## Version und Release
 
-Voraussetzungen: GitHub CLI `gh`, eigene Anmeldung und Leserechte für das betreffende Repository. Das Skript prüft den passenden lokalen Bereichstag und den GitHub-Tag sowie unveränderte Produktquellen seit dem Tag. Es lädt die veröffentlichte Setup-EXE herunter und vergleicht ihren SHA-256-Wert mit dem von GitHub gemeldeten Asset-Digest; ein separater lokaler Neubau ist dafür nicht erforderlich. Erst danach kopiert es in den bekannten Windows-Ordner Dokumente unter `Releases/Windows/Sims4-Translate`. `-Repository <Owner/Repo>` und `-DestinationDirectory <Ordner>` erlauben eigene Ziele. Der normale lokale Release-Build benötigt diese Anmeldung nicht. Es entstehen keine ZIP-, Manifest- oder Prüfsummenbeilagen.
+Commit, Push, Tag und GitHub-Release erfolgen nur bei einem entsprechenden Auftrag. Der Build erzeugt keine ZIP-, Manifest-, Prüfsummen- oder portable Auslieferung. Das einzige Nutzerartefakt ist `Sims4-Translate-<Version>.msi`.
+
+Die Versionsstelle ist `<Version>` in `project/sims4-translate/Directory.Build.props`, der Bereichstag `sims4-translate/v<Version>`. Der Text des aktuellen Releases steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), ältere Fassungen in [CHANGELOG.md](../CHANGELOG.md). Ein Tag-Push veröffentlicht nichts. Der Release-Weg `sims4-translate-release.yml` wird manuell auf dem bestehenden Bereichstag gestartet (Eingabe `tag` mit demselben Wert). Er prüft Tag, Versionsstelle und erste Zeile der Release-Notes mit `project/tools/release_state.py`, führt parallel den Prüfweg `sims4-translate-check.yml` aus, baut das MSI mit der Installer-Abnahme und prüft Installation, Update und Deinstallation. Nur mit `publish=true` und wenn alle Jobs grün sind, legt er den GitHub-Release „Sims4-Translate <Version>“ mit `docs/RELEASE_NOTES.md` und dem MSI an; vorhandene Releases werden nicht überschrieben.
+
+Die Releases-Ablage unter `<Dokumente>/Releases` füllt ausschließlich Brieftaube aus dem veröffentlichten GitHub-Release; Werkzeuge und Workflows dieses Repositorys legen dort nichts ab, lokale Builds bleiben unter `build/`.
+
+## CI
+
+`sims4-translate-check.yml` läuft bei jedem Push und Pull Request mit Änderungen unter `project/sims4-translate/` oder an der Installer-Abnahme auf einem Windows-Runner. Er führt `tools/Test-Application.ps1` aus und danach die Installer-Abnahme mit Installation, Update und Deinstallation. Regeldatei und Dokumentationsverweise prüft die Stammprüfung in `repository-check.yml`. Der Installer ist unsigniert; es gibt keinen privaten Signierschlüsselvertrag.

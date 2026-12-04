@@ -1,13 +1,23 @@
 # Änderungen
 
-## 1.0 – Starter-Stand, aktualisiert am 13. November 2026
+## Version 1.1 – 4. Dezember 2026
+
+- Installation als Windows-Installationspaket `AoE4-Cheats-1.1.msi` (WiX) statt Inno-Setup. Hersteller ist Solvex; das Programm liegt fest unter `%ProgramFiles%\Solvex\AoE4-Cheats`. Updates ersetzen die vorhandene Installation, die Deinstallation läuft über „Installierte Apps“ und entfernt auch den Autostart des Kontos.
+- Eine Installation mit dem früheren Setup wird beim Installieren still mit dessen Deinstallationsprogramm entfernt; ein dort eingeschalteter Autostart bleibt eingeschaltet.
+- Technische Kennung `de.solvex.aoe4cheats` für Datenordner, Autostart-Wert, Einzelexemplar-Mutex und Aktivierungsereignis. Beim ersten Start wird `%LOCALAPPDATA%\AoE4-Cheats` vollständig nach `%LOCALAPPDATA%\de.solvex.aoe4cheats` verschoben und ein Autostart unter dem alten Namen umgestellt.
+- Drittanbieterhinweise und Lizenztexte der .NET-Laufzeit liegen bei und werden mitinstalliert. Die Bedienungsanleitung liegt unter `docs/BEDIENUNG.md`.
+- Prüfskripte unter `tools/` (`Test-Application.ps1`, `Save-UiPreview.ps1`); die Installationsprüfung übernimmt die Installer-Abnahme des Bausteins windows-release. Die frühere installierte Fensterknopfprüfung entfällt; die Fensterknöpfe prüft weiterhin die isolierte Oberflächenprüfung.
+- Quellen nach `src/AoE4-Cheat-Tasten/` und `tests/AoE4-Cheat-Tasten.Tests/` verschoben, Projektmappe heißt `AoE4Cheats.slnx`. Die Versionsstelle steht jetzt in `Directory.Build.props`.
+- Release-Notes liegen unter `docs/RELEASE_NOTES.md`; Entwicklungs- und Release-Anleitung in `docs/ENTWICKLUNG.md` zusammengeführt, das Aufnahmeverfahren in `docs/VORSCHAU.md`.
+
+## Version 1.0 – 13. November 2026 – Starter-Stand
 
 - Vollständigen Standard 7 in `agent-rules.json` übernommen; Herkunft und SHA-256 abgeglichen und den AGENTS.md-Verweis angepasst. Gültige Projektregeln bleiben erhalten, frühere Release-Freigaben sind als historische Einzelaufträge eingeordnet.
 - Genau einen README-Einstieg beibehalten. Die Bedienungsanleitung heißt im Quellbestand `BEDIENUNG.md` und wird für den bestehenden Paketvertrag weiterhin als `README.md` installiert.
 - Klonen, Entwicklungsstart, lokalen Release-Build und Fork-Konfiguration konkretisiert; `dist/` vollständig als erzeugte Ausgabe ignoriert und den leeren Platzhalter entfernt.
 - Auf ausdrücklichen Auftrag alle Änderungen in einem einzigen Starter-Root-Commit für Version 1.0 zusammengeführt; `main`, `v1.0` und das aus demselben Stand geprüfte Release bleiben zusammengehörig.
 
-## 1.0 – Starter-Release, aktualisiert am 11. November 2026
+## Version 1.0 – 11. November 2026 – Starter-Release
 
 - Wirkungsloses X bei Mausklick behoben: Der eigene Fensterknopf nutzt den WinForms-Schließweg statt eines Windows-Systembefehls während aktiver Maus-Capture. Hauptfenster werden im Tray verborgen; modale Dialoge werden abgebrochen.
 - Größenänderungsränder auch über untergeordneten Steuerelementen erreichbar gemacht.

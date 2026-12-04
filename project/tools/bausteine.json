@@ -1,0 +1,74 @@
+{
+  "building_blocks": [
+    {
+      "name": "artefaktbereinigung",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/cleanup-artifacts.cjs",
+          "sha256": "20660409dedf6153197def92a3d481745e153ccb9195981cace0cca24a3078cb"
+        },
+        {
+          "path": "project/tools/cleanup-artifacts.test.cjs",
+          "sha256": "421f5562394eb46b85a767f1f41ff770be589f9cc9e468838f199897587f05c0"
+        }
+      ]
+    },
+    {
+      "name": "release-abgleich",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/release_assets.py",
+          "sha256": "fceda60c829b48f39e28443957a75154081fe5f97df392dfb718defa39dea0f9"
+        },
+        {
+          "path": "project/tools/test_release_assets.py",
+          "sha256": "5004e2f98b5d285cc7f433f0efd3ac58716ee18e873764e7920c60f27b89ce21"
+        }
+      ]
+    },
+    {
+      "name": "release-stand",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/release_state.py",
+          "sha256": "217c4a01fb7398f18cad52e9d000952bd039350b04278ef31922123f6d4ea1d6"
+        },
+        {
+          "path": "project/tools/test_release_state.py",
+          "sha256": "f82f28ae73f3c0eadd6990694e0b8d76b2a8516a3796e6dae3872eaa68682618"
+        }
+      ]
+    },
+    {
+      "name": "stammpruefung",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/check_repository.py",
+          "sha256": "578dc27737ee50beb9780d0a898a606d02b9c681577ec0767c3e2b6f2f08ae7d"
+        },
+        {
+          "path": "project/tools/test_check_repository.py",
+          "sha256": "b774e74e0f3eb0e3ba7219d9d48c52e5639fbae2250eb132cd458932ef2c8ed7"
+        }
+      ]
+    },
+    {
+      "name": "windows-release",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/windows-release/Test-WindowsInstaller.ps1",
+          "sha256": "b8045baaea4f795858b5232172d7ba794393f73bd872c7d3ad0dba526759df16"
+        },
+        {
+          "path": "project/tools/windows-release/Test-WindowsInstallerProbe.ps1",
+          "sha256": "89b664ab902655d23d768930fee42c9143d5bc1fa70cd63ea0b405e71816c3f7"
+        }
+      ]
+    }
+  ]
+}

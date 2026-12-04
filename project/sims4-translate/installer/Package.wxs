@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von Sims4-Translate für alle Benutzer unter Programme\Solvex. Das persönliche Profil unter
+     %LOCALAPPDATA%\de.solvex.sims4translate gehört nicht zur Installation und bleibt bei Update und Deinstallation erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="3CF0D9A5-DBA5-41DD-BCE1-CC317D6D134B" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\assets\sims4-translate.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/PolaroidK/Windows-Game-Tools" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren Setup (bis Version 1.0): Es lag im Benutzerprofil des installierenden Kontos und wird mit
+         seinem eigenen Deinstallationsprogramm still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt.
+         Dessen erste Phase kehrt vor dem eigentlichen Entfernen zurück; gewartet wird, bis sein Eintrag verschwunden ist
+         (höchstens eine Minute). Es entfernt nur seine Programmdateien; das persönliche Profil bleibt erhalten. -->
+    <Property Id="OLDSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{065D6BCA-5FF6-4C20-A9F8-946BEF2FF126}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{065D6BCA-5FF6-4C20-A9F8-946BEF2FF126}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART &amp; for /l %i in (1,1,60) do @((&quot;[System64Folder]reg.exe&quot; query &quot;[OLDSETUPKEY]&quot; &gt;nul 2&gt;&amp;1 || exit /b 0) &amp; &quot;[System64Folder]PING.EXE&quot; -n 2 127.0.0.1 &gt;nul)&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <!-- DESKTOPSHORTCUT=1 legt wie die frühere Setup-Option eine Desktop-Verknüpfung an; die Wahl bleibt bei Updates erhalten. -->
+    <Property Id="DESKTOPSHORTCUT" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Solvex\de.solvex.sims4translate" Name="DesktopShortcut" Type="raw" />
+    </Property>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Sims4-Translate">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Application" Title="Sims4-Translate">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)Sims4-Translate.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Sims4-Translate"
+                    Description="Deutsche Texte von Sims-4-Mods übersetzen und prüfen" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <Component Id="DesktopShortcut" Directory="INSTALLFOLDER" Condition="DESKTOPSHORTCUT = &quot;1&quot;">
+        <RegistryValue Root="HKLM" Key="Software\Solvex\de.solvex.sims4translate" Name="DesktopShortcut" Type="string" Value="1" KeyPath="yes" />
+        <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="Sims4-Translate" Target="[INSTALLFOLDER]Sims4-Translate.exe"
+                  Description="Deutsche Texte von Sims-4-Mods übersetzen und prüfen" WorkingDirectory="INSTALLFOLDER" />
+      </Component>
+      <File Directory="INSTALLFOLDER" Source="$(var.AreaDir)\THIRD_PARTY_NOTICES.md" />
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)\licenses\*.txt" />
+    </Feature>
+  </Package>
+</Wix>

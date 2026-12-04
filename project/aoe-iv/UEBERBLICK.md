@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="AoE4-Cheat-Tasten/Assets/App.png" alt="AoE4-Cheats – IV-Tastenicon" width="180">
+  <img src="src/AoE4-Cheat-Tasten/Assets/App.png" alt="AoE4-Cheats – IV-Tastenicon" width="180">
 </p>
 
 # AoE4-Cheats
-![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WinForms](https://img.shields.io/badge/UI-WinForms-512BD4?logo=windows&logoColor=white) 
+[![AoE4-Cheats prüfen](https://github.com/PolaroidK/Windows-Game-Tools/actions/workflows/aoe-iv-check.yml/badge.svg)](https://github.com/PolaroidK/Windows-Game-Tools/actions/workflows/aoe-iv-check.yml) ![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WinForms](https://img.shields.io/badge/UI-WinForms-512BD4?logo=windows&logoColor=white) 
 
 
 AoE4-Cheats ist eine deutsche Windows-App für Spieler von **Age of Empires IV**,
@@ -12,14 +12,14 @@ tippt den gewählten Cheat Zeichen für Zeichen und sendet ihn mit Enter ab.
 Eine einblendbare Übersicht zeigt die Belegung direkt über dem Spielfenster.
 
 
-Dieser Bereich gehört zum Monorepository [Windows-Game-Tools](../../README.md). Der Produktstand ist Version **1.0**.
+Dieser Bereich gehört zum Monorepository [Windows-Game-Tools](../../README.md). Der Produktstand ist Version **1.1**.
 ## Vorschau
 
 Das Hauptfenster zeigt die 17 vorbelegten Cheats und ihre Tastenkürzel.
 
 ![AoE4-Cheats-Hauptfenster mit der unveränderten Beispielbelegung](docs/screenshots/aoe4-cheats-hauptfenster.png)
 
-Die Vorschau zeigt Version 1.0 mit synthetischer Standardbelegung.
+Die Vorschau zeigt die synthetische Standardbelegung; das Aufnahmeverfahren steht in [VORSCHAU.md](docs/VORSCHAU.md).
 
 <details>
 <summary>Einstellungen mit eigener Titelleiste ansehen</summary>
@@ -37,7 +37,7 @@ Die Standardbelegung direkt aus dem Overlay-Renderer mit synthetischen Daten:
 
 </details>
 
-## Was die App bietet
+## Funktionen
 
 - 17 vorbelegte Cheats, darunter Rohstoffe, sofortiges Bauen und das Aufdecken der Karte.
 - Eigene Tastenkombinationen mit Konfliktprüfung; Strg oder Alt als gemeinsamer Modifier.
@@ -46,16 +46,17 @@ Die Standardbelegung direkt aus dem Overlay-Renderer mit synthetischen Daten:
 - Dunkelblaue Fenster mit goldenen Fensterknöpfen; das Hauptfenster lässt sich verschieben, vergrößern, maximieren und wiederherstellen.
 - Persönliche Belegungen und Einstellungen im Benutzerprofil; die Zwischenablage bleibt unangetastet.
 
-## Herunterladen und installieren
+## Voraussetzungen und Installation
 
 Voraussetzungen sind **Windows x64** und Age of Empires IV. Im Spiel muss eine
 Partie mit aktivierten Cheats laufen. Die .NET-Laufzeit ist im Programm enthalten;
-für die Nutzung ist kein SDK erforderlich. Das Setup benötigt Administratorrechte.
+für die Nutzung ist kein SDK erforderlich. Die Installation benötigt Administratorrechte.
 
-Das [Setup 1.0](https://github.com/PolaroidK/Windows-Game-Tools/releases/tag/aoe-iv/v1.0) aus dem GitHub-Release herunterladen. Der Zugriff auf das private Repository erfordert eine berechtigte Anmeldung:
+Das Windows-Installationspaket `AoE4-Cheats-<Version>.msi` aus dem [GitHub-Release](https://github.com/PolaroidK/Windows-Game-Tools/releases?q=aoe-iv) herunterladen. Der Zugriff auf das private Repository erfordert eine berechtigte Anmeldung:
 
-1. Das Setup ausführen und die Windows-Abfrage bestätigen. Es installiert nach `%ProgramFiles%\AoE4-Cheats` und legt einen Startmenü-Eintrag an.
-2. Die App startet im Infobereich. Das Hauptfenster kann über das Tray-Icon oder Startmenü geöffnet werden. Der Windows-Autostart ist zunächst aus und kann im Setup oder später in den Einstellungen aktiviert werden.
+1. Das MSI ausführen und die Windows-Abfrage bestätigen. Es installiert nach `%ProgramFiles%\Solvex\AoE4-Cheats` und legt einen Startmenü-Eintrag an. Spätere Versionen ersetzen die vorhandene Installation; deinstalliert wird über **Einstellungen › Apps**.
+2. Eine Installation mit dem früheren Setup (bis Version 1.0) wird dabei still entfernt. Persönliche Belegungen und Einstellungen bleiben erhalten und werden beim ersten Start übernommen, ebenso ein eingeschalteter Autostart.
+3. Die App startet im Infobereich. Das Hauptfenster kann über das Tray-Icon oder Startmenü geöffnet werden. Der Windows-Autostart ist zunächst aus und kann in den Einstellungen aktiviert werden.
 
 ## Erste Schritte
 
@@ -78,49 +79,49 @@ die vorherige Größe wieder her. In Dialogen schließt **×** den Dialog ohne S
 
 Vor dem ersten Start sind keine Konfigurationsdateien anzulegen. In den
 Einstellungen lassen sich Eingabepausen, Autostart und Overlay ändern.
-Eigene Daten liegen unter `%LOCALAPPDATA%\AoE4-Cheats`, getrennt von den Programmdateien.
+Eigene Daten liegen unter `%LOCALAPPDATA%\de.solvex.aoe4cheats`, getrennt von den Programmdateien.
 
 Wenn das Overlay verdeckt wird, im Spiel **Randloses Fenster** verwenden.
 Bei ausgelassenen Zeichen die Eingabepausen erhöhen. Läuft das Spiel mit
 Administratorrechten, kann auch die App entsprechend erhöhte Rechte benötigen;
 die Statusleiste weist auf diesen Konflikt hin.
 
-- [Bedienungsanleitung mit vollständiger Cheat-Belegung, Datensicherung und Fehlerhilfe](AoE4-Cheat-Tasten/BEDIENUNG.md)
+- [Bedienungsanleitung mit vollständiger Cheat-Belegung, Datensicherung und Fehlerhilfe](docs/BEDIENUNG.md)
 - Fehler und Änderungsvorschläge mit App-Version, Spielplattform und reproduzierbaren Schritten an die Projektverantwortlichen richten.
 
 ## Entwicklung
 
-Für einen vollständigen Build werden Windows, das **.NET-10-SDK** und
-**Inno Setup ab 6.3** sowie Git benötigt. NuGet muss für Restore erreichbar sein.
-Mit den deklarierten Werkzeugen:
+Für einen vollständigen Build werden Windows, das **.NET-10-SDK**, PowerShell 7
+sowie Git benötigt. NuGet muss für Restore erreichbar sein; das WiX-Toolset kommt
+als NuGet-SDK. Mit den deklarierten Werkzeugen:
 
 ```powershell
 cd Windows-Game-Tools
-.\project\aoe-iv\Build.ps1
+pwsh -File project/aoe-iv/tools/Test-Application.ps1
 ```
 
 Das Skript baut die Anwendung, führt die Core-Tests und die isolierten Fenster-,
-Tray- und Layoutprüfungen aus und erstellt das Setup.
+Tray- und Layoutprüfungen aus und erstellt das MSI.
 Quellen und Build-Eingaben liegen unter `project/aoe-iv/`, Zwischenergebnisse unter
-`build/aoe-iv/` und das fertige Setup unter `build/aoe-iv/delivery/`. Für einen Entwicklungsstart nach dem Build:
+`build/aoe-iv/` und das fertige MSI unter `build/aoe-iv/delivery/`. Für einen Entwicklungsstart nach dem Build:
 
 ```powershell
 .\build\aoe-iv\bin\AoE4-Cheat-Tasten\Release\net10.0-windows\win-x64\AoE4-Cheats.exe --show
 ```
 
 Der lokale Release-Build braucht keine privaten Signierschlüssel oder GitHub-Secrets.
-EXE und Setup sind gegenwärtig nicht Authenticode-signiert; es wird nichts installiert
-oder veröffentlicht. Hinweise zu eigenen Forks stehen im Release-Verfahren.
+EXE und MSI sind gegenwärtig nicht Authenticode-signiert; es wird nichts installiert
+oder veröffentlicht.
 
-Details: [Entwicklungs- und Buildanleitung](docs/entwicklung.md),
-[Architektur und Eingabevertrag](docs/architektur.md),
-[Release-Verfahren](docs/release.md) und [Änderungen](CHANGELOG.md).
+Details: [Entwicklung, Build und Release](docs/ENTWICKLUNG.md),
+[Architektur und Eingabevertrag](docs/ARCHITEKTUR.md),
+[Release-Notes](docs/RELEASE_NOTES.md) und [Änderungen](CHANGELOG.md).
 Für Codebeiträge die Projektregeln in [AGENTS.md](../../AGENTS.md) beachten und relevante
 Tests ausführen. Rückfragen und Vorschläge an die Projektverantwortlichen richten.
 
 ## Hilfe und Mitwirken
 
-Die [Bedienungsanleitung](AoE4-Cheat-Tasten/BEDIENUNG.md) beschreibt Belegung, Datensicherung und Fehlerhilfe. Für Beiträge die [Projektregeln](../../agent-rules.json) beachten und relevante Prüfungen ausführen. Ein Issue-Tracker für das neue Monorepository ist noch nicht eingerichtet.
+Die [Bedienungsanleitung](docs/BEDIENUNG.md) beschreibt Belegung, Datensicherung und Fehlerhilfe. Für Beiträge die [Projektregeln](../../agent-rules.json) beachten und relevante Prüfungen ausführen. Ein Issue-Tracker für das neue Monorepository ist noch nicht eingerichtet.
 
 ## Lizenz und Verantwortliche
 

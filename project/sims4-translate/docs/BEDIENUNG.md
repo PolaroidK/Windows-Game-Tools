@@ -41,7 +41,7 @@ Der persönliche Speicher heißt `mod_texts.json` im Benutzerprofil. Änderungen
 
 **Speichern** schreibt die aktuell geöffnete Datei. Existiert das Ziel, wird vorher eine `.bak`-Sicherung angelegt. **Speichern als** erhält die Quelldatei. **STBL-Übersetzung exportieren** schreibt nur die bevorzugten deutschen Textressourcen. Die Ausgabe wird zunächst vollständig aufgebaut und geprüft und dann atomar ersetzt. Ungültige String-Zuordnungen führen zum Abbruch des Speicherns.
 
-Beim Speichern werden Prüfstatus und letzte Arbeit im Benutzerprofil festgehalten. **Datei → Unfertige Arbeit fortsetzen** zeigt bis zu 20 zuletzt verwendete vorhandene Dateien mit offenen oder zu prüfenden Texten. Der Speicherort bleibt `%LOCALAPPDATA%\Sims4Uebersetzer`, damit vorhandene Wörterbücher, `settings.ini`, `package_state.json` und `recent_work.json` weiter nutzbar sind. Beschädigte Prüfstandsdateien werden gemeldet und nicht still überschrieben.
+Beim Speichern werden Prüfstatus und letzte Arbeit im Benutzerprofil festgehalten. **Datei → Unfertige Arbeit fortsetzen** zeigt bis zu 20 zuletzt verwendete vorhandene Dateien mit offenen oder zu prüfenden Texten. Der Speicherort ist `%LOCALAPPDATA%\de.solvex.sims4translate`. Das bis Version 1.0 genutzte Profil `%LOCALAPPDATA%\Sims4Uebersetzer` wird beim ersten Start vollständig dorthin verschoben, damit vorhandene Wörterbücher, `settings.ini`, `package_state.json` und `recent_work.json` weiter nutzbar sind. Beschädigte Prüfstandsdateien werden gemeldet und nicht still überschrieben.
 
 ## Optionale Online-Funktionen
 

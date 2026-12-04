@@ -29,6 +29,9 @@ public partial class App : Application
 
         try
         {
+            // Beim ersten Start mit dem Standardprofil wird das bisherige Profil übernommen; Prüfläufe berühren es nicht.
+            if (p < 0)
+                UserStore.TakeOverPreviousRoot(UserStore.PreviousRoot, root);
             var window = new MainWindow(new UserStore(root), new DesktopInteraction(p >= 0 ? root : null));
             MainWindow = window;
             window.Show();

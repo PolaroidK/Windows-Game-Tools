@@ -1,0 +1,35 @@
+name: Anno 117 Mod Studio prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/anno117-mod-tool/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/anno117-mod-tool-check.yml']
+  pull_request:
+    paths: ['project/anno117-mod-tool/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/anno117-mod-tool-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anno117-mod-tool-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: project/anno117-mod-tool
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: project/anno117-mod-tool/global.json
+      - name: Fachprüfungen
+        run: dotnet run --project tests/Anno117ModStudio.Checks/Anno117ModStudio.Checks.csproj -c Release
+      - name: Oberfläche prüfen
+        run: dotnet run --project tests/Anno117ModStudio.UiChecks/Anno117ModStudio.UiChecks.csproj -c Release
+      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        working-directory: .
+        run: pwsh -NoProfile -File project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich anno117-mod-tool

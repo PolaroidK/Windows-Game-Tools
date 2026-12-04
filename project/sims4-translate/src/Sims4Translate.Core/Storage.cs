@@ -85,7 +85,21 @@ public sealed class UserStore
         Root = Path.GetFullPath(root);
     }
 
-    public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Sims4Uebersetzer");
+    // Kennung der Solvex-Identität; bis Version 1.0 hieß das Profil Sims4Uebersetzer.
+    public const string Identifier = "de.solvex.sims4translate";
+    public static string DefaultRoot => Path.Combine(LocalAppData, Identifier);
+    public static string PreviousRoot => Path.Combine(LocalAppData, "Sims4Uebersetzer");
+    static string LocalAppData => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+    /// <summary>Verschiebt das bisherige Profil beim ersten Start an den neuen Ort, solange dort noch nichts liegt.</summary>
+    public static bool TakeOverPreviousRoot(string previous, string current)
+    {
+        if (Directory.Exists(current) || !Directory.Exists(previous))
+            return false;
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(current))!);
+        Directory.Move(previous, current);
+        return true;
+    }
 
     public List<DictionaryEntry> LoadMaster()
     {

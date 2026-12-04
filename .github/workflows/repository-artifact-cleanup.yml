@@ -1,10 +1,11 @@
 name: Actions-Artefakte bereinigen
 on:
   workflow_run:
-    workflows: ['*', '!Actions-Artefakte bereinigen']
+    workflows:
+      - Anno 117 Mod Studio Release
+      - AoE4-Cheats Release
+      - Sims4-Translate Release
     types: [completed]
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read

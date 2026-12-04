@@ -4,8 +4,8 @@
 TestResults/
 /build/
 /dist/
-/project/AoE4-Cheat-Tasten/hotkeys.json
-/project/AoE4-Cheat-Tasten/settings.json
+/src/AoE4-Cheat-Tasten/hotkeys.json
+/src/AoE4-Cheat-Tasten/settings.json
 *.log
 *.bak
 .build-tools/

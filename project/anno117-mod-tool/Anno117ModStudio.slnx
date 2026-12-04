@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Anno117ModStudio.Core/Anno117ModStudio.Core.csproj" />
+    <Project Path="src/Anno117ModStudio/Anno117ModStudio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Anno117ModStudio.Checks/Anno117ModStudio.Checks.csproj" />
+    <Project Path="tests/Anno117ModStudio.UiChecks/Anno117ModStudio.UiChecks.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IconBuilder/IconBuilder.csproj" />
+  </Folder>
+</Solution>

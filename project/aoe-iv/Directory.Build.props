@@ -5,5 +5,11 @@
     <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\aoe-iv\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
     <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
     <DefaultItemExcludes>$(DefaultItemExcludes);**/bin/**;**/obj/**</DefaultItemExcludes>
+    <!-- Versionsstelle und Produktdaten (Installer und GitHub-Release). -->
+    <Version>1.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Solvex</Company>
+    <Product>AoE4-Cheats</Product>
+    <ReleaseAsset>AoE4-Cheats-$(Version).msi</ReleaseAsset>
   </PropertyGroup>
 </Project>

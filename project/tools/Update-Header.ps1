@@ -7,7 +7,7 @@ function Get-ImageData([string]$relativePath) {
     return 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($path))
 }
 $anno = Get-ImageData 'project/anno117-mod-tool/assets/app-icon.png'
-$aoe = Get-ImageData 'project/aoe-iv/AoE4-Cheat-Tasten/Assets/App.png'
+$aoe = Get-ImageData 'project/aoe-iv/src/AoE4-Cheat-Tasten/Assets/App.png'
 $sims = Get-ImageData 'project/sims4-translate/assets/sims4-translate.png'
 $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
@@ -41,7 +41,6 @@ $svg = @"
 "@
 $renderer = Get-Command magick -ErrorAction SilentlyContinue
 if (-not $renderer) { throw 'Für die Header-Erzeugung wird ImageMagick benötigt.' }
-. (Join-Path $root 'project/anno117-mod-tool/tools/WorkingFiles.ps1')
 $buildRoot = Join-Path $root 'build/header'
 New-Item -ItemType Directory -Path $buildRoot -Force | Out-Null
 $temp = Join-Path $buildRoot ('header-' + [Guid]::NewGuid().ToString('N') + '.svg')
@@ -51,6 +50,7 @@ try {
     & $renderer.Source -background none -density 96 $temp -depth 8 -strip $output
     if ($LASTEXITCODE -ne 0) { throw 'Header konnte nicht gerendert werden.' }
 } finally {
-    if (Test-Path -LiteralPath $temp) { Move-WorkingItemToRecycleBin -LiteralPath $temp -Root $buildRoot }
+    # Die temporäre SVG ist eine reine Werkzeugausgabe unter build/ und wird direkt gelöscht.
+    if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
 }
 Write-Output 'Header aus den drei Produktlogos erstellt.'

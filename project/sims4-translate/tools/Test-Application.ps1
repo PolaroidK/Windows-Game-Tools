@@ -21,19 +21,20 @@ function Invoke-Checked([string]$Message, [scriptblock]$Command) {
     if ($LASTEXITCODE -ne 0) { throw $Message }
 }
 
-Push-Location $root
+# Im Bereichsordner arbeiten, damit dessen global.json das SDK festlegt.
+Push-Location (Join-Path $root 'project/sims4-translate')
 try {
-    Invoke-Checked 'Logo-/Icon-Werkzeug ist nicht baubar.' { dotnet build project/sims4-translate/tools/BrandAssets/BrandAssets.csproj -c Release --nologo }
-    Invoke-Checked 'C#-Werkzeuge sind nicht baubar.' { dotnet build project/sims4-translate/tools/Sims4Translate.Tools/Sims4Translate.Tools.csproj -c Release --nologo }
+    Invoke-Checked 'Logo-/Icon-Werkzeug ist nicht baubar.' { dotnet build tools/BrandAssets/BrandAssets.csproj -c Release --nologo }
+    Invoke-Checked 'C#-Werkzeuge sind nicht baubar.' { dotnet build tools/Sims4Translate.Tools/Sims4Translate.Tools.csproj -c Release --nologo }
     if (-not $SkipTests) {
-        foreach ($testProject in @('project/sims4-translate/tests/Sims4Translate.Tests/Sims4Translate.Tests.csproj', 'project/sims4-translate/tests/Sims4Translate.UiTests/Sims4Translate.UiTests.csproj')) {
+        foreach ($testProject in @('tests/Sims4Translate.Tests/Sims4Translate.Tests.csproj', 'tests/Sims4Translate.UiTests/Sims4Translate.UiTests.csproj')) {
             Invoke-Checked 'Funktionstests fehlgeschlagen.' { dotnet run --project $testProject -c Release }
         }
     }
 
     $delivery = Join-Path $root 'build/sims4-translate/delivery'
     if (Test-Path -LiteralPath $delivery) { Remove-Item -LiteralPath $delivery -Recurse -Force }
-    Invoke-Checked 'MSI-Erstellung fehlgeschlagen.' { dotnet build project/sims4-translate/installer/Sims4Translate.Installer.wixproj -c Release --no-incremental --nologo -o $delivery }
+    Invoke-Checked 'MSI-Erstellung fehlgeschlagen.' { dotnet build installer/Sims4Translate.Installer.wixproj -c Release --no-incremental --nologo -o $delivery }
     $msi = @(Get-ChildItem -LiteralPath $delivery -Filter '*.msi' -File)
     if ($msi.Count -ne 1 -or $msi[0].Name -ne "Sims4-Translate-$version.msi") { throw "Erwartet genau Sims4-Translate-$version.msi." }
 

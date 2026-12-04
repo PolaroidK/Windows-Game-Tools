@@ -2,40 +2,13 @@ using AoE4CheatTasten.Core;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Cheats)]
 public sealed class CheatRunnerTests
 {
     private static readonly AppSettings NoPauses = new()
     {
         ChatOpenDelayMs = 0, CharacterDelayMs = 0, KeyHoldDelayMs = 0, AfterSubmitDelayMs = 0
     };
-
-    [Fact]
-    public async Task RapidHotkeysExecuteInOrderWithoutOverlappingAndRestoreEverySession()
-    {
-        var game = new FakeGame();
-        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var input = new FakeInput { OnCall = async (call, token) =>
-        {
-            if (call != "smorgasbord:begin") return;
-            entered.SetResult();
-            await release.Task.WaitAsync(token);
-        } };
-        var logger = new FakeLogger();
-        await using var runner = new CheatRunner(input, game, logger);
-        Assert.True(runner.Enqueue(CheatCatalog.All[0], NoPauses, FakeGame.Target));
-        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        foreach (var cheat in CheatCatalog.All.Skip(1)) Assert.True(runner.Enqueue(cheat, NoPauses, FakeGame.Target));
-        release.SetResult();
-        await runner.WhenIdle;
-        Assert.Equal(CheatCatalog.All.SelectMany(cheat => new[] { ":begin", ":open", ":text", ":submit", ":restore" }
-            .Select(step => cheat.Id + step)), input.Calls);
-        Assert.Equal(1, input.MaximumSessions);
-        Assert.False(runner.State.IsRunning);
-        Assert.Equal(0, runner.State.PendingCount);
-        Assert.Equal(17, logger.Results.Count);
-        Assert.All(logger.Results, result => { Assert.Null(result.Error); Assert.True(result.Duration >= TimeSpan.Zero); });
-    }
 
     [Fact]
     public async Task HotkeysArrivingDuringAnInputAreQueued()

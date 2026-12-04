@@ -2,13 +2,13 @@
   "schema_version": 1,
   "standard_source": {
     "file_name": "Standards für Github.json",
-    "version": 15,
-    "sha256": "9af8de0766c31b21f68f97400713f45b77d51b58f62d3c23f7c06a0aa6e4c6dd",
-    "common_standard_sha256": "816237f2b05b7399b75da23bb4b69606b3e540b6d852d15ddf0af4e616148a0b"
+    "version": 16,
+    "sha256": "4d332a3031cf4d4e4bf16840f2b957dedc730e02745062e43eed3fe069792bec",
+    "common_standard_sha256": "5a7f78a662545f2ede3b6efae7ee270eed0b5dce21d1dd9de24f5170c1eedf65"
   },
   "common_standard": {
     "name": "Verbindlicher vollständiger Repository-, Projekt-, Qualitäts-, Pflege- und Auslieferungsstandard",
-    "version": 15,
+    "version": 16,
     "binding_framework": "Dieser Standard definiert den verbindlichen vollständigen Grundaufbau und die Arbeitsweise für alle beauftragten Repository-Arten, bestehende wie künftige Technologien und deren Kombinationen. Bei jeder Repository-Neuerstellung wird er einmalig vollständig in die lokale agent-rules.json übernommen; die einzige AGENTS.md im Stamm weist ausdrücklich deren Lesen im festgelegten Umfang und Befolgen an. Danach sind alle Regeln lokal verfügbar und werden bei jeder Planung, Prüfung, Änderung und jedem Abschluss angewandt. Die zentrale Quelldatei wird nicht bei jeder Arbeit erneut benötigt oder automatisch synchronisiert. Spätere Standardübernahmen in bestehende Repositories erfolgen auf entsprechenden Auftrag. Ausdrückliche Nutzerentscheidungen, Auftragsgrenzen, bestätigte Projekt-, Sicherheits-, Versions- und Auslieferungsverträge sowie begründete Abweichungen bleiben maßgeblich. Vereinbare projektspezifische Regeln werden in der lokalen JSON erhalten. Bei einem reinen Prüfauftrag wird die Einhaltung geprüft, ohne Dateien zu ändern. Der Standard allein beauftragt keine Commits, Pushes, Veröffentlichungen oder produktiven Bereitstellungen.",
     "prompt": {
       "task": "Erstelle, prüfe oder pflege das Repository im beauftragten Umfang nach diesem vollständigen Standard. Er dient nicht nur einer README-Überarbeitung, sondern bestimmt Repository-Aufbau, Agentenanweisungen, Dokumentation, Ressourcen, Codequalität, Konfiguration, Abhängigkeiten, Sicherheit, Daten, CI, Auslieferung und lokale sowie versionierte Ordnung. Wende die gemeinsamen Pflichten immer und die Technologie- und Fähigkeitsprofile nach tatsächlicher Relevanz an. Stimme alle Dateien, Verweise, Build-, Start-, Prüf- und Auslieferungswege aufeinander und auf den tatsächlichen Code ab. Bei einem reinen Prüfauftrag liefere Befunde und passende Korrekturen, ohne Dateien zu ändern. Neue Produktfunktionen oder Veröffentlichungen benötigen einen entsprechenden Auftrag.",
@@ -624,9 +624,9 @@
           },
           {
             "name": "kopfbild",
-            "files": "project/tools/render-header.mjs",
+            "files": "project/tools/kopfbild/ (render-header.mjs mit package.json und package-lock.json, die Playwright festlegen)",
             "leading": "Apps-Normal",
-            "purpose": "Erzeugt project/assets/header.png aus header.svg beziehungsweise header.html."
+            "purpose": "Erzeugt project/assets/header.png aus header.svg beziehungsweise header.html; jedes Repository bringt Playwright über den Baustein selbst mit. Aufruf: npm ci --prefix project/tools/kopfbild, dann node project/tools/kopfbild/render-header.mjs."
           },
           {
             "name": "android-store-inhalte",
@@ -1384,6 +1384,13 @@
         "changes": [
           "Profil inhalte: Das bestätigte Ablageschema darf einen Themenordner für bewusst abgeschlossene, weiter sichtbare Inhalte führen (etwa Archiv/); file_catalog.not_allowed und repository_and_local_hygiene betreffen dort nur Sicherungs- und Altkopien."
         ]
+      },
+      {
+        "version": 16,
+        "date": "2026-12-04",
+        "changes": [
+          "Baustein kopfbild liegt in project/tools/kopfbild/ und legt Playwright in eigenem package.json mit package-lock.json fest; ein frischer Klon erzeugt sein Kopfbild ohne Abhängigkeit aus einem Bereich."
+        ]
       }
     ],
     "version_history_policy": "Ausschließlich die aktuelle Standardfassung ist verbindlich. version_history beschreibt historische Änderungen; frühere Pfade, Dateinamen und Fassungen in dieser Historie begründen keine aktuellen Pflichten. Die Zählung begann am 14. November 2026 neu mit Version 1; höhere Nummern aus früheren Übernahmen bezeichnen ältere Fassungen."
@@ -1409,20 +1416,13 @@
           "project/tools/release_state.py mit test_release_state.py (Baustein release-stand, führend Apps-Normal): prüft im Release-Weg Tag, Versionsstelle und erste Zeile von docs/RELEASE_NOTES.md sowie, dass ein Bereich seit seinem Tag bis auf Dokumente unter docs/ unverändert ist.",
           "project/tools/release_assets.py mit test_release_assets.py (Baustein release-abgleich, führend Apps-Normal): gleicht im Job publish der Release-Workflows aller drei Bereiche nach gh release create die veröffentlichten Assets (MSI, bei anno117-mod-tool zusätzlich SHA256SUMS-<Version>.txt) mit den gebauten Dateien ab; Abweichungen, fehlende oder zusätzliche Assets lassen den Lauf fehlschlagen.",
           "project/tools/windows-release/ (Baustein windows-release, führend Apps-Normal): Test-WindowsInstaller.ps1 -Bereich <bereich> ist die Installer-Abnahme aller drei Bereiche: Sie baut das MSI aus installer/*.wixproj in einer älteren und der aktuellen Version und prüft auf einem GitHub-Runner Installation, Update und Deinstallation; lokal baut sie nur. Test-WindowsInstallerProbe.ps1 prüft den Baustein an einem synthetischen Prüfstand im Job windows_werkzeuge von repository-check.yml. Die Produktdaten stehen in Directory.Build.props der Bereichswurzel: <Version> (X.Y), <Product> (Produktname, zugleich Name unter „Installierte Apps“ und Ordnername der Releases-Ablage) und <ReleaseAsset> (Asset-Namen wie im GitHub-Release, mehrere mit ; getrennt, $(Version) wird ersetzt). Dateien und SHA-256 stehen in project/tools/bausteine.json.",
+          "project/tools/dotnet-tests/ (Baustein dotnet-tests, führend Apps-Normal): Test-Stufen.ps1 -Bereich <bereich> -Stufe <1-4> [-Alle] führt die Teststufen der drei Bereiche über ihre xUnit-Projekte tests/*/*.csproj aus; Stufe 4 führt die Abnahme-Tests und danach die Installer-Abnahme aus. Test-DotnetStufen.ps1 prüft den Baustein im Job windows_werkzeuge von repository-check.yml.",
+          "project/tools/select_tests.py mit test_select_tests.py (Baustein testauswahl, führend Apps-Normal): wählt für Stufe 3 die Funktionseinheiten aus project/<bereich>/testplan.json nach den geänderten Pfaden.",
+          ".github/workflows/repository-dotnet-check.yml: wiederverwendbarer Prüfablauf (nur workflow_call, Eingabe area) für die Stufen 1 bis 3 eines .NET-Bereichs; die Prüfwege anno117-mod-tool-check.yml, aoe-iv-check.yml und sims4-translate-check.yml rufen ihn auf. Stufe 4 läuft im Job build der Release-Wege.",
           "Releases-Ablage: <Dokumente>\\Releases\\Windows\\<Product> füllt ausschließlich Brieftaube aus den veröffentlichten GitHub-Releases. Kein Werkzeug, Build oder Workflow dieses Repositorys legt dort ab; lokale Builds bleiben unter build/.",
           "project/tools/cleanup-artifacts.cjs mit cleanup-artifacts.test.cjs und .github/workflows/repository-artifact-cleanup.yml: Artefaktbereinigung (Baustein artefaktbereinigung, führend Apps-Normal) nach jedem Lauf der drei Release-Wege.",
-          "project/tools/Update-Header.ps1: erzeugt mit ImageMagick das README-Kopfbild project/docs/header.png aus den Produktlogos project/anno117-mod-tool/assets/app-icon.png, project/aoe-iv/src/AoE4-Cheat-Tasten/Assets/App.png und project/sims4-translate/assets/sims4-translate.png; Logoänderungen in einem Bereich erfordern ein neues Kopfbild.",
+          "project/tools/render-header.mjs (Baustein kopfbild, führend Apps-Normal): erzeugt das README-Kopfbild project/assets/header.png aus project/assets/header.svg; die Quelle bindet die Produktlogos project/anno117-mod-tool/assets/app-icon.png, project/aoe-iv/src/AoE4-Cheat-Tasten/Assets/App.png und project/sims4-translate/assets/sims4-translate.png ein. Logoänderungen in einem Bereich erfordern ein neues Kopfbild. Playwright stammt aus einem versionierten package.json mit Playwright-Abhängigkeit; dieses Repository führt keins.",
           "Hersteller aller drei Programme ist Solvex (Company in Directory.Build.props, Manufacturer im MSI); installiert wird für alle Benutzer nach C:\\Program Files\\Solvex\\<Produkt>. Jedes Programm hat eine Kennung de.solvex.<name> (siehe area_rules) für Datenordner, Mutexe, Autostart-Werte und Registrierungsschlüssel; beim ersten Start übernimmt es Daten vom bisherigen Ort und räumt ihn auf."
-        ],
-        "sections": []
-      },
-      {
-        "title": "Benannte Abweichungen",
-        "content": [
-          "shared_building_blocks: Statt des Bausteins kopfbild besteht die Eigenlösung project/tools/Update-Header.ps1. Die Bausteine dotnet-tests (project/tools/dotnet-tests/Test-Stufen.ps1) und testauswahl (project/tools/select_tests.py) fehlen. Grund: Bestand vor Standardversion 9. Abbau: auf Auftrag.",
-          "ci_and_code_review.workflow_catalog.structure: Die Prüfwege .github/workflows/anno117-mod-tool-check.yml, aoe-iv-check.yml und sims4-translate-check.yml führen ihre Prüfprogramme beziehungsweise tools/Test-Application.ps1 und danach die Installer-Abnahme in je einem Windows-Job aus; einen wiederverwendbaren Prüfablauf für .NET (repository-dotnet-check.yml) gibt es nicht. Grund: Bestand vor Standardversion 9. Abbau: auf Auftrag.",
-          "project_directory_standard.file_catalog.project_level und document_names.repository_level: Das README-Kopfbild liegt als project/docs/header.png ohne Quelldatei statt als project/assets/header.png mit header.svg beziehungsweise header.html; project/docs/ENTWICKLUNG.md fehlt, obwohl gemeinsame Werkzeuge und Workflows bestehen. Grund: Bestand vor Standardversion 9. Abbau: auf Auftrag.",
-          "testing_standard.technique_contracts: Kein Bereich besitzt testplan.json, die Tests tragen keine Kategorien (Grundlagen, Grundtest, Funktion:<einheit>, Abnahme), und die Teststufen werden nicht über project/tools/Test-Stufen.ps1 aufgerufen; die tatsächlichen Prüfwege der Bereiche stehen in ihren Workflows. Grund: Bestand vor Standardversion 9. Abbau: auf Auftrag."
         ],
         "sections": []
       }
@@ -1438,7 +1438,7 @@
         {
           "title": "Bereich und Auslieferung",
           "content": [
-            "Produkt: Anno 117 Mod Studio. Kennung: de.solvex.anno117modstudio. Komponenten: Anwendung project/anno117-mod-tool/src/Anno117ModStudio/, Kernbibliothek src/Anno117ModStudio.Core/, Installer installer/ (WiX-Projekt Anno117ModStudio.Installer.wixproj mit Package.wxs), Prüfprogramme tests/Anno117ModStudio.Checks/ (Kernprüfungen) und tests/Anno117ModStudio.UiChecks/ (WPF-Prüfungen), Werkzeug tools/IconBuilder/; Projektmappe Anno117ModStudio.slnx.",
+            "Produkt: Anno 117 Mod Studio. Kennung: de.solvex.anno117modstudio. Komponenten: Anwendung project/anno117-mod-tool/src/Anno117ModStudio/, Kernbibliothek src/Anno117ModStudio.Core/, Installer installer/ (WiX-Projekt Anno117ModStudio.Installer.wixproj mit Package.wxs), Tests tests/Anno117ModStudio.Tests/ (Kern) und tests/Anno117ModStudio.UiTests/ (WPF) mit testplan.json, Werkzeuge tools/IconBuilder/ und tools/GameDataInspector/ (Diagnose echter Spieldaten); Projektmappe Anno117ModStudio.slnx.",
             "Versionsstelle: <Version> in project/anno117-mod-tool/Directory.Build.props, dort auch <Company>Solvex</Company>, <Product>Anno 117 Mod Studio</Product> und <ReleaseAsset>. Release-Titel: „Anno 117 Mod Studio <Version>“.",
             "Auslieferung: MSI Anno117ModStudio-<Version>.msi (WiX, Hersteller Solvex, UpgradeCode 57402E9C-90E6-46E6-869F-9C94E305573E fest, MajorUpgrade) und Prüfsummendatei SHA256SUMS-<Version>.txt; Installation für alle Benutzer nach C:\\Program Files\\Solvex\\Anno 117 Mod Studio mit Startmenüeintrag, Lizenztexten und Drittanbieterhinweisen; keine portable Ausgabe. Das MSI entfernt eine Installation des früheren Selbstsetups des installierenden Kontos still (Ordner %LOCALAPPDATA%\\Programs\\Anno 117 Mod Studio, Verknüpfung, Uninstall-Schlüssel HKCU Anno117ModStudio). Das MSI ist unsigniert.",
             "Releases-Ablage: <Dokumente>\\Releases\\Windows\\Anno 117 Mod Studio mit MSI und Prüfsummendatei, abgelegt ausschließlich von Brieftaube aus dem veröffentlichten GitHub-Release.",
@@ -1452,15 +1452,8 @@
             "Windows-x64-Anwendung mit C#, WPF und .NET 10. Sichtbare Produktversionen verwenden X.X; die vierstellige Windows-Dateiversion ist interne Metadaten. Neue Mod-Projekte beginnen mit 1.0; fremde Versionsangaben nicht automatisch ändern.",
             "Spielarchive ausschließlich lesend öffnen und ModOps in getrennten Mod-Projekten speichern. Installierte Mods werden nicht als Arbeitsprojekt verändert; bestehende Mods als Projektkopie bearbeiten.",
             "Neue Mod-Metadaten enthalten deutsche Namen, Beschreibungen und Kategorien; erforderliche englische Metadaten bleiben erhalten. Vom Spiel vorgegebene XML- und JSON-Schlüssel und fremde GUID-Bereiche beachten.",
-            "Automatische Prüfungen verwenden ausschließlich synthetische Spiel- und Moddaten unter ANNO117_MOD_STUDIO_TEST_ROOT. Originalspiel, installierte Mods und produktive Profile bleiben unberührt. Strukturprüfungen belegen keine Ingame-Kompatibilität.",
+            "Automatische Tests verwenden ausschließlich synthetische Spiel- und Moddaten unter build/anno117-mod-tool/tests/ beziehungsweise für die WPF-Tests unter ANNO117_MOD_STUDIO_TEST_ROOT. Originalspiel, installierte Mods und produktive Profile bleiben unberührt. Strukturprüfungen belegen keine Ingame-Kompatibilität.",
             "Persönliche Daten (Einstellungen, Spieldaten-Cache) liegen unter %LOCALAPPDATA%\\de.solvex.anno117modstudio; die GUID-Sperre heißt Local\\de.solvex.anno117modstudio.guidallocation. Beim ersten Start wird %LOCALAPPDATA%\\Anno117ModStudio (bis Version 1.0) vollständig dorthin verschoben, solange der neue Ordner fehlt. Projekte bleiben unter Dokumente\\Anno 117 Mod Studio. Update und Deinstallation erhalten persönliche Daten."
-          ],
-          "sections": []
-        },
-        {
-          "title": "Benannte Abweichungen",
-          "content": [
-            "testing_standard.technique_contracts.dotnet_powershell: Geprüft wird mit den Konsolenprogrammen tests/Anno117ModStudio.Checks/ und tests/Anno117ModStudio.UiChecks/ statt mit Testprojekten tests/<Projekt>.Tests/ und .UiTests/; dotnet test ersetzt sie nicht, beide sind neben dem Build auszuführen. Grund: Bestand vor Standardversion 9. Abbau: auf Auftrag."
           ],
           "sections": []
         }
@@ -1473,7 +1466,7 @@
         {
           "title": "Bereich und Auslieferung",
           "content": [
-            "Produkt: AoE4-Cheats. Kennung: de.solvex.aoe4cheats. Komponenten: Anwendung project/aoe-iv/src/AoE4-Cheat-Tasten/ mit Kernbibliothek src/AoE4-Cheat-Tasten/Core/, Installer installer/ (WiX-Projekt AoE4Cheats.Installer.wixproj mit Package.wxs), Tests tests/AoE4-Cheat-Tasten.Tests/, Prüf- und Vorschauwerkzeug tools/UiPreview/ mit tools/Save-UiPreview.ps1, Gesamtprüfung tools/Test-Application.ps1; Projektmappe AoE4Cheats.slnx.",
+            "Produkt: AoE4-Cheats. Kennung: de.solvex.aoe4cheats. Komponenten: Anwendung project/aoe-iv/src/AoE4-Cheat-Tasten/ mit Kernbibliothek src/AoE4-Cheat-Tasten/Core/, Installer installer/ (WiX-Projekt AoE4Cheats.Installer.wixproj mit Package.wxs), Tests tests/AoE4-Cheat-Tasten.Tests/ (Core und Abnahme) und tests/AoE4-Cheat-Tasten.UiTests/ (Oberfläche, Tray, Overlay, Autostart und Vorschauaufnahmen) mit testplan.json; Projektmappe AoE4Cheats.slnx.",
             "Versionsstelle: <Version> in project/aoe-iv/Directory.Build.props, dort auch <Company>Solvex</Company>, <Product> und <ReleaseAsset>. Programm- und Paketversion stimmen im Schema 1.X überein; die interne Einstellungs- und Hotkey-Schemaversion bleibt davon unabhängig. Release-Titel: „AoE4-Cheats <Version>“.",
             "Auslieferung: MSI AoE4-Cheats-<Version>.msi (WiX, self-contained, Hersteller Solvex, UpgradeCode B13DC130-87A0-4FF2-B4B5-C76B7BBDB3BE fest, MajorUpgrade); Installation für alle Benutzer nach C:\\Program Files\\Solvex\\AoE4-Cheats mit Startmenüeintrag (--show), docs/BEDIENUNG.md als README.md, Lizenztexten und Drittanbieterhinweisen. AUTOSTART=1 richtet den Autostart des installierenden Kontos ein; ein Run-Wert AoE4-Cheats des früheren Setups setzt ihn vor. Das MSI entfernt eine Installation des früheren Inno-Setups ({2E39461D-80B5-4C67-9A93-0CC9009E4F3B}_is1) still mit deren Deinstallationsprogramm und entfernt bei der Deinstallation den Autostart unter allen drei Namen. Das MSI ist unsigniert.",
             "Releases-Ablage: <Dokumente>\\Releases\\Windows\\AoE4-Cheats mit dem MSI, abgelegt ausschließlich von Brieftaube aus dem veröffentlichten GitHub-Release.",
@@ -1501,7 +1494,7 @@
         {
           "title": "Bereich und Auslieferung",
           "content": [
-            "Produkt: Sims4-Translate. Kennung: de.solvex.sims4translate. Komponenten: Anwendung project/sims4-translate/src/Sims4Translate/, Kernbibliothek src/Sims4Translate.Core/, Tests tests/Sims4Translate.Tests/ und tests/Sims4Translate.UiTests/, Daten data/ (unter anderem das mitgelieferte Master-Wörterbuch data/Deutsch_Master.dct), Installer installer/ (WiX-Projekt Sims4Translate.Installer.wixproj mit Package.wxs), Werkzeuge tools/Sims4Translate.Tools/ und tools/BrandAssets/, Gesamtprüfung tools/Test-Application.ps1. Original und abgeleitete Logo-Dateien liegen unter assets/.",
+            "Produkt: Sims4-Translate. Kennung: de.solvex.sims4translate. Komponenten: Anwendung project/sims4-translate/src/Sims4Translate/, Kernbibliothek src/Sims4Translate.Core/, Tests tests/Sims4Translate.Tests/ (Kern und Abnahme) und tests/Sims4Translate.UiTests/ (WPF) mit testplan.json, Daten data/ (unter anderem das mitgelieferte Master-Wörterbuch data/Deutsch_Master.dct), Installer installer/ (WiX-Projekt Sims4Translate.Installer.wixproj mit Package.wxs), Werkzeuge tools/Sims4Translate.Tools/ und tools/BrandAssets/. Original und abgeleitete Logo-Dateien liegen unter assets/.",
             "Versionsstelle: <Version> in project/sims4-translate/Directory.Build.props, dort auch <Company>Solvex</Company>, <Product> und <ReleaseAsset>. Release-Titel: „Sims4-Translate <Version>“.",
             "Auslieferung: MSI Sims4-Translate-<Version>.msi (WiX, self-contained, Hersteller Solvex, UpgradeCode 3CF0D9A5-DBA5-41DD-BCE1-CC317D6D134B fest, MajorUpgrade); keine portable Fassung, ZIP, Manifest-JSON oder Prüfsummenbeilage. Installation für alle Benutzer nach C:\\Program Files\\Solvex\\Sims4-Translate mit Startmenüeintrag, Lizenztexten und Drittanbieterhinweisen; DESKTOPSHORTCUT=1 legt eine Desktop-Verknüpfung an, die Wahl steht unter HKLM\\Software\\Solvex\\de.solvex.sims4translate. Das MSI entfernt eine Installation des früheren Inno-Setups des installierenden Kontos ({065D6BCA-5FF6-4C20-A9F8-946BEF2FF126}_is1) still mit deren Deinstallationsprogramm. Das MSI ist unsigniert.",
             "Releases-Ablage: <Dokumente>\\Releases\\Windows\\Sims4-Translate mit dem MSI, abgelegt ausschließlich von Brieftaube aus dem veröffentlichten GitHub-Release; der normale Build verändert diese Ablage nicht.",
@@ -1535,7 +1528,7 @@
         {
           "title": "Prüfung",
           "content": [
-            "tools/Test-Application.ps1 baut Werkzeuge, führt Kern- und WPF-Tests aus, erstellt das MSI und prüft die verpackte Anwendung mit --smoke-test in einem isolierten Ordner. Installiert wird nur in der Installer-Abnahme auf einem isolierten GitHub-Runner; produktive Windows-Einträge und persönliche Profile bleiben unberührt.",
+            "Die Teststufen laufen über project/tools/dotnet-tests/Test-Stufen.ps1. Stufe 4 baut im Abnahme-Test das MSI und prüft die verpackte Anwendung mit --smoke-test in einem isolierten Ordner unter build/sims4-translate/. Installiert wird nur in der Installer-Abnahme auf einem isolierten GitHub-Runner; produktive Windows-Einträge und persönliche Profile bleiben unberührt.",
             "Online-Tests verwenden keine echten Konten."
           ],
           "sections": []

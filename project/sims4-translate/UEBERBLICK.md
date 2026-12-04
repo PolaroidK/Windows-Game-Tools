@@ -52,7 +52,7 @@ Persönliche Einstellungen und Wörterbücher liegen unter `%LOCALAPPDATA%\de.so
 
 ## Entwicklung
 
-Änderungen bitte mit einem nachvollziehbaren Beispiel oder Fehlerbericht abstimmen. Zum Bauen werden Windows x64, das in `global.json` angegebene .NET SDK, und PowerShell 7 benötigt; das WiX-Toolset kommt über NuGet. Vom Repository-Stamm startet `pwsh -File project/sims4-translate/tools/Test-Application.ps1` den vollständigen lokalen Build mit MSI ohne persönliche Zugangsdaten. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) enthält Build-Befehle, Funktionstests und die Struktur der Produktbereiche und Build-Ausgaben.
+Änderungen bitte mit einem nachvollziehbaren Beispiel oder Fehlerbericht abstimmen. Zum Bauen werden Windows x64, das in `global.json` angegebene .NET SDK, und PowerShell 7 benötigt; das WiX-Toolset kommt über NuGet. Vom Repository-Stamm führt `pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich sims4-translate -Stufe 3 -Alle` die Kern- und WPF-Tests ohne persönliche Zugangsdaten aus; Stufe 4 baut zusätzlich das MSI und prüft die verpackte Anwendung. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) enthält Build-Befehle, Funktionstests und die Struktur der Produktbereiche und Build-Ausgaben.
 
 ## Hilfe und Mitwirken
 

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "einheiten": {
+    "mod-projekte": [
+      "src/Anno117ModStudio.Core/ModService.cs",
+      "src/Anno117ModStudio.Core/ModCatalog.cs",
+      "src/Anno117ModStudio.Core/Models.cs",
+      "tests/Anno117ModStudio.Tests/ModProjektTests.cs"
+    ],
+    "spieldaten": [
+      "src/Anno117ModStudio.Core/RdaArchive.cs",
+      "src/Anno117ModStudio.Core/GameAssetIndex.cs",
+      "src/Anno117ModStudio.Core/AssetLanguage.cs",
+      "src/Anno117ModStudio.Core/AssetRelevance.cs",
+      "src/Anno117ModStudio.Core/AssetEffects.cs",
+      "tests/Anno117ModStudio.Tests/SpieldatenTests.cs"
+    ],
+    "guid-vergabe": [
+      "src/Anno117ModStudio.Core/GuidAllocation.cs",
+      "src/Anno117ModStudio.Core/GuidPolicy.cs",
+      "src/Anno117ModStudio.Core/AssetCreation.cs",
+      "tests/Anno117ModStudio.Tests/GuidVergabeTests.cs"
+    ],
+    "oberflaeche": [
+      "src/Anno117ModStudio/**",
+      "tests/Anno117ModStudio.UiTests/OberflaechenTests.cs"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

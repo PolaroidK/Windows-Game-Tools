@@ -44,10 +44,10 @@ jobs:
     uses: ./.github/workflows/sims4-translate-check.yml
 
   build:
-    name: MSI bauen und Installer-Abnahme
+    name: Stufe 4 und MSI bauen
     needs: tag
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       RELEASE_TAG: ${{ inputs.tag }}
     steps:
@@ -57,9 +57,12 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: project/sims4-translate/global.json
-      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Stufe 4 – Abnahme-Tests, MSI aus dem Stand des Tags, Installation, Update und Deinstallation (Bausteine dotnet-tests und windows-release)
         shell: pwsh
-        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich sims4-translate
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich sims4-translate -Stufe 4
       - name: Geprüftes MSI zur Auslieferung zusammenstellen
         shell: pwsh
         run: |

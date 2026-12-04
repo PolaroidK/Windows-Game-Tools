@@ -3,14 +3,16 @@
 Vom Repository-Stamm auf Windows mit dem .NET-10-SDK und PowerShell 7:
 
 ```powershell
-pwsh -File project/aoe-iv/tools/Save-UiPreview.ps1
+$env:AOE4_CHEATS_VORSCHAU = "$PWD/build/aoe-iv/ui-preview"
+dotnet test project/aoe-iv/tests/AoE4-Cheat-Tasten.UiTests -c Release --filter "FullyQualifiedName~HauptfensterTests"
+Remove-Item Env:AOE4_CHEATS_VORSCHAU
 ```
 
-Der Hilfsprozess unter `project/aoe-iv/tools/UiPreview/` verwendet die echten WinForms-
+Die Oberflächentests unter `project/aoe-iv/tests/AoE4-Cheat-Tasten.UiTests/` verwenden die echten WinForms-
 Ansichten und den Overlay-Renderer mit der Standardbelegung und synthetischem
-Spielstatus. Er zeigt die Aufnahmefenster außerhalb des Desktops mit
-`WS_EX_NOACTIVATE`, ändert den Vordergrund nicht und schreibt ausschließlich
-unter `build/aoe-iv/`. Er startet weder Spielerkennung noch Tastaturhooks, liest keine
+Spielstatus. Sie zeigen die Aufnahmefenster außerhalb des Desktops mit
+`WS_EX_NOACTIVATE`, ändern den Vordergrund nicht und schreiben ausschließlich
+unter `build/aoe-iv/`. Sie starten weder Spielerkennung noch Tastaturhooks, liest keine
 persönlichen Einstellungen und verändert keinen Windows-Autostart. Der Autostart-Test
 verwendet ausschließlich einen zufällig benannten Schlüssel unter
 `HKCU\Software\AoE4-Cheats-Tests` und entfernt diesen anschließend wieder.
@@ -28,7 +30,7 @@ Aktivierungs- und Deaktivierungsnachrichten. Beide Formen von `WM_NCCALCSIZE`
 müssen die vollständige Clientfläche erhalten. Diese Nachrichtenprüfungen ersetzen
 keine manuelle Abnahme des Ziehens und des Fokuswechsels auf dem sichtbaren Desktop.
 
-Eine zusätzliche Prüfung startet einen eigenen Prüfprozess auf einem separaten
+Ein zusätzlicher Test startet die Testanwendung als eigenen Prüfprozess auf einem separaten
 Windows-Desktop, ohne ihn sichtbar zu schalten. Dort bestimmt `WindowFromPoint` den
 Fensterknopf; native `WM_LBUTTONDOWN`-/`WM_LBUTTONUP`-Nachrichten prüfen X und
 Minimieren einschließlich Maus-Capture, wiederholtem Öffnen aus dem Tray und dem
@@ -51,10 +53,10 @@ ersetzt keine Abnahme beim tatsächlichen Wechsel zwischen Monitoren mit untersc
 
 ## Bilder übernehmen
 
-Alle Aufnahmen einschließlich Tastenkürzel-Dialog werden zunächst unter
-`build/aoe-iv/ui-capture-<ID>/` erzeugt. Erst nach erfolgreicher Gesamtprüfung
-übernimmt das Skript die Bilder nach `build/aoe-iv/ui-preview/` und entfernt den
-Zwischenordner. Nach Sichtprüfung die Bilder des Überblicks ersetzen:
+Ohne `AOE4_CHEATS_VORSCHAU` entstehen alle Aufnahmen einschließlich
+Tastenkürzel-Dialog in einem Prüfordner unter `build/aoe-iv/tests/`, den der Test
+danach löscht. Mit der Variablen bleiben sie im angegebenen Ordner. Nach Sichtprüfung
+die Bilder des Überblicks ersetzen:
 
 ```powershell
 Copy-Item .\build\aoe-iv\ui-preview\aoe4-cheats-hauptfenster.png .\project\aoe-iv\docs\screenshots\aoe4-cheats-hauptfenster.png -Force
@@ -62,5 +64,5 @@ Copy-Item .\build\aoe-iv\ui-preview\einstellungen.png .\project\aoe-iv\docs\scre
 Copy-Item .\build\aoe-iv\ui-preview\aoe4-cheats-overlay.png .\project\aoe-iv\docs\screenshots\aoe4-cheats-overlay.png -Force
 ```
 
-Die Aufnahmen verwenden synthetische Daten und keine laufende Spielpartie. Der
-Aufnahmeweg ist in `tools/Test-Application.ps1` enthalten; ein Fehler bricht ihn ab.
+Die Aufnahmen verwenden synthetische Daten und keine laufende Spielpartie. Derselbe
+Test läuft in Teststufe 3 (Einheit `oberflaeche`); ein Fehler lässt ihn scheitern.

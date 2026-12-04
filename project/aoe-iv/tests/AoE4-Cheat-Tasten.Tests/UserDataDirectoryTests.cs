@@ -2,6 +2,7 @@ using AoE4CheatTasten.Core;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Grundlagen)]
 public sealed class UserDataDirectoryTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "AoE4-Cheats-DataTests", Guid.NewGuid().ToString("N"));

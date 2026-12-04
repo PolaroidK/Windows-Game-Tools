@@ -27,7 +27,7 @@ Nach dem Build die Entwicklungsfassung ausdrücklich öffnen:
 
 Dieser normale App-Start verwendet das persönliche Profil und übernimmt dabei
 einen vorhandenen Datenordner der Version 1.0. Für Prüfungen stattdessen den
-isolierten Aufnahmeweg aus [VORSCHAU.md](VORSCHAU.md) verwenden. Der Build allein
+isolierten Oberflächentests aus [VORSCHAU.md](VORSCHAU.md) verwenden. Der Build allein
 startet keine produktive App und installiert nichts.
 
 ## Aufbau
@@ -37,13 +37,12 @@ startet keine produktive App und installiert nichts.
 | `project/aoe-iv/AoE4Cheats.slnx` | Projektmappe aller .NET-Projekte des Bereichs |
 | `project/aoe-iv/src/AoE4-Cheat-Tasten/` | Anwendung mit Kernbibliothek `Core/` und Assets |
 | `project/aoe-iv/installer/` | WiX-Projekt des MSI (`Package.wxs`, `AoE4Cheats.Installer.wixproj`) |
-| `project/aoe-iv/tests/AoE4-Cheat-Tasten.Tests/` | xUnit-Tests des Core |
-| `project/aoe-iv/tools/Test-Application.ps1` | Vollständiger Build mit Tests, Oberflächenprüfung und MSI |
-| `project/aoe-iv/tools/Save-UiPreview.ps1` | Isolierte Oberflächenprüfung und Vorschauaufnahmen |
-| `project/aoe-iv/tools/UiPreview/` | Prüfprogramm für UI, Tray, Overlay und Autostart |
+| `project/aoe-iv/tests/AoE4-Cheat-Tasten.Tests/` | xUnit-Tests des Core und Abnahme-Test des MSI |
+| `project/aoe-iv/tests/AoE4-Cheat-Tasten.UiTests/` | xUnit-Tests für UI, Tray, Overlay, Autostart und Vorschauaufnahmen |
+| `project/aoe-iv/testplan.json` | Funktionseinheiten der Teststufe 3 |
 | `project/aoe-iv/docs/` | Bedienung, Architektur, Vorschau, Release-Notes |
 | `build/aoe-iv/bin/<Projekt>/`, `build/aoe-iv/obj/<Projekt>/` | .NET- und WiX-Zwischenstände |
-| `build/aoe-iv/TestResults/` | TRX-Testprotokolle |
+| `build/aoe-iv/tests/` | Prüfordner der Tests, werden direkt gelöscht |
 | `build/aoe-iv/delivery/AoE4-Cheats-<Version>.msi` | Fertiges Installationspaket |
 
 `Directory.Build.props` unter `project/aoe-iv/` gilt für alle Projekte einschließlich
@@ -63,21 +62,12 @@ Logs sind kein Bestandteil des Pakets.
 Alle folgenden Befehle gelten vom Repository-Hauptordner aus:
 
 ```powershell
-pwsh -File project/aoe-iv/tools/Test-Application.ps1
-```
-
-Das Skript prüft die Versionsstelle, baut die Lösung, führt Core-Tests und die
-isolierte Oberflächenprüfung aus und erstellt das MSI unter `build/aoe-iv/delivery/`.
-Es installiert nichts und verändert keine persönlichen Einstellungen oder
-Autostart-Einträge.
-
-Einzelschritte:
-
-```powershell
 dotnet build .\project\aoe-iv\AoE4Cheats.slnx -c Release
-dotnet test .\project\aoe-iv\tests\AoE4-Cheat-Tasten.Tests\AoE4-Cheat-Tasten.Tests.csproj -c Release --no-build
 dotnet build .\project\aoe-iv\installer\AoE4Cheats.Installer.wixproj -c Release --no-incremental -o .\build\aoe-iv\delivery
 ```
+
+Der Build installiert nichts und verändert keine persönlichen Einstellungen oder
+Autostart-Einträge.
 
 Das WiX-Projekt veröffentlicht die Anwendung selbst (eigenständige Ein-Datei-EXE
 für win-x64) und verpackt sie. `--no-incremental` ist nötig, weil geänderte
@@ -87,22 +77,35 @@ setzt nur die Paketversion; die Anwendung behält ihre Version aus
 
 ## Prüfen
 
-Die xUnit-Tests verwenden den plattformunabhängigen Core und Test-Doubles für
+```powershell
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 4
+```
+
+Geprüft wird mit den xUnit-Projekten `tests/AoE4-Cheat-Tasten.Tests` und
+`tests/AoE4-Cheat-Tasten.UiTests` über den Baustein `dotnet-tests`
+([gemeinsame Entwicklung](../../docs/ENTWICKLUNG.md)). Stufe 1 (`Grundlagen`) prüft
+die Übernahme des Datenordners, Stufe 2 (`Grundtest`) eine Cheat-Eingabe per
+Tastenkürzel und das Speichern und Neuladen geänderter Einstellungen. Stufe 3 führt
+die Einheiten aus `testplan.json` aus: `cheats`, `tastenkuerzel`, `overlay`,
+`einstellungen`, `start` und `oberflaeche`; ohne `-Alle` nur die seit `TEST_BASIS`
+beziehungsweise `origin/main` geänderten. Stufe 4 baut im Abnahme-Test das MSI, prüft
+Name, Versionsschema 1.X und die Version der verpackten Anwendung und führt danach die
+Installer-Abnahme aus.
+
+Die Core-Tests verwenden den plattformunabhängigen Core und Test-Doubles für
 Spielerkennung und Eingabe. Sie bedienen kein laufendes Spiel und verändern
 keinen Autostart. Geprüft werden unter anderem Katalog, Hotkeys, Migration,
 Einstellungen, Sicherung, Übernahme des Datenordners der Version 1.0,
-Overlay-Zustand, Warteschlange, Fokusverlust und Abbruch. Die isolierte
-Oberflächenprüfung ([VORSCHAU.md](VORSCHAU.md)) prüft zusätzlich die Umstellung
+Overlay-Zustand, Warteschlange, Fokusverlust und Abbruch. Die isolierten
+Oberflächentests ([VORSCHAU.md](VORSCHAU.md)) prüfen zusätzlich die Umstellung
 früherer Autostart-Werte auf die neue Kennung in einem eigenen Testschlüssel.
 
-Die Installer-Abnahme des Bausteins windows-release baut das MSI in einer älteren
-und der aktuellen Version und prüft auf einem GitHub-Runner Installation, Update
-mit genau einem Eintrag unter „Installierte Apps“ und Deinstallation:
-
-```powershell
-pwsh -File project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich aoe-iv
-```
-
+Die Installer-Abnahme des Bausteins windows-release (Stufe 4) baut das MSI in einer
+älteren und der aktuellen Version und prüft auf einem GitHub-Runner Installation,
+Update mit genau einem Eintrag unter „Installierte Apps“ und Deinstallation.
 Lokal baut sie nur und bricht danach bewusst ab; installiert wird nur auf dem Runner.
 Core-Tests bestätigen weder die tatsächliche Chat-Annahme im Spiel noch alle
 spielabhängigen Eingabepausen. Ungeprüfte Spiel- und UI-Abläufe nicht als bestanden
@@ -133,8 +136,8 @@ steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), ältere Fassungen in
 Ein Tag-Push veröffentlicht nichts. Der Release-Weg `aoe-iv-release.yml` wird manuell
 auf dem bestehenden Bereichstag gestartet (Eingabe `tag` mit demselben Wert). Er prüft
 Tag, Versionsstelle und erste Zeile der Release-Notes mit `project/tools/release_state.py`,
-führt parallel den Prüfweg `aoe-iv-check.yml` aus, baut das MSI mit der
-Installer-Abnahme und prüft Installation, Update und Deinstallation. Nur mit
+führt parallel den Prüfweg `aoe-iv-check.yml` aus, führt Stufe 4 aus, baut dabei das
+MSI mit der Installer-Abnahme und prüft Installation, Update und Deinstallation. Nur mit
 `publish=true` und wenn alle Jobs grün sind, legt er den GitHub-Release
 „AoE4-Cheats <Version>“ mit `docs/RELEASE_NOTES.md` und `AoE4-Cheats-<Version>.msi`
 an; vorhandene Releases werden nicht überschrieben.
@@ -146,9 +149,11 @@ legen dort nichts ab, lokale Builds bleiben unter `build/`.
 ## CI
 
 `aoe-iv-check.yml` läuft bei jedem Push und Pull Request mit Änderungen unter
-`project/aoe-iv/` oder an der Installer-Abnahme. Er führt `tools/Test-Application.ps1`
-auf einem Windows-Runner aus und danach die Installer-Abnahme mit Installation,
-Update und Deinstallation. Der Prüfweg lädt keine Dateien hoch.
+`project/aoe-iv/`, an den Teststufen oder an der Installer-Abnahme. Er ruft den
+gemeinsamen Prüfablauf `repository-dotnet-check.yml` auf, der auf einem Windows-Runner
+die Stufen 1 bis 3 ausführt; Stufe 3 wählt die Einheiten nach der Änderung gegen den
+vorherigen Stand. Die Installer-Abnahme läuft als Stufe 4 im Release-Weg. Der Prüfweg
+lädt keine Dateien hoch.
 
 - [Projektregeln](../../../AGENTS.md)
 - [Offizielle .NET-Dokumentation zur Ein-Datei-Veröffentlichung](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview)

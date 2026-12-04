@@ -16,3 +16,4 @@
 .local/
 .vscode/
 .claude/
+**/node_modules/

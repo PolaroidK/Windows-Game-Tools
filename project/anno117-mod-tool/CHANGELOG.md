@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Prüfprogramme `tests/Anno117ModStudio.Checks` und `tests/Anno117ModStudio.UiChecks` in die xUnit-Projekte `tests/Anno117ModStudio.Tests` und `tests/Anno117ModStudio.UiTests` mit den Teststufen des Bausteins dotnet-tests und `testplan.json` überführt; die Diagnosemodi für echte Spieldaten liegen jetzt in `tools/GameDataInspector`. Die Vorschau entsteht über `ANNO117_MOD_STUDIO_VORSCHAU`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Installation als Windows-Installationspaket `Anno117ModStudio-1.1.msi` (WiX) mit Prüfsummendatei `SHA256SUMS-1.1.txt` statt des selbst installierenden Setups. Hersteller ist Solvex; das Programm liegt fest unter `%ProgramFiles%\Solvex\Anno 117 Mod Studio` mit Startmenüeintrag für alle Benutzer. Updates ersetzen die vorhandene Installation, die Deinstallation läuft über „Installierte Apps“.

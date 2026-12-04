@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "einheiten": {
+    "formate": [
+      "src/Sims4Translate.Core/BinaryFormats.cs",
+      "tests/Sims4Translate.Tests/FormateTests.cs"
+    ],
+    "sprachregeln": [
+      "src/Sims4Translate.Core/LanguageRules.cs",
+      "data/language-rules.json",
+      "data/lexical-terms.json",
+      "tests/Sims4Translate.Tests/SprachregelnTests.cs",
+      "tests/Sims4Translate.Tests/language-golden.json"
+    ],
+    "woerterbuch": [
+      "src/Sims4Translate.Core/TextFiles.cs",
+      "src/Sims4Translate.Core/DictionaryQuality.cs",
+      "data/Deutsch_Master.dct",
+      "data/dictionary-quality.json",
+      "tests/Sims4Translate.Tests/WoerterbuchTests.cs"
+    ],
+    "modtexte": [
+      "src/Sims4Translate.Core/ModTexts.cs",
+      "data/mod-texts.json",
+      "tests/Sims4Translate.Tests/ModtexteTests.cs"
+    ],
+    "pakete": [
+      "src/Sims4Translate.Core/PackageSession.cs",
+      "src/Sims4Translate.Core/Editor.cs",
+      "tests/Sims4Translate.Tests/PaketeTests.cs"
+    ],
+    "speicher": [
+      "src/Sims4Translate.Core/Storage.cs",
+      "tests/Sims4Translate.Tests/SpeicherTests.cs"
+    ],
+    "mod-ordner": [
+      "src/Sims4Translate.Core/ModTools.cs",
+      "data/dlc.ini",
+      "tests/Sims4Translate.Tests/ModOrdnerTests.cs"
+    ],
+    "online": [
+      "src/Sims4Translate.Core/OnlineTranslator.cs",
+      "src/Sims4Translate.Core/BatchTools.cs",
+      "tools/Sims4Translate.Tools/**",
+      "tests/Sims4Translate.Tests/OnlineTests.cs"
+    ],
+    "oberflaeche": [
+      "src/Sims4Translate/**",
+      "assets/**",
+      "data/beispiel_texte.csv",
+      "tools/BrandAssets/**",
+      "tests/Sims4Translate.UiTests/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

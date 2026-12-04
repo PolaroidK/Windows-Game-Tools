@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- `tools/Test-Application.ps1` und die Konsolen-Prüfprogramme unter `tests/` durch die xUnit-Projekte `tests/Sims4Translate.Tests` (mit Abnahme-Test des MSI und der verpackten Anwendung) und `tests/Sims4Translate.UiTests` mit den Teststufen des Bausteins dotnet-tests und `testplan.json` ersetzt; `tests/WorkingFiles.cs` entfällt. Die Vorschau entsteht über `SIMS4_TRANSLATE_VORSCHAU`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Installation als Windows-Installationspaket `Sims4-Translate-1.1.msi` (WiX) statt Inno-Setup. Hersteller ist Solvex; das Programm liegt fest unter `%ProgramFiles%\Solvex\Sims4-Translate` mit Startmenüeintrag für alle Benutzer, auf Wunsch mit Desktop-Verknüpfung (`DESKTOPSHORTCUT=1`). Updates ersetzen die vorhandene Installation, die Deinstallation läuft über „Installierte Apps“.

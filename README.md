@@ -1,4 +1,4 @@
-<p align="center"><img src="project/docs/header.png" alt="Windows-Game-Tools mit den Logos von Anno 117 Mod Studio, AoE4-Cheats und Sims4-Translate" width="100%"></p>
+<p align="center"><img src="project/assets/header.png" alt="Windows-Game-Tools mit den Logos von Anno 117 Mod Studio, AoE4-Cheats und Sims4-Translate" width="100%"></p>
 
 # Windows-Game-Tools
 
@@ -16,7 +16,7 @@ Drei Windows-Werkzeuge für Spieler und Modder: Anno 117 Mod Studio erstellt und
 | [AoE4-Cheats](project/aoe-iv/UEBERBLICK.md) | Cheats in Age of Empires IV über Tastenkürzel eingeben; für Spieler | 1.1 · veröffentlicht |
 | [Sims4-Translate](project/sims4-translate/UEBERBLICK.md) | Sims-4-Modtexte übersetzen und prüfen; für Übersetzer und Modder | 1.1 · veröffentlicht |
 
-Den Header erzeugt `pwsh -File project/tools/Update-Header.ps1` mit ImageMagick aus den Produktlogos. Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
+Das Kopfbild entsteht mit `npm ci --prefix project/tools/kopfbild` und `node project/tools/kopfbild/render-header.mjs` aus `project/assets/header.svg` und den Produktlogos. Die folgenden Vorschauen zeigen echte Programmoberflächen mit synthetischen Beispieldaten. Die Produktübersichten enthalten detaillierte Bedienung und weitere Anleitungen.
 
 ## Anno 117 Mod Studio
 
@@ -49,20 +49,20 @@ Die Produkte werden unabhängig versioniert; jeder Bereich hat eigene Quellen, T
 Aus dem Repository-Stamm:
 
 ```powershell
-# Im Bereichsordner bauen, damit dessen global.json das SDK festlegt.
-Push-Location project/anno117-mod-tool; dotnet build installer/Anno117ModStudio.Installer.wixproj -c Release --no-incremental -o ../../build/anno117-mod-tool/delivery; Pop-Location
-pwsh -File project/aoe-iv/tools/Test-Application.ps1
-pwsh -File project/sims4-translate/tools/Test-Application.ps1
+# Teststufen 1 bis 3 je Bereich (Baustein dotnet-tests); Stufe 4 mit Installer-Abnahme läuft im Release-Weg.
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anno117-mod-tool -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich sims4-translate -Stufe 3 -Alle
 python -B project/tools/check_repository.py
 ```
 
-[Anno: Entwicklung und Prüfung](project/anno117-mod-tool/docs/ENTWICKLUNG.md) · [AoE: Entwicklung und Build](project/aoe-iv/docs/ENTWICKLUNG.md) · [Sims: Entwicklung und Prüfung](project/sims4-translate/docs/ENTWICKLUNG.md)
+[Gemeinsame Entwicklung](project/docs/ENTWICKLUNG.md) · [Anno: Entwicklung und Prüfung](project/anno117-mod-tool/docs/ENTWICKLUNG.md) · [AoE: Entwicklung und Build](project/aoe-iv/docs/ENTWICKLUNG.md) · [Sims: Entwicklung und Prüfung](project/sims4-translate/docs/ENTWICKLUNG.md)
 
 Ein normaler lokaler Build veröffentlicht nichts und legt nichts unter `Dokumente/Releases` ab. Die vorgesehenen Bereichstags folgen `<bereich>/v<Produktversion>`; weitere Veröffentlichungen benötigen einen entsprechenden Auftrag.
 
 ## GitHub-Releases
 
-Jeder Bereich hat einen Prüfweg `<bereich>-check.yml` (bei jedem Push und Pull Request mit Änderungen im Bereich) und einen Release-Weg `<bereich>-release.yml`; `repository-check.yml` führt bei jedem Push die Stammprüfung und die Tests der gemeinsamen Werkzeuge aus. Ein Tag-Push veröffentlicht nichts: Der Release-Weg wird manuell auf dem Bereichstag gestartet, prüft Tag, Versionsstelle und `docs/RELEASE_NOTES.md`, führt den Prüfweg aus, baut das MSI, prüft Installation, Update und Deinstallation mit der Installer-Abnahme und legt nur mit `publish=true` den GitHub-Release an. Die Workflows verwenden das von GitHub bereitgestellte Token; zusätzliche Repository-Secrets sind für diese drei Windows-Produkte nicht vorgesehen.
+Jeder Bereich hat einen Prüfweg `<bereich>-check.yml` (bei jedem Push und Pull Request mit Änderungen im Bereich) und einen Release-Weg `<bereich>-release.yml`; `repository-check.yml` führt bei jedem Push die Stammprüfung und die Tests der gemeinsamen Werkzeuge aus. Ein Tag-Push veröffentlicht nichts: Der Release-Weg wird manuell auf dem Bereichstag gestartet, prüft Tag, Versionsstelle und `docs/RELEASE_NOTES.md`, führt den Prüfweg aus, führt Stufe 4 mit Abnahme-Tests aus, baut das MSI, prüft Installation, Update und Deinstallation mit der Installer-Abnahme und legt nur mit `publish=true` den GitHub-Release an. Die Workflows verwenden das von GitHub bereitgestellte Token; zusätzliche Repository-Secrets sind für diese drei Windows-Produkte nicht vorgesehen.
 
 Die Releases-Ablage unter `Dokumente/Releases/Windows/<Produkt>/` füllt ausschließlich Brieftaube aus den veröffentlichten GitHub-Releases; Werkzeuge und Workflows dieses Repositorys legen dort nichts ab.
 

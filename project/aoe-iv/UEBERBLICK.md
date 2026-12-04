@@ -97,11 +97,12 @@ als NuGet-SDK. Mit den deklarierten Werkzeugen:
 
 ```powershell
 cd Windows-Game-Tools
-pwsh -File project/aoe-iv/tools/Test-Application.ps1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich aoe-iv -Stufe 3 -Alle
+dotnet build project/aoe-iv/installer/AoE4Cheats.Installer.wixproj -c Release --no-incremental -o build/aoe-iv/delivery
 ```
 
-Das Skript baut die Anwendung, führt die Core-Tests und die isolierten Fenster-,
-Tray- und Layoutprüfungen aus und erstellt das MSI.
+Die Teststufen bauen die Anwendung und führen die Core-Tests sowie die isolierten
+Fenster-, Tray- und Layouttests aus; der zweite Befehl erstellt das MSI.
 Quellen und Build-Eingaben liegen unter `project/aoe-iv/`, Zwischenergebnisse unter
 `build/aoe-iv/` und das fertige MSI unter `build/aoe-iv/delivery/`. Für einen Entwicklungsstart nach dem Build:
 

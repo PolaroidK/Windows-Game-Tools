@@ -14,8 +14,8 @@ src/AoE4-Cheat-Tasten/
   Assets/     Eigenes Icon als SVG, PNG und ICO sowie Exportskript
   Program.cs  Start und Konstruktor-Injektion
 installer/    WiX-Projekt des MSI (Package.wxs, AoE4Cheats.Installer.wixproj)
-tests/AoE4-Cheat-Tasten.Tests/
-tools/UiPreview/  Isolierte UI-, Tray- und Overlay-Prüfungen und Vorschauaufnahmen
+tests/AoE4-Cheat-Tasten.Tests/    xUnit-Tests des Core und Abnahme-Test des MSI
+tests/AoE4-Cheat-Tasten.UiTests/  Isolierte xUnit-Tests für UI, Tray, Overlay, Autostart und Vorschauaufnahmen
 ```
 
 `Core` referenziert ausschließlich .NET und benötigt weder WinForms noch Windows. Die Verträge `Input/IInputSender.cs`, `Game/IGameDetector.cs` und `Hotkeys/IHotkeyService.cs` werden in dieses Projekt eingebunden; sie enthalten keine P/Invokes oder Windows-Typen. Die Desktop-App referenziert den Core. `CheatRunner` wird auf einem einzelnen SynchronizationContext verwendet, in der App auf dem STA-UI-Thread. Die Oberfläche bleibt während Pausen und der Warteschlange bedienbar. `MainForm.cs` stellt nur UI dar und leitet Ereignisse weiter; `ApplicationController` verbindet die Dienste.

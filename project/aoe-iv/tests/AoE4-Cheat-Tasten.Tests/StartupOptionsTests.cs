@@ -2,6 +2,7 @@ using AoE4CheatTasten.Startup;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Start)]
 public sealed class StartupOptionsTests
 {
     [Fact]

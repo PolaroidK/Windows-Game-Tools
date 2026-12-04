@@ -67,8 +67,7 @@ Windows x64 und das in `global.json` festgelegte .NET-10-SDK verwenden. Nach ein
 
 ```powershell
 dotnet build project/anno117-mod-tool/Anno117ModStudio.slnx -c Release
-dotnet run --project project/anno117-mod-tool/tests/Anno117ModStudio.Checks -c Release --no-build
-dotnet run --project project/anno117-mod-tool/tests/Anno117ModStudio.UiChecks -c Release --no-build
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anno117-mod-tool -Stufe 3 -Alle
 dotnet build project/anno117-mod-tool/installer/Anno117ModStudio.Installer.wixproj -c Release --no-incremental -o build/anno117-mod-tool/delivery
 ```
 

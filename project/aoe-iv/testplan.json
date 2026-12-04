@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "einheiten": {
+    "cheats": [
+      "src/AoE4-Cheat-Tasten/Core/CheatCatalog.cs",
+      "src/AoE4-Cheat-Tasten/Core/CheatDefinition.cs",
+      "src/AoE4-Cheat-Tasten/Core/CheatRunner.cs",
+      "src/AoE4-Cheat-Tasten/Core/IAppLogger.cs",
+      "src/AoE4-Cheat-Tasten/Input/**",
+      "src/AoE4-Cheat-Tasten/Game/**",
+      "tests/AoE4-Cheat-Tasten.Tests/CheatCatalogTests.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/CheatRunnerTests.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/TestDoubles.cs"
+    ],
+    "tastenkuerzel": [
+      "src/AoE4-Cheat-Tasten/Core/HotkeyBinding.cs",
+      "src/AoE4-Cheat-Tasten/Core/HotkeyMap.cs",
+      "src/AoE4-Cheat-Tasten/Core/PhysicalModifierState.cs",
+      "src/AoE4-Cheat-Tasten/Hotkeys/**",
+      "tests/AoE4-Cheat-Tasten.Tests/HotkeyMapTests.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/PhysicalModifierStateTests.cs"
+    ],
+    "overlay": [
+      "src/AoE4-Cheat-Tasten/Core/OverlaySettings.cs",
+      "src/AoE4-Cheat-Tasten/Core/OverlayState.cs",
+      "src/AoE4-Cheat-Tasten/UI/Overlay*.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/OverlaySettingsTests.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/OverlayStateTests.cs",
+      "tests/AoE4-Cheat-Tasten.UiTests/OberflaechenTests.cs"
+    ],
+    "einstellungen": [
+      "src/AoE4-Cheat-Tasten/Core/AppSettings.cs",
+      "src/AoE4-Cheat-Tasten/Core/SettingsStore.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/AppSettingsTests.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/SettingsStoreTests.cs"
+    ],
+    "start": [
+      "src/AoE4-Cheat-Tasten/Program.cs",
+      "src/AoE4-Cheat-Tasten/Startup/**",
+      "src/AoE4-Cheat-Tasten/UI/ApplicationController.cs",
+      "src/AoE4-Cheat-Tasten/UI/TrayController.cs",
+      "tests/AoE4-Cheat-Tasten.Tests/StartupOptionsTests.cs",
+      "tests/AoE4-Cheat-Tasten.UiTests/AutostartTests.cs",
+      "tests/AoE4-Cheat-Tasten.UiTests/TrayTests.cs"
+    ],
+    "oberflaeche": [
+      "src/AoE4-Cheat-Tasten/UI/**",
+      "src/AoE4-Cheat-Tasten/Assets/**",
+      "tests/AoE4-Cheat-Tasten.UiTests/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

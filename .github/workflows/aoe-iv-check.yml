@@ -1,10 +1,12 @@
 name: AoE4-Cheats prüfen
+# Prüfweg des Bereichs aoe-iv: Stufen 1 bis 3 über den Baustein dotnet-tests (repository-dotnet-check.yml).
+# Stufe 4 (Abnahme-Tests und Installer-Abnahme) läuft im Release-Weg.
 on:
   push:
     branches: ['**']
-    paths: ['project/aoe-iv/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/aoe-iv-check.yml']
+    paths: ['project/aoe-iv/**', 'project/tools/dotnet-tests/**', 'project/tools/select_tests.py', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/aoe-iv-check.yml', '.github/workflows/repository-dotnet-check.yml']
   pull_request:
-    paths: ['project/aoe-iv/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/aoe-iv-check.yml']
+    paths: ['project/aoe-iv/**', 'project/tools/dotnet-tests/**', 'project/tools/select_tests.py', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/aoe-iv-check.yml', '.github/workflows/repository-dotnet-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:
@@ -14,20 +16,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
-    runs-on: windows-latest
-    timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: project/aoe-iv
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
-        with:
-          global-json-file: project/aoe-iv/global.json
-      - name: Anwendung, Fachtests, Oberfläche und MSI prüfen
-        run: pwsh -NoProfile -File tools/Test-Application.ps1
-      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
-        working-directory: .
-        run: pwsh -NoProfile -File project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich aoe-iv
+    uses: ./.github/workflows/repository-dotnet-check.yml
+    with:
+      area: aoe-iv

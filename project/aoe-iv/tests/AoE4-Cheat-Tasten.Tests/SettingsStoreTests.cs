@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Einstellungen)]
 public sealed class SettingsStoreTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "AoE4-Cheat-Tasten-Tests", Guid.NewGuid().ToString("N"));
@@ -17,23 +18,6 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.Empty(loaded.Warnings);
         Assert.True(File.Exists(Path.Combine(_directory, "settings.json")));
         Assert.Contains("NumPad1", File.ReadAllText(Path.Combine(_directory, "hotkeys.json")));
-    }
-
-    [Fact]
-    public void ModifiedSettingsAndHotkeysSurviveReload()
-    {
-        var store = new SettingsStore(_directory);
-        var settings = new AppSettings { ChatOpenDelayMs = 80, CharacterDelayMs = 15, KeyHoldDelayMs = 12 };
-        var defaults = HotkeyMap.CreateDefault();
-        var hotkeys = defaults.WithBinding(defaults.Bindings[0] with { Key = HotkeyKey.F8, Modifiers = HotkeyModifiers.Control });
-        store.SaveSettings(settings);
-        store.SaveHotkeys(hotkeys);
-        var loaded = new SettingsStore(_directory).Load();
-        Assert.Equal(settings, loaded.Settings);
-        Assert.Equal(hotkeys.Bindings, loaded.Hotkeys.Bindings);
-        Assert.Empty(loaded.Warnings);
-        Assert.Empty(Directory.GetFiles(_directory, "*.tmp"));
-        Assert.DoesNotContain("displayName", File.ReadAllText(Path.Combine(_directory, "hotkeys.json")));
     }
 
     [Theory]

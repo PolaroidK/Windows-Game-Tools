@@ -2,6 +2,7 @@ using AoE4CheatTasten.Core;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Overlay)]
 public sealed class OverlayStateTests
 {
     private static TimeSpan At(int milliseconds) => TimeSpan.FromMilliseconds(milliseconds);

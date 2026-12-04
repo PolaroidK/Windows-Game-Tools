@@ -2,6 +2,7 @@ using AoE4CheatTasten.Core;
 
 namespace AoE4CheatTasten.Tests;
 
+[Trait(Kategorie.Name, Kategorie.Cheats)]
 public sealed class CheatCatalogTests
 {
     [Fact]

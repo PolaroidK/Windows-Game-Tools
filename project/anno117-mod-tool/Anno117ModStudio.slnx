@@ -9,10 +9,11 @@
     <Project Path="src/Anno117ModStudio/Anno117ModStudio.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Anno117ModStudio.Checks/Anno117ModStudio.Checks.csproj" />
-    <Project Path="tests/Anno117ModStudio.UiChecks/Anno117ModStudio.UiChecks.csproj" />
+    <Project Path="tests/Anno117ModStudio.Tests/Anno117ModStudio.Tests.csproj" />
+    <Project Path="tests/Anno117ModStudio.UiTests/Anno117ModStudio.UiTests.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/GameDataInspector/GameDataInspector.csproj" />
     <Project Path="tools/IconBuilder/IconBuilder.csproj" />
   </Folder>
 </Solution>

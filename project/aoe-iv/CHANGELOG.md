@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- `tools/Test-Application.ps1`, `tools/Save-UiPreview.ps1` und das Prüfprogramm `tools/UiPreview` durch das xUnit-Projekt `tests/AoE4-Cheat-Tasten.UiTests`, einen Abnahme-Test des MSI und die Teststufen des Bausteins dotnet-tests mit `testplan.json` ersetzt. Die Vorschaubilder entstehen über `AOE4_CHEATS_VORSCHAU`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Installation als Windows-Installationspaket `AoE4-Cheats-1.1.msi` (WiX) statt Inno-Setup. Hersteller ist Solvex; das Programm liegt fest unter `%ProgramFiles%\Solvex\AoE4-Cheats`. Updates ersetzen die vorhandene Installation, die Deinstallation läuft über „Installierte Apps“ und entfernt auch den Autostart des Kontos.
